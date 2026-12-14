@@ -528,15 +528,16 @@ function render() {
 }
 
 /* ===== Harmonogram sesji ===== */
-let SES = null, sesName = null, sesAll = false, sesLoading = false;
+let SES = null, sesName = null, sesAll = false, sesLoading = false, sesFailed = false;
 async function loadSessions(force) {
   if ((SES && !force) || sesLoading) return;
-  sesLoading = true;
+  sesLoading = true; sesFailed = false;
   try {
     const r = await fetch("data/sesja.json?t=" + Date.now(), { cache: "no-store" });
     if (r.ok) SES = await r.json();
   } catch {}
   sesLoading = false;
+  if (!SES) sesFailed = true;
   if (view === "session") render();
 }
 function currentAY(d = new Date()) {
@@ -560,7 +561,10 @@ function examAdded(it, t) {
   return t && t.iso && exams.some(x => x.iso === t.iso && x.title === it.subject);
 }
 function renderSession() {
-  if (!SES) { loadSessions(); return `<div class="empty">Ładowanie harmonogramu sesji…</div>`; }
+  if (!SES) {
+    if (sesFailed) return `<div class="err">Nie udało się pobrać harmonogramu sesji. Sprawdź internet. <button class="linkbtn" data-act="retrySes">Spróbuj ponownie</button></div>`;
+    loadSessions(); return `<div class="empty">Ładowanie harmonogramu sesji…</div>`;
+  }
   const list = SES.sessions || [];
   if (!list.length) return `<div class="empty">Nie udało się znaleźć harmonogramu sesji na stronie wydziału.</div>`;
   if (!sesName || !list.find(x => x.name === sesName)) sesName = (list.find(x => x.name === defaultSession()) || list[0]).name;
@@ -647,12 +651,13 @@ async function doInstall() {
 const CAL_BASE = location.hostname.endsWith("github.io")
   ? new URL("cal/", location.href).href
   : "https://neloxx47.github.io/plan-farmacja/docs/cal/";
-let CALIDX = null, calLoading = false;
+let CALIDX = null, calLoading = false, calFailed = false;
 async function loadCalIndex() {
   if (CALIDX || calLoading) return;
-  calLoading = true;
+  calLoading = true; calFailed = false;
   try { const r = await fetch("cal/index.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) CALIDX = await r.json(); } catch {}
   calLoading = false;
+  if (!CALIDX) calFailed = true;
   if (view === "calendar") render();
 }
 function myCalendars() {
@@ -687,7 +692,11 @@ function calRow(k) {
     </div></div>`;
 }
 function renderCalendar() {
-  if (!CALIDX) { loadCalIndex(); return `<div class="empty">Ładowanie…</div>`; }
+  if (!CALIDX) {
+    if (calFailed) return `<div class="weeknav"><button class="btn" data-act="closeCal">‹ Wróć</button></div>
+      <div class="err">Nie udało się pobrać listy kalendarzy. Sprawdź internet i spróbuj ponownie. <button class="linkbtn" data-act="retryCal">Spróbuj ponownie</button></div>`;
+    loadCalIndex(); return `<div class="empty">Ładowanie…</div>`;
+  }
   const list = myCalendars();
   let h = `<div class="weeknav"><button class="btn" data-act="closeCal">‹ Wróć</button><div class="lbl">Dodaj do kalendarza</div><span style="width:70px"></span></div>
     <div class="banner" style="background:var(--accent-soft);color:var(--ink)"><b>Jak to działa</b>
@@ -948,6 +957,8 @@ document.addEventListener("click", e => {
       saveExam, delExam, savePrefs, copyBackup, loadBackup, pickYear: renderYearPick,
       install: doInstall, dismissInstall: () => { gsave("installDismissed", true); render(); },
       openCal: () => { view = "calendar"; render(); window.scrollTo(0, 0); },
+      retryCal: () => { calFailed = false; render(); },
+      retrySes: () => { sesFailed = false; render(); },
       closeCal: () => { view = "settings"; render(); window.scrollTo(0, 0); },
       prevW: () => { weekOffset--; render(); }, nextW: () => { weekOffset++; render(); }, thisW: () => { weekOffset = 0; render(); },
       ack: () => { save("lastSeen", { version: DATA.source.version, sigs: load("lastSeenPending", []) }); render(); } }[act];
