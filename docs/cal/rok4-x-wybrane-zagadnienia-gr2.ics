@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:fb0b49771885aaec336e@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261124T183000
 DTEND;TZID=Europe/Warsaw:20261124T200000
 SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (wykład)
@@ -38,7 +38,7 @@ DESCRIPTION:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej wykła
 END:VEVENT
 BEGIN:VEVENT
 UID:ebd3c9874ca0cddeca8f@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261127T163000
 DTEND;TZID=Europe/Warsaw:20261127T180000
 SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (wykład)
@@ -49,7 +49,7 @@ DESCRIPTION:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej wykła
 END:VEVENT
 BEGIN:VEVENT
 UID:dbc772633579890abf50@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261130T151500
 DTEND;TZID=Europe/Warsaw:20261130T164500
 SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (seminariu
@@ -59,7 +59,7 @@ DESCRIPTION:Wybrane zagadnienia z kosmetologii GR 2sem 1/1E\n\nHarmonogram
 END:VEVENT
 BEGIN:VEVENT
 UID:8e313a73dc6d00a7fe1f@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261130T151500
 DTEND;TZID=Europe/Warsaw:20261130T164500
 SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej
@@ -68,7 +68,7 @@ DESCRIPTION:Wybrane zagadnienia z kosmetologii gr\n\nHarmonogram Farmacja I
 END:VEVENT
 BEGIN:VEVENT
 UID:786d22d7bdf94dc1dcd4@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261204T110000
 DTEND;TZID=Europe/Warsaw:20261204T123000
 SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (seminariu
@@ -78,7 +78,7 @@ DESCRIPTION:Wybrane zagadnienia z kosmetologii GR 2sem 108\n\nHarmonogram F
 END:VEVENT
 BEGIN:VEVENT
 UID:94fe4791cf425f151838@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261207T143000
 DTEND;TZID=Europe/Warsaw:20261207T160000
 SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (seminariu
@@ -88,7 +88,7 @@ DESCRIPTION:Wybrane zagadnienia z kosmetologii GR 2sem 108\n\nHarmonogram F
 END:VEVENT
 BEGIN:VEVENT
 UID:fcf22042e38a1797f065@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261209T163000
 DTEND;TZID=Europe/Warsaw:20261209T180000
 SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (seminariu
@@ -98,7 +98,7 @@ DESCRIPTION:Wybrane zagadnienia z kosmetologii GR 2sem 106\n\nHarmonogram F
 END:VEVENT
 BEGIN:VEVENT
 UID:eb1f2565aba39d332390@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261221T143000
 DTEND;TZID=Europe/Warsaw:20261221T164500
 SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (seminariu

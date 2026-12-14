@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:63081acc06e465591008@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261104T164500
 DTEND;TZID=Europe/Warsaw:20261104T190000
 SUMMARY:FK: Badania kliniczne produktów leczniczych (wykład)
@@ -37,7 +37,7 @@ DESCRIPTION:FK Badania kliniczne produktów leczniczych wykład (zdalnie)\;
 END:VEVENT
 BEGIN:VEVENT
 UID:0207e8d2504bf90e8935@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261113T170000
 DTEND;TZID=Europe/Warsaw:20261113T191500
 SUMMARY:FK: Badania kliniczne produktów leczniczych (wykład)
@@ -48,7 +48,7 @@ DESCRIPTION:FK Badania kliniczne produktów leczniczych wykład (zdalnie)\n
 END:VEVENT
 BEGIN:VEVENT
 UID:b85f125a4278c6d71db3@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261119T164500
 DTEND;TZID=Europe/Warsaw:20261119T190000
 SUMMARY:FK: Badania kliniczne produktów leczniczych (wykład)
@@ -59,7 +59,7 @@ DESCRIPTION:FK Badania kliniczne produktów leczniczych wykład (zdalnie) 1
 END:VEVENT
 BEGIN:VEVENT
 UID:2b391dec6c97ea696e98@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261130T143000
 DTEND;TZID=Europe/Warsaw:20261130T160000
 SUMMARY:FK: Badania kliniczne produktów leczniczych (warsztat)
@@ -70,7 +70,7 @@ DESCRIPTION:FK Bad. Klin. Prod. Lecz.- warszt SU gr 2\; 13.45- 15.15\n\nHar
 END:VEVENT
 BEGIN:VEVENT
 UID:63a71d77292808021c19@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261203T160000
 DTEND;TZID=Europe/Warsaw:20261203T173000
 SUMMARY:FK: Badania kliniczne produktów leczniczych (wykład)
@@ -81,7 +81,7 @@ DESCRIPTION:FK Badania kliniczne produktów leczniczych wykład (zdalnie) g
 END:VEVENT
 BEGIN:VEVENT
 UID:553aec2a98a853791fda@plan-farmacja
-DTSTAMP:20261214T214522Z
+DTSTAMP:20261214T214748Z
 DTSTART;TZID=Europe/Warsaw:20261210T133000
 DTEND;TZID=Europe/Warsaw:20261210T150000
 SUMMARY:FK: Badania kliniczne produktów leczniczych (warsztat)

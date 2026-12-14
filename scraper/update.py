@@ -255,8 +255,11 @@ def main():
         target = os.path.join(OUT_DIR, f"rok{y}.json")
         old = None
         if os.path.exists(target):
-            with open(target, encoding="utf-8") as f:
-                old = json.load(f)
+            try:
+                with open(target, encoding="utf-8") as f:
+                    old = json.load(f)
+            except ValueError:  # uszkodzony plik – po prostu zbuduj od nowa
+                old = None
         data = build(y)
         changed = not old or old.get("pdf_sha1") != data["pdf_sha1"]
         data["checked_at"] = now
@@ -280,8 +283,11 @@ def build_sessions(now):
     target = os.path.join(OUT_DIR, "sesja.json")
     old = None
     if os.path.exists(target):
-        with open(target, encoding="utf-8") as f:
-            old = json.load(f)
+        try:
+            with open(target, encoding="utf-8") as f:
+                old = json.load(f)
+        except ValueError:
+            old = None
     sessions = []
     for link in find_session_links(get):
         pdf = get(link["url"])
