@@ -1,0 +1,1248 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//plan-farmacja//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Farmacja IV rok – gr. C
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:62817ee9a1633c5fb056@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261002T080000
+DTEND;TZID=Europe/Warsaw:20261002T101500
+SUMMARY:Technologia postaci leku (wykład)
+LOCATION:wykład zdalny synchroniczny
+DESCRIPTION:TPL II - wykład wykład zdalny synchroniczny\n\nHarmonogram Fa
+ rmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:b9a7379c0e1238a77c48@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261005T123000
+DTEND;TZID=Europe/Warsaw:20261005T131500
+SUMMARY:Synteza i technologia środków leczniczych (seminarium)
+LOCATION:s. 109
+DESCRIPTION:Synteza - sem s. 109\n\nHarmonogram Farmacja IV rok\, wersja z 
+ 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:495b2b5096206d49731d@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261005T140000
+DTEND;TZID=Europe/Warsaw:20261005T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:bbe2e04447df4142b843@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261006T081500
+DTEND;TZID=Europe/Warsaw:20261006T103000
+SUMMARY:Bromatologia (wykład)
+LOCATION:sala 8
+DESCRIPTION:Bromatologia - wykład\; sala 8\n\nHarmonogram Farmacja IV rok\
+ , wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:8ed3c29bc0be8808c27a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261006T104500
+DTEND;TZID=Europe/Warsaw:20261006T113000
+SUMMARY:Synteza i technologia środków leczniczych (wykład)
+LOCATION:sala 8
+DESCRIPTION:Synteza i technologia środków leczniczych - wykład sala 8\n\
+ nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane autom
+ atycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:79f22775267a411dd086@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261006T121500
+DTEND;TZID=Europe/Warsaw:20261006T143000
+SUMMARY:Bromatologia (seminarium)
+LOCATION:s. 1/4B
+DESCRIPTION:Bromatologia - seminarium\; s. 1/4B\n\nHarmonogram Farmacja IV 
+ rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:b159fe8249a458c4a5a9@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261008T083000
+DTEND;TZID=Europe/Warsaw:20261008T134500
+SUMMARY:Bromatologia (ćwiczenia)
+LOCATION:01/7D
+DESCRIPTION:Bromatologia - ćwiczenia\; 01/7D\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d62d1a5278dba0f00345@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261008T141500
+DTEND;TZID=Europe/Warsaw:20261008T160000
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s106
+DESCRIPTION:Toksykologia - seminarium\; s106.\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5bea7941d3e7eff32454@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261009T080000
+DTEND;TZID=Europe/Warsaw:20261009T100000
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmakologia - wykład zdalny synchroniczny\n\nHarmonogram Farm
+ acja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:79c257336ec439e2e204@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261009T110000
+DTEND;TZID=Europe/Warsaw:20261009T153000
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/1E
+DESCRIPTION:Farmakologia - sem+ćw . \; s. 1/1E\n\nHarmonogram Farmacja IV 
+ rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:e3d227810f81f723c948@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261009T163000
+DTEND;TZID=Europe/Warsaw:20261009T184500
+SUMMARY:Technologia postaci leku (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:TPL II - wykład zdalny synchroniczny\n\nHarmonogram Farmacja I
+ V rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:782baac3f0ff46a6e3d0@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261012T114500
+DTEND;TZID=Europe/Warsaw:20261012T131500
+SUMMARY:Synteza i technologia środków leczniczych (seminarium)
+LOCATION:s. 109
+DESCRIPTION:Synteza i technologia środków leczniczych - sem s. 109\n\nHar
+ monogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatyc
+ znie.
+END:VEVENT
+BEGIN:VEVENT
+UID:c8f5010b67b37947c0a0@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261012T140000
+DTEND;TZID=Europe/Warsaw:20261012T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:89aba9713e0d8049cad4@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261013T081500
+DTEND;TZID=Europe/Warsaw:20261013T103000
+SUMMARY:Bromatologia (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Bromatologia - wykład\; s. 8 parter\n\nHarmonogram Farmacja IV
+  rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:7d2459722b6bf0d4ed92@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261013T104500
+DTEND;TZID=Europe/Warsaw:20261013T113000
+SUMMARY:Synteza i technologia środków leczniczych (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Synteza i technologia środków leczniczychwykład s. 8 parter\
+ n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane aut
+ omatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2e96b70ec9f76ad10156@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261014T083000
+DTEND;TZID=Europe/Warsaw:20261014T144500
+SUMMARY:Synteza i technologia środków leczniczych (ćwiczenia)
+LOCATION:01/23F
+DESCRIPTION:Synteza i technologia środków leczniczych ćw. 01/23F\n\nHarm
+ onogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycz
+ nie.
+END:VEVENT
+BEGIN:VEVENT
+UID:bbab45d1cd7e7911f583@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261015T120000
+DTEND;TZID=Europe/Warsaw:20261015T134500
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s. 106
+DESCRIPTION:Toksykologia - seminarium\; s. 106\n\nHarmonogram Farmacja IV r
+ ok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:9189f2d13e70067ceeee@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261016T080000
+DTEND;TZID=Europe/Warsaw:20261016T100000
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdany synchroniczny
+DESCRIPTION:Farmakologia - wykład zdany synchroniczny\n\nHarmonogram Farma
+ cja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:fdfbbed6228e8eb45172@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261016T101500
+DTEND;TZID=Europe/Warsaw:20261016T123000
+SUMMARY:Technologia postaci leku (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:TPL II - wykład zdalny synchroniczny\n\nHarmonogram Farmacja I
+ V rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:165004b3d65a819c4a3f@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261016T133000
+DTEND;TZID=Europe/Warsaw:20261016T180000
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/2D
+DESCRIPTION:Farmakologia - sem+ćw . \; s. 1/2D\n\nHarmonogram Farmacja IV 
+ rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:95a578770c0f9c737733@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261019T114500
+DTEND;TZID=Europe/Warsaw:20261019T131500
+SUMMARY:Synteza i technologia środków leczniczych (seminarium)
+LOCATION:s.106
+DESCRIPTION:Synteza i technologia środków leczniczych - sem s.106\n\nHarm
+ onogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycz
+ nie.
+END:VEVENT
+BEGIN:VEVENT
+UID:a70830ee5d9bfdc3db3e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261019T140000
+DTEND;TZID=Europe/Warsaw:20261019T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:dbea6ff9034a5af8ff12@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261020T081500
+DTEND;TZID=Europe/Warsaw:20261020T103000
+SUMMARY:Bromatologia (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Bromatologia - wykład\; s. 8 parter\n\nHarmonogram Farmacja IV
+  rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:17fd399f938a0237d86e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261020T104500
+DTEND;TZID=Europe/Warsaw:20261020T113000
+SUMMARY:Synteza i technologia środków leczniczych (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Synteza i technologia środków leczniczychwykład s. 8 parter\
+ n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane aut
+ omatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:98bfc900706a2cfb5232@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261021T083000
+DTEND;TZID=Europe/Warsaw:20261021T144500
+SUMMARY:Synteza i technologia środków leczniczych (ćwiczenia)
+LOCATION:01/23F
+DESCRIPTION:Synteza i technologia środków leczniczych - ćw. 01/23F\n\nHa
+ rmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automaty
+ cznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:20f398bf0b9ff8a84b2d@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261022T083000
+DTEND;TZID=Europe/Warsaw:20261022T134500
+SUMMARY:Bromatologia (ćwiczenia)
+LOCATION:01/7D
+DESCRIPTION:Bromatologia - ćwiczenia\; 01/7D\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0aef07f8a351232975fe@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261022T141500
+DTEND;TZID=Europe/Warsaw:20261022T160000
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s. 106
+DESCRIPTION:Toksykologia - seminarium\; s. 106\n\nHarmonogram Farmacja IV r
+ ok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:4473a4d1b487b4801fce@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261023T080000
+DTEND;TZID=Europe/Warsaw:20261023T100000
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdany synchroniczny
+DESCRIPTION:Farmakologia - wykład zdany synchroniczny\n\nHarmonogram Farma
+ cja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:51c680f92524c4f62ff5@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261023T101500
+DTEND;TZID=Europe/Warsaw:20261023T123000
+SUMMARY:Technologia postaci leku (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:TPL II - wykład zdalny synchroniczny\n\nHarmonogram Farmacja I
+ V rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5fdeb769256c256754c4@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261023T133000
+DTEND;TZID=Europe/Warsaw:20261023T180000
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/2D
+DESCRIPTION:Farmakologia - sem+ćw . \; s. 1/2D\n\nHarmonogram Farmacja IV 
+ rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:345693197888da36c9db@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261026T114500
+DTEND;TZID=Europe/Warsaw:20261026T131500
+SUMMARY:Synteza i technologia środków leczniczych (seminarium)
+LOCATION:s.106
+DESCRIPTION:Synteza i technologia środków leczniczych - sem s.106\n\nHarm
+ onogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycz
+ nie.
+END:VEVENT
+BEGIN:VEVENT
+UID:37e6eda87512c212f5e9@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261026T140000
+DTEND;TZID=Europe/Warsaw:20261026T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5a8fbadd3e54426b115f@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261027T081500
+DTEND;TZID=Europe/Warsaw:20261027T103000
+SUMMARY:Bromatologia (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Bromatologia - wykład\; s. 8 parter\n\nHarmonogram Farmacja IV
+  rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:61472c8dcc9b3aa30d6d@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261027T104500
+DTEND;TZID=Europe/Warsaw:20261027T113000
+SUMMARY:Synteza i technologia środków leczniczych (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Synteza i technologia środków leczniczychwykład s. 8 parter\
+ n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane aut
+ omatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:f6f405d9e7a8b26bcf17@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261028T083000
+DTEND;TZID=Europe/Warsaw:20261028T144500
+SUMMARY:Synteza i technologia środków leczniczych (ćwiczenia)
+LOCATION:01/23F
+DESCRIPTION:Synteza i technologia środków leczniczych ćw. 01/23F\n\nHarm
+ onogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycz
+ nie.
+END:VEVENT
+BEGIN:VEVENT
+UID:6ea65eefd1f8bf9f8add@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261029T120000
+DTEND;TZID=Europe/Warsaw:20261029T134500
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s. 106
+DESCRIPTION:Toksykologia - seminarium\; s. 106\n\nHarmonogram Farmacja IV r
+ ok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:981939f90f4dd75dd131@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261029T143000
+DTEND;TZID=Europe/Warsaw:20261029T164500
+SUMMARY:Bromatologia (seminarium)
+LOCATION:s. 4 5 piętro
+DESCRIPTION:Bromatologia - seminarium\; s. 4 5 piętro\n\nHarmonogram Farma
+ cja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:92e758744d38b8a3a417@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261030T080000
+DTEND;TZID=Europe/Warsaw:20261030T100000
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmakologia - wykład zdalny synchroniczny\n\nHarmonogram Farm
+ acja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:fc447fb17d51be6dfe6e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261030T101500
+DTEND;TZID=Europe/Warsaw:20261030T123000
+SUMMARY:Technologia postaci leku (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:TPL II - wykład zdalny synchroniczny\n\nHarmonogram Farmacja I
+ V rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0245e26993c5823b0176@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261030T133000
+DTEND;TZID=Europe/Warsaw:20261030T180000
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/1D
+DESCRIPTION:Farmakologia - sem+ćw . \; s. 1/1D\n\nHarmonogram Farmacja IV 
+ rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:3fce9d5f51d85ecba46b@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261103T081500
+DTEND;TZID=Europe/Warsaw:20261103T103000
+SUMMARY:Bromatologia (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Bromatologia - wykład\; s. 8 parter\n\nHarmonogram Farmacja IV
+  rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0a13e329b9a114cb6cb9@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261103T104500
+DTEND;TZID=Europe/Warsaw:20261103T113000
+SUMMARY:Synteza i technologia środków leczniczych (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Synteza i technologia środków leczniczychwykład s. 8 parter\
+ n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane aut
+ omatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:3cfb131bb060ae7ecfff@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261104T083000
+DTEND;TZID=Europe/Warsaw:20261104T144500
+SUMMARY:Synteza i technologia środków leczniczych (ćwiczenia)
+LOCATION:01/23F
+DESCRIPTION:Synteza i technologia środków leczniczych - ćw. 01/23F\n\nHa
+ rmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automaty
+ cznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:34e002e5a9436d10ff67@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261105T083000
+DTEND;TZID=Europe/Warsaw:20261105T134500
+SUMMARY:Bromatologia (ćwiczenia)
+LOCATION:01/7D
+DESCRIPTION:Bromatologia - ćwiczenia\; 01/7D\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:29eed99abc36c52f5b7a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261105T141500
+DTEND;TZID=Europe/Warsaw:20261105T160000
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s. 106
+DESCRIPTION:Toksykologia - seminarium\; s. 106\n\nHarmonogram Farmacja IV r
+ ok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:16bf733428b2337e60f1@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261106T080000
+DTEND;TZID=Europe/Warsaw:20261106T094500
+SUMMARY:Farmakologia (wykład)
+LOCATION:s. aula D Łazarza 16 CDK
+DESCRIPTION:Farmakologia Wykład s. aula D Łazarza 16 CDK\n\nHarmonogram F
+ armacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:7eeea686cc9cfb8446e0@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261106T104500
+DTEND;TZID=Europe/Warsaw:20261106T151500
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 108
+DESCRIPTION:Farmakologia - sem+ćw .\; s. 108\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:69f70dee2126267dcca2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261106T161500
+DTEND;TZID=Europe/Warsaw:20261106T183000
+SUMMARY:Technologia postaci leku (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:TPL II - wykład zdalny synchroniczny\n\nHarmonogram Farmacja I
+ V rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:af61dfbd3b5ac607e9b3@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261109T114500
+DTEND;TZID=Europe/Warsaw:20261109T131500
+SUMMARY:Synteza i technologia środków leczniczych (seminarium)
+LOCATION:108
+DESCRIPTION:Synteza i technologia środków leczniczych sem 108\n\nHarmonog
+ ram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:8b915f3439a97992b481@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261109T140000
+DTEND;TZID=Europe/Warsaw:20261109T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d7a9433c7010fa488931@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261110T100000
+DTEND;TZID=Europe/Warsaw:20261110T104500
+SUMMARY:Synteza i technologia środków leczniczych (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Synteza i technologia środków leczniczychwykład s. 8 parter\
+ n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane aut
+ omatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:64094b26b7a8be4c3c64@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261112T083000
+DTEND;TZID=Europe/Warsaw:20261112T144500
+SUMMARY:Synteza i technologia środków leczniczych (ćwiczenia)
+LOCATION:01/23F
+DESCRIPTION:Synteza i technologia środków leczniczych - ćw. 01/23F\n\nHa
+ rmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automaty
+ cznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0cb80849cdffa3f1056e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261113T080000
+DTEND;TZID=Europe/Warsaw:20261113T100000
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmakologia - wykład zdalny synchroniczny\n\nHarmonogram Farm
+ acja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:e4599d8f1c9748b7141b@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261113T101500
+DTEND;TZID=Europe/Warsaw:20261113T123000
+SUMMARY:Technologia postaci leku (wykład)
+LOCATION:zdany synchroniczny
+DESCRIPTION:TPL II - wykład zdany synchroniczny\n\nHarmonogram Farmacja IV
+  rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:f3a02fb8f02632628c5d@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261113T133000
+DTEND;TZID=Europe/Warsaw:20261113T180000
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/1D
+DESCRIPTION:Farmakologia - sem+ćw . \; s. 1/1D\n\nHarmonogram Farmacja IV 
+ rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:930bea4f45f4506d668a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261116T114500
+DTEND;TZID=Europe/Warsaw:20261116T131500
+SUMMARY:Synteza i technologia środków leczniczych (seminarium)
+LOCATION:106
+DESCRIPTION:Synteza i technologia środków leczniczych sem 106\n\nHarmonog
+ ram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:306142ef7fd04d2417b0@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261116T140000
+DTEND;TZID=Europe/Warsaw:20261116T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:c7aa442ccf20573930bc@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261117T100000
+DTEND;TZID=Europe/Warsaw:20261117T104500
+SUMMARY:Synteza i technologia środków leczniczych (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Synteza i technologia środków leczniczychwykład s. 8 parter\
+ n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane aut
+ omatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:4bb92d4139368b10a523@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261118T083000
+DTEND;TZID=Europe/Warsaw:20261118T144500
+SUMMARY:Synteza i technologia środków leczniczych (ćwiczenia)
+LOCATION:01/23F
+DESCRIPTION:Synteza i technologia środków leczniczych ćw. 01/23F\n\nHarm
+ onogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycz
+ nie.
+END:VEVENT
+BEGIN:VEVENT
+UID:4ae299e6ba85e5c883e5@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261119T120000
+DTEND;TZID=Europe/Warsaw:20261119T134500
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s. 106
+DESCRIPTION:Toksykologia - seminarium\; s. 106\n\nHarmonogram Farmacja IV r
+ ok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:133f958de4e71396bf42@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261119T143000
+DTEND;TZID=Europe/Warsaw:20261119T164500
+SUMMARY:Bromatologia (seminarium)
+LOCATION:s.107
+DESCRIPTION:Bromatologia - seminarium\; s.107\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:112bf42d9fd99c76f94a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261120T080000
+DTEND;TZID=Europe/Warsaw:20261120T100000
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmakologia - wykład zdalny synchroniczny\n\nHarmonogram Farm
+ acja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5503eeed6144a12580e2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261120T101500
+DTEND;TZID=Europe/Warsaw:20261120T123000
+SUMMARY:Technologia postaci leku (wykład)
+LOCATION:zdany synchroniczny
+DESCRIPTION:TPL- wykład zdany synchroniczny\n\nHarmonogram Farmacja IV rok
+ \, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:4da9a078cffab33c7c93@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261120T131500
+DTEND;TZID=Europe/Warsaw:20261120T174500
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/1D
+DESCRIPTION:Farmakologia - sem+ćw. s. 1/1D\n\nHarmonogram Farmacja IV rok\
+ , wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:748c2184db4f23dd8897@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261123T114500
+DTEND;TZID=Europe/Warsaw:20261123T131500
+SUMMARY:Synteza i technologia środków leczniczych (seminarium)
+LOCATION:s.1/1E
+DESCRIPTION:Synteza i technologia środków leczniczych sem s.1/1E\n\nHarmo
+ nogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatyczn
+ ie.
+END:VEVENT
+BEGIN:VEVENT
+UID:8e18ab5c33f9a17b8978@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261123T140000
+DTEND;TZID=Europe/Warsaw:20261123T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:01fb98604448b6ba3fbf@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261124T100000
+DTEND;TZID=Europe/Warsaw:20261124T104500
+SUMMARY:Synteza i technologia środków leczniczych (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Synteza i technologia środków leczniczychwykład s. 8 parter\
+ n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane aut
+ omatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:587c9b048a2b8cd665df@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261126T083000
+DTEND;TZID=Europe/Warsaw:20261126T134500
+SUMMARY:Bromatologia (ćwiczenia)
+LOCATION:01/7D
+DESCRIPTION:Bromatologia - ćwiczenia\; 01/7D\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0cc6fa4402be12752c70@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261126T141500
+DTEND;TZID=Europe/Warsaw:20261126T160000
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s106
+DESCRIPTION:Toksykologia - seminarium\; s106.\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:67140f9f938f2d9cd8db@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261127T080000
+DTEND;TZID=Europe/Warsaw:20261127T100000
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmakologia - wykład zdalny synchroniczny\n\nHarmonogram Farm
+ acja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:8798d59d3d694a433931@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261127T110000
+DTEND;TZID=Europe/Warsaw:20261127T153000
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/2D
+DESCRIPTION:Farmakologia - sem+ćw . s. 1/2D\n\nHarmonogram Farmacja IV rok
+ \, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:8d5d077f1c5afef4e948@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261130T114500
+DTEND;TZID=Europe/Warsaw:20261130T131500
+SUMMARY:Synteza i technologia środków leczniczych (seminarium)
+LOCATION:s.1/1E
+DESCRIPTION:Synteza i technologia środków leczniczych sem s.1/1E\n\nHarmo
+ nogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatyczn
+ ie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d9885374f8b8a1cd5b90@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261130T140000
+DTEND;TZID=Europe/Warsaw:20261130T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2c24c5611d1ce551b6e8@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261201T100000
+DTEND;TZID=Europe/Warsaw:20261201T104500
+SUMMARY:Synteza i technologia środków leczniczych (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Synteza i technologia środków leczniczychwykład s. 8 parter\
+ n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane aut
+ omatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:eeb2703c8af109590e19@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261201T110000
+DTEND;TZID=Europe/Warsaw:20261201T131500
+SUMMARY:Bromatologia (seminarium)
+LOCATION:s. 01/7D
+DESCRIPTION:Bromatologia - seminarium\; s. 01/7D\n\nHarmonogram Farmacja IV
+  rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:7447d65460c4fa544306@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261203T120000
+DTEND;TZID=Europe/Warsaw:20261203T134500
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s. 106
+DESCRIPTION:Toksykologia - seminarium\; s. 106\n\nHarmonogram Farmacja IV r
+ ok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2f422284f42c1c915a70@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261204T080000
+DTEND;TZID=Europe/Warsaw:20261204T100000
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmakologia - wykład zdalny synchroniczny\n\nHarmonogram Farm
+ acja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:cac099aa7649d91e45a7@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261204T110000
+DTEND;TZID=Europe/Warsaw:20261204T153000
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/1E
+DESCRIPTION:Farmakologia - sem+ćw . s. 1/1E\n\nHarmonogram Farmacja IV rok
+ \, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:be9ee9460fe2f24fd29a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261204T160000
+DTEND;TZID=Europe/Warsaw:20261204T190000
+SUMMARY:FA: Zagadnienia promocji zdrowia
+LOCATION:Zagadnienia promocji zdrowia sala 01/18
+DESCRIPTION:FA - Zagadnienia promocji zdrowia sala 01/18\n\nHarmonogram Far
+ macja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:c1030e30d8d8dd9555af@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261207T140000
+DTEND;TZID=Europe/Warsaw:20261207T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:44d41761b021e5df3e85@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261208T100000
+DTEND;TZID=Europe/Warsaw:20261208T104500
+SUMMARY:Synteza i technologia środków leczniczych (wykład)
+LOCATION:s. 8 parter
+DESCRIPTION:Synteza i technologia środków leczniczych - wykład s. 8 part
+ er\n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane 
+ automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:985a8cb02ff70f9e2e7f@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261210T083000
+DTEND;TZID=Europe/Warsaw:20261210T134500
+SUMMARY:Bromatologia (ćwiczenia)
+LOCATION:01/7D
+DESCRIPTION:Bromatologia - ćwiczenia\; 01/7D\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5ce8747e76b3d09cdacb@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261210T141500
+DTEND;TZID=Europe/Warsaw:20261210T160000
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s106
+DESCRIPTION:Toksykologia - seminarium\; s106.\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:306cd6c50f5ee416e224@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261211T080000
+DTEND;TZID=Europe/Warsaw:20261211T094500
+SUMMARY:Farmakologia (wykład)
+LOCATION:( 1/2D\; 8-9\, 107\,108\,)
+DESCRIPTION:Farmakologia - wykład ( 1/2D\; 8-9\, 107\,108\,)\n\nHarmonogra
+ m Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:6f12603d40af3869abc2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261211T104500
+DTEND;TZID=Europe/Warsaw:20261211T151500
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/1E
+DESCRIPTION:Farmakologia - sem+ćw . s. 1/1E\n\nHarmonogram Farmacja IV rok
+ \, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:faf2b042f0fafa5941ae@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261214T140000
+DTEND;TZID=Europe/Warsaw:20261214T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:bd00815e5c9195f87c37@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261216T170000
+DTEND;TZID=Europe/Warsaw:20261216T191500
+SUMMARY:Distributed Drug Discovery (D3) (seminarium)
+LOCATION:sala 107
+DESCRIPTION:Distributed Drug Discovery (D3): sem sala 107\n\nHarmonogram Fa
+ rmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:37bdbbeda9bd96b20e40@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261217T120000
+DTEND;TZID=Europe/Warsaw:20261217T134500
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s. 106
+DESCRIPTION:Toksykologia - seminarium\; s. 106\n\nHarmonogram Farmacja IV r
+ ok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ead3efbca1b35df24a2f@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261217T143000
+DTEND;TZID=Europe/Warsaw:20261217T164500
+SUMMARY:Bromatologia (seminarium)
+LOCATION:s. 107
+DESCRIPTION:Bromatologia - seminarium\; s. 107\n\nHarmonogram Farmacja IV r
+ ok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d361564a3f0404ec6165@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261218T080000
+DTEND;TZID=Europe/Warsaw:20261218T100000
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmakologia - wykład zdalny synchroniczny\n\nHarmonogram Farm
+ acja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:bb0eeef13362444effeb@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261218T110000
+DTEND;TZID=Europe/Warsaw:20261218T153000
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 109
+DESCRIPTION:Farmakologia - sem+ćw . s. 109\n\nHarmonogram Farmacja IV rok\
+ , wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:9bb4e6f6b2c2cea63b76@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261218T160000
+DTEND;TZID=Europe/Warsaw:20261218T190000
+SUMMARY:FA: Zagadnienia promocji zdrowia
+LOCATION:Zagadnienia promocji zdrowia sala 01/18
+DESCRIPTION:FA - Zagadnienia promocji zdrowia sala 01/18\n\nHarmonogram Far
+ macja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:19368f8e68635c6ef9fb@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261221T140000
+DTEND;TZID=Europe/Warsaw:20261221T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:c99fbbaaa6163f6c5dc7@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261222T083000
+DTEND;TZID=Europe/Warsaw:20261222T104500
+SUMMARY:Distributed Drug Discovery (D3) (warsztat)
+LOCATION:s15
+DESCRIPTION:Distributed Drug Discovery (D3): warsztat s15\n\nHarmonogram Fa
+ rmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:aad8a31515e0776a20c6@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270107T141500
+DTEND;TZID=Europe/Warsaw:20270107T160000
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s. 8
+DESCRIPTION:Toksykologia - seminarium\; s. 8\n\nHarmonogram Farmacja IV rok
+ \, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2cef734cc61f7e6fb605@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270108T080000
+DTEND;TZID=Europe/Warsaw:20270108T100000
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmakologia - wykład zdalny synchroniczny\n\nHarmonogram Farm
+ acja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:50e94843cf25ed242096@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270108T110000
+DTEND;TZID=Europe/Warsaw:20270108T153000
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/2D
+DESCRIPTION:Farmakologia - sem+ćw . s. 1/2D\n\nHarmonogram Farmacja IV rok
+ \, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:a43c21e27332011c1832@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270108T160000
+DTEND;TZID=Europe/Warsaw:20270108T181500
+SUMMARY:Distributed Drug Discovery (D3) (warsztat)
+LOCATION:s.15
+DESCRIPTION:Distributed Drug Discovery (D3): warsztat s.15\n\nHarmonogram F
+ armacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5d0580019d8acf2536fd@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270111T140000
+DTEND;TZID=Europe/Warsaw:20270111T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:82f47dc9117f7b2de0fc@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270113T170000
+DTEND;TZID=Europe/Warsaw:20270113T191500
+SUMMARY:Distributed Drug Discovery (D3) (warsztat)
+LOCATION:s.15
+DESCRIPTION:Distributed Drug Discovery (D3): warsztat s.15\n\nHarmonogram F
+ armacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ce70c6a85ffaef5efd43@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270114T083000
+DTEND;TZID=Europe/Warsaw:20270114T134500
+SUMMARY:Bromatologia (ćwiczenia)
+LOCATION:01/7D
+DESCRIPTION:Bromatologia - ćwiczenia\; 01/7D\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ccc206cc0c1b1738d398@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270114T141500
+DTEND;TZID=Europe/Warsaw:20270114T160000
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s. 106
+DESCRIPTION:Toksykologia - seminarium\; s. 106\n\nHarmonogram Farmacja IV r
+ ok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:f74221ce342e6ede8bb3@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270115T080000
+DTEND;TZID=Europe/Warsaw:20270115T094500
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmakologia - wykład zdalny synchroniczny\n\nHarmonogram Farm
+ acja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d8105ecbb8638b5adbe2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270115T104500
+DTEND;TZID=Europe/Warsaw:20270115T151500
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/2D
+DESCRIPTION:Farmakologia - sem+ćw .s. 1/2D\n\nHarmonogram Farmacja IV rok\
+ , wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:9d0db16e1a692251ae1f@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270115T153000
+DTEND;TZID=Europe/Warsaw:20270115T174500
+SUMMARY:Distributed Drug Discovery (D3) (warsztat)
+LOCATION:15
+DESCRIPTION:Distributed Drug Discovery (D3): warsztat 15\n\nHarmonogram Far
+ macja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:3fe7cdeb5c9a2ff4b414@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270118T140000
+DTEND;TZID=Europe/Warsaw:20270118T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:a34af3b3f70434ab9f9b@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270120T170000
+DTEND;TZID=Europe/Warsaw:20270120T200000
+SUMMARY:Distributed Drug Discovery (D3) (warsztat)
+LOCATION:15
+DESCRIPTION:Distributed Drug Discovery (D3): warsztat 15\n\nHarmonogram Far
+ macja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0242fa96b5d12189ed7b@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270121T120000
+DTEND;TZID=Europe/Warsaw:20270121T134500
+SUMMARY:Toksykologia (seminarium)
+LOCATION:s. 106
+DESCRIPTION:Toksykologia - seminarium\; s. 106\n\nHarmonogram Farmacja IV r
+ ok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:b093a015abb7e8e74193@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270121T143000
+DTEND;TZID=Europe/Warsaw:20270121T164500
+SUMMARY:Bromatologia (ćwiczenia)
+LOCATION:01/7D
+DESCRIPTION:Bromatologia - ćwiczenia\; 01/7D\n\nHarmonogram Farmacja IV ro
+ k\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:209abe37318386da6ac2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270122T080000
+DTEND;TZID=Europe/Warsaw:20270122T094500
+SUMMARY:Farmakologia (wykład)
+LOCATION:zdalny
+DESCRIPTION:Farmakologia - wykład zdalny\n\nHarmonogram Farmacja IV rok\, 
+ wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:6be4b6418741282eea26@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270122T110000
+DTEND;TZID=Europe/Warsaw:20270122T153000
+SUMMARY:Farmakologia (sem.+ćw.)
+LOCATION:s. 1/1E
+DESCRIPTION:Farmakologia - sem+ćw . \; s. 1/1E\n\nHarmonogram Farmacja IV 
+ rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:700e2459878c286a3f3a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270122T154500
+DTEND;TZID=Europe/Warsaw:20270122T171500
+SUMMARY:Distributed Drug Discovery (D3) (warsztat)
+LOCATION:15
+DESCRIPTION:Distributed Drug Discovery (D3): warsztat 15\n\nHarmonogram Far
+ macja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:a52e8e285128a78818ce@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270122T171500
+DTEND;TZID=Europe/Warsaw:20270122T184500
+SUMMARY:Distributed Drug Discovery (D3) (warsztat)
+LOCATION:01/13
+DESCRIPTION:Distributed Drug Discovery (D3): warsztat 01/13\n\nHarmonogram 
+ Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ca4e2cefa9e46f1c5f8c@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270125T140000
+DTEND;TZID=Europe/Warsaw:20270125T200000
+SUMMARY:Technologia postaci leku
+LOCATION:s. 01/105 G
+DESCRIPTION:TPL\; s. 01/105 G\n\nHarmonogram Farmacja IV rok\, wersja z 20.
+ 11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2c1fdfbc8541cefb4f0b@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270126T090000
+DTEND;TZID=Europe/Warsaw:20270126T111500
+SUMMARY:Distributed Drug Discovery (D3) (warsztat)
+LOCATION:01/13
+DESCRIPTION:Distributed Drug Discovery (D3): warsztat 01/13\n\nHarmonogram 
+ Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:8557777ee64546bbf3d4@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270126T120000
+DTEND;TZID=Europe/Warsaw:20270126T150000
+SUMMARY:FA: Zagadnienia promocji zdrowia
+LOCATION:Zagadnienia promocji zdrowia sala 01/18
+DESCRIPTION:FA - Zagadnienia promocji zdrowia sala 01/18\n\nHarmonogram Far
+ macja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:cfc79c54e1172b009bd2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270127T090000
+DTEND;TZID=Europe/Warsaw:20270127T103000
+SUMMARY:Distributed Drug Discovery (D3) (warsztat)
+LOCATION:01/13
+DESCRIPTION:Distributed Drug Discovery (D3): warsztat 01/13\n\nHarmonogram 
+ Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:75a25d469b02f56756f9@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270129T080000
+DTEND;TZID=Europe/Warsaw:20270129T094500
+SUMMARY:Farmakologia (wykład)
+LOCATION:1/1D\, 1/2D\, 8
+DESCRIPTION:Farmakologia - wykład\; 1/1D\, 1/2D\, 8\n\nHarmonogram Farmacj
+ a IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ce89d4efa7f176014ff6@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270129T101500
+DTEND;TZID=Europe/Warsaw:20270129T114500
+SUMMARY:Distributed Drug Discovery (D3) (warsztat)
+LOCATION:15
+DESCRIPTION:Distributed Drug Discovery (D3): warsztat 15\n\nHarmonogram Far
+ macja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:3b67d646a086b3d42af2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270129T121500
+DTEND;TZID=Europe/Warsaw:20270129T143000
+SUMMARY:FA: Zagadnienia promocji zdrowia
+LOCATION:Zagadnienia promocji zdrowia sala 01/18
+DESCRIPTION:FA - Zagadnienia promocji zdrowia sala 01/18\n\nHarmonogram Far
+ macja IV rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+END:VCALENDAR

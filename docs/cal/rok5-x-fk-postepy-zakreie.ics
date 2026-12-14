@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//plan-farmacja//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:V rok: FK: Postepy w zakreie chemioterapii schorzeń infekcyjn
+ ych
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:05d228e64d60ee8b5666@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261019T150000
+DTEND;TZID=Europe/Warsaw:20261019T174500
+SUMMARY:FP: Badania przedkliniczne procesów ADME- metodyka badań (wykład
+ )
+LOCATION:metodyka badań 16\,15-18.30 Wykład e-learning \;FK Postepy w zak
+ reie chemioterapii schorzeń 
+DESCRIPTION:FP -Badania przedkliniczne procesów ADME- metodyka badań 16\,
+ 15-18.30 Wykład e-learning \;FK Postepy w zakreie chemioterapii schorzeń
+  infekcyjnych 15.00-16.30 Wykład elearning\n\nHarmonogram Farmacja V rok\
+ , wersja z 09.12.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:7dd976e82a922ff71beb@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261026T150000
+DTEND;TZID=Europe/Warsaw:20261026T163000
+SUMMARY:FA: Aspekty terapii schorzeń nowotworowych (wykład)
+LOCATION:elearning -aspekty terapii schorzeń nowotworowych 15.00-16.30 s. 
+ \;FK Postepy w zakreie che
+DESCRIPTION:FA wykład elearning -aspekty terapii schorzeń nowotworowych 1
+ 5.00-16.30 s. \;FK Postepy w zakreie chemioterapii schorzeń infekcyjnych 
+ 15.30-17.45 Wykład elearning\n\nHarmonogram Farmacja V rok\, wersja z 09.
+ 12.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:a66aa8da88cc9a30d31f@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261109T150000
+DTEND;TZID=Europe/Warsaw:20261109T181500
+SUMMARY:FA: Aspekty terapii schorzeń nowotworowych (wykład)
+LOCATION:elearning -aspekty terapii schorzeń nowotworowych 15.00-16.30 s.\
+ ; Wykład e-learning\; FK Po
+DESCRIPTION:FA wykład elearning -aspekty terapii schorzeń nowotworowych 1
+ 5.00-16.30 s.\; Wykład e-learning\; FK Postepy w zakreie chemioterapii sc
+ horzeń infekcyjnych 15.00-18.00\n\nHarmonogram Farmacja V rok\, wersja z 
+ 09.12.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0b7bd063572745e7ed45@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261116T150000
+DTEND;TZID=Europe/Warsaw:20261116T181500
+SUMMARY:FK: Postepy w zakreie chemioterapii schorzeń infekcyjnych (wykład
+ )
+LOCATION:elearning\;FA wykład elearning -aspekty terapii schorzeń nowotwo
+ rowych 15.00- 16.30
+DESCRIPTION:FK Postepy w zakreie chemioterapii schorzeń infekcyjnych 15.00
+ -17.15 Wykład elearning\;FA wykład elearning -aspekty terapii schorzeń 
+ nowotworowych 15.00- 16.30\n\nHarmonogram Farmacja V rok\, wersja z 09.12.
+ 2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:cfcb378ec292b0ecea54@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261123T150000
+DTEND;TZID=Europe/Warsaw:20261123T171500
+SUMMARY:FK: Postepy w zakreie chemioterapii schorzeń infekcyjnych (wykład
+ )
+LOCATION:elearning
+DESCRIPTION:FK Postepy w zakreie chemioterapii schorzeń infekcyjnych 15.00
+ -17.15 Wykład elearning\n\nHarmonogram Farmacja V rok\, wersja z 09.12.20
+ 26. Zmiany pobierane automatycznie.
+END:VEVENT
+END:VCALENDAR

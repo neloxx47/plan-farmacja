@@ -1,0 +1,83 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//plan-farmacja//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:V rok: FA: Wybrane aspekty farmakoterapii w czasie ciąży i k
+ armienia piersią
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:c8bfe35103edf8517fc5@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261005T150000
+DTEND;TZID=Europe/Warsaw:20261005T174500
+SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
+ rsią (wykład)
+LOCATION:elearning -Wybrane aspekty farmakoterapii w czasie ciąży i karmi
+ enia piersią 15.00-17.15 \;
+DESCRIPTION:FA wykład elearning -Wybrane aspekty farmakoterapii w czasie c
+ iąży i karmienia piersią 15.00-17.15 \; FKl wykład elearning -aspekty 
+ terapii schorzeń nowotworowych 15.00-16.30\; FP wykład elearning leki ge
+ neryczne 15.00-17.15\n\nHarmonogram Farmacja V rok\, wersja z 09.12.2026. 
+ Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:c206f9e3bb86ce8ae9e0@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261009T150000
+DTEND;TZID=Europe/Warsaw:20261009T171500
+SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
+ rsią (wykład)
+LOCATION:15.00- 17.15\; FKl wykład elearning -aspekty terapii schorzeń no
+ wotworowych 15.00- 16.30
+DESCRIPTION:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia
+  piersią 15.00- 17.15\; FKl wykład elearning -aspekty terapii schorzeń 
+ nowotworowych 15.00- 16.30\n\nHarmonogram Farmacja V rok\, wersja z 09.12.
+ 2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:b5625c20ea432f244499@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261020T161500
+DTEND;TZID=Europe/Warsaw:20261020T183000
+SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
+ rsią (seminarium)
+LOCATION:106\; FP: 16:15 - 18:30 Technologiczne aspekty wytwarzania leków 
+ Wykład s. 1/1D
+DESCRIPTION:FA: 16:15-17.45 Wybrane aspekty farmakoterapii w czasie ciąży
+  i karmienia piersią sem 106\; FP: 16:15 - 18:30 Technologiczne aspekty w
+ ytwarzania leków Wykład s. 1/1D\n\nHarmonogram Farmacja V rok\, wersja z
+  09.12.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0a0407e05571cd15bbc6@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261028T161500
+DTEND;TZID=Europe/Warsaw:20261028T183000
+SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
+ rsią (seminarium)
+LOCATION:106 (FA)
+DESCRIPTION:Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
+ rsią sem 106 (FA)\n\nHarmonogram Farmacja V rok\, wersja z 09.12.2026. Zm
+ iany pobierane automatycznie.
+END:VEVENT
+END:VCALENDAR

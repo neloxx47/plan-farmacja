@@ -1,0 +1,119 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//plan-farmacja//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:IV rok: Wybrane zagadnienia z kosmetologii i chemii kosmetyczn
+ ej – gr 1
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fb0b49771885aaec336e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261124T183000
+DTEND;TZID=Europe/Warsaw:20261124T200000
+SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (wykład)
+LOCATION:elearning
+DESCRIPTION:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej wykła
+ d elearning\n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany p
+ obierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ebd3c9874ca0cddeca8f@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261127T163000
+DTEND;TZID=Europe/Warsaw:20261127T180000
+SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (wykład)
+LOCATION:elearning
+DESCRIPTION:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej wykła
+ d elearning\n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany p
+ obierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:f56c16f76e9f84ef7563@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261130T100000
+DTEND;TZID=Europe/Warsaw:20261130T113000
+SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (seminariu
+ m)
+LOCATION:GR 1sem s.1/1E
+DESCRIPTION:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej GR 1se
+ m s.1/1E\n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobi
+ erane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:8e313a73dc6d00a7fe1f@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261130T151500
+DTEND;TZID=Europe/Warsaw:20261130T164500
+SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej
+DESCRIPTION:Wybrane zagadnienia z kosmetologii gr\n\nHarmonogram Farmacja I
+ V rok\, wersja z 20.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:21500b4cff29643fc3c2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261203T170000
+DTEND;TZID=Europe/Warsaw:20261203T183000
+SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (seminariu
+ m)
+LOCATION:GR 1sem 106
+DESCRIPTION:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej GR 1se
+ m 106\n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobiera
+ ne automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:622d5f29c49d0f8d4184@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261207T111500
+DTEND;TZID=Europe/Warsaw:20261207T124500
+SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (seminariu
+ m)
+LOCATION:GR 1sem 01/18
+DESCRIPTION:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej GR 1se
+ m 01/18\n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany pobie
+ rane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:85056b0e22e33744800a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261209T100000
+DTEND;TZID=Europe/Warsaw:20261209T113000
+SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (seminariu
+ m)
+LOCATION:GR 1sem s\,4\; 5
+DESCRIPTION:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej GR 1se
+ m s\,4\; 5\n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany po
+ bierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:4c549c3b351845aff527@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261221T103000
+DTEND;TZID=Europe/Warsaw:20261221T124500
+SUMMARY:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej (seminariu
+ m)
+LOCATION:GR 1\; sem\; s. 107
+DESCRIPTION:Wybrane zagadnienia z kosmetologii i chemii kosmetycznej GR 1\;
+  sem\; s. 107\n\nHarmonogram Farmacja IV rok\, wersja z 20.11.2026. Zmiany
+  pobierane automatycznie.
+END:VEVENT
+END:VCALENDAR

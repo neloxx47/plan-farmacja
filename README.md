@@ -42,6 +42,13 @@ strona wydziału ──► GitHub Actions (2× dziennie) ──► docs/data/rok
 7. Po 1–2 minutach aplikacja będzie pod adresem
    `https://TWOJA-NAZWA.github.io/plan-farmacja/`.
 
+## Plan w kalendarzu (Google / iPhone)
+
+Automat generuje też pliki kalendarza w `docs/cal/`: osobny dla każdej grupy
+(np. `rok3-B1.ics`), dla każdego fakultetu/grupy z numerem i dla sesji.
+W aplikacji: **⚙︎ Grupy → 📅 Dodaj do kalendarza** – pokazuje linki dla Twoich ustawień.
+Subskrybowany kalendarz sam się aktualizuje, gdy wydział zmieni harmonogram.
+
 ## Instalacja na telefonie
 
 To aplikacja instalowana z przeglądarki (PWA): ma własną ikonę, otwiera się

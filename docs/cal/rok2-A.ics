@@ -1,0 +1,1015 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//plan-farmacja//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Farmacja II rok – gr. A
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:dc897cd891257d83dc79@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261002T120000
+DTEND;TZID=Europe/Warsaw:20261002T133000
+SUMMARY:Farmacja fizyczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmacja fizyczna wykład zdalny synchroniczny\n\nHarmonogram F
+ armacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:a51ebcffd02798b99254@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261002T140000
+DTEND;TZID=Europe/Warsaw:20261002T153000
+SUMMARY:Biologia molekularna
+LOCATION:zdalnie synchroniczne
+DESCRIPTION:Biologia molekularna - zdalnie synchroniczne\n\nHarmonogram Far
+ macja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ef261add4b6229465528@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261005T080000
+DTEND;TZID=Europe/Warsaw:20261005T123000
+SUMMARY:Biochemia (ćwiczenia)
+LOCATION:s. 01/15
+DESCRIPTION:Biochemia - ćw s. 01/15\n\nHarmonogram Farmacja II rok\, wersj
+ a z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5df1e7243cfb160c0628@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261005T151500
+DTEND;TZID=Europe/Warsaw:20261005T164500
+SUMMARY:Chemia analityczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Chemia analityczna - wykład zdalny synchroniczny\n\nHarmonogra
+ m Farmacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:f1a4d2c1f7366fb7a515@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261006T080000
+DTEND;TZID=Europe/Warsaw:20261006T093000
+SUMMARY:Chemia analityczna (seminarium)
+LOCATION:s. 3
+DESCRIPTION:Chemia analityczna sem s. 3\n\nHarmonogram Farmacja II rok\, we
+ rsja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:f04a600c74a6b2c8782d@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261006T094500
+DTEND;TZID=Europe/Warsaw:20261006T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:dd99e597b8e57a8a82be@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261006T123000
+DTEND;TZID=Europe/Warsaw:20261006T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:dcf1b7f4e94d8fa00d81@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261007T140000
+DTEND;TZID=Europe/Warsaw:20261007T153000
+SUMMARY:Farmacja fizyczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmacja fizyczna wykład zdalny synchroniczny\n\nHarmonogram F
+ armacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:4acc5444eab7bf3d50b1@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261007T154500
+DTEND;TZID=Europe/Warsaw:20261007T171500
+SUMMARY:Biologia molekularna
+LOCATION:zdalnie synchroniczne
+DESCRIPTION:Biologia molekularna - zdalnie synchroniczne\n\nHarmonogram Far
+ macja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:f2a72669e2a3d0b034e0@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261008T133000
+DTEND;TZID=Europe/Warsaw:20261008T150000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:3be5ecc4ed7b54cd051c@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261012T080000
+DTEND;TZID=Europe/Warsaw:20261012T123000
+SUMMARY:Biochemia (ćwiczenia)
+LOCATION:s. 01/15
+DESCRIPTION:Biochemia - ćw s. 01/15\n\nHarmonogram Farmacja II rok\, wersj
+ a z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:3d1da8fb46f3844ec237@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261012T153000
+DTEND;TZID=Europe/Warsaw:20261012T174500
+SUMMARY:Chemia analityczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Chemia analityczna - wykład zdalny synchroniczny\n\nHarmonogra
+ m Farmacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:31029be1e17831d0ae75@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261013T080000
+DTEND;TZID=Europe/Warsaw:20261013T093000
+SUMMARY:Chemia analityczna (seminarium)
+LOCATION:s. 3
+DESCRIPTION:Chemia analityczna sem s. 3\n\nHarmonogram Farmacja II rok\, we
+ rsja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ba3c9b73f4ba64faa4a5@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261013T094500
+DTEND;TZID=Europe/Warsaw:20261013T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:247eeb6b15ec84f7d034@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261013T123000
+DTEND;TZID=Europe/Warsaw:20261013T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:68c34539ef1fb1158e96@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261014T140000
+DTEND;TZID=Europe/Warsaw:20261014T153000
+SUMMARY:Farmacja fizyczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmacja fizyczna wykład zdalny synchroniczny\n\nHarmonogram F
+ armacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:a5df27577d8b63acfcf2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261014T154500
+DTEND;TZID=Europe/Warsaw:20261014T171500
+SUMMARY:Biologia molekularna
+LOCATION:zdalnie synchroniczne
+DESCRIPTION:Biologia molekularna - zdalnie synchroniczne\n\nHarmonogram Far
+ macja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:037e6e626d54d4496f1b@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261015T083000
+DTEND;TZID=Europe/Warsaw:20261015T121500
+SUMMARY:Chemia analityczna (ćwiczenia)
+LOCATION:s 014
+DESCRIPTION:Chemia analityczna -ćw. s 014\n\nHarmonogram Farmacja II rok\,
+  wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:88db033f2b0fe7f2e461@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261015T153000
+DTEND;TZID=Europe/Warsaw:20261015T170000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:21f5bea3b57f751f4b82@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261016T090000
+DTEND;TZID=Europe/Warsaw:20261016T124500
+SUMMARY:Biologia molekularna (ćwiczenia)
+LOCATION:01/12
+DESCRIPTION:Biologia molekularna ćwiczenia 01/12\n\nHarmonogram Farmacja I
+ I rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:f15f69e9a3e42b86d534@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261019T080000
+DTEND;TZID=Europe/Warsaw:20261019T123000
+SUMMARY:Biochemia (ćwiczenia)
+LOCATION:s. 01/15
+DESCRIPTION:Biochemia - ćw s. 01/15\n\nHarmonogram Farmacja II rok\, wersj
+ a z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2b31b6aae1032f8b607b@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261020T080000
+DTEND;TZID=Europe/Warsaw:20261020T093000
+SUMMARY:Chemia analityczna (seminarium)
+LOCATION:s. 3
+DESCRIPTION:Chemia analityczna sem s. 3\n\nHarmonogram Farmacja II rok\, we
+ rsja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:a49fccfc6dcdf1790b72@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261020T094500
+DTEND;TZID=Europe/Warsaw:20261020T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:c68e419f23439b40d8ed@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261020T123000
+DTEND;TZID=Europe/Warsaw:20261020T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:04fc0c889d828ccaeb25@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261021T140000
+DTEND;TZID=Europe/Warsaw:20261021T153000
+SUMMARY:Farmacja fizyczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmacja fizyczna wykład zdalny synchroniczny\n\nHarmonogram F
+ armacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:c87d0608f2795214f786@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261021T160000
+DTEND;TZID=Europe/Warsaw:20261021T173000
+SUMMARY:Biologia molekularna
+LOCATION:zdalnie synchroniczne
+DESCRIPTION:Biologia molekularna - zdalnie synchroniczne\n\nHarmonogram Far
+ macja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d7c71292bf3eaef1603e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261022T083000
+DTEND;TZID=Europe/Warsaw:20261022T121500
+SUMMARY:Chemia analityczna (ćwiczenia)
+LOCATION:s 014
+DESCRIPTION:Chemia analityczna -ćw. s 014\n\nHarmonogram Farmacja II rok\,
+  wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d6c1514bab4bbb52c0d4@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261022T153000
+DTEND;TZID=Europe/Warsaw:20261022T170000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d4e535aed9867f3d382f@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261023T090000
+DTEND;TZID=Europe/Warsaw:20261023T124500
+SUMMARY:Biologia molekularna (ćwiczenia)
+LOCATION:01/12
+DESCRIPTION:Biologia molekularna ćwiczenia 01/12\n\nHarmonogram Farmacja I
+ I rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0adda04848d6be7a1247@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261026T080000
+DTEND;TZID=Europe/Warsaw:20261026T123000
+SUMMARY:Biochemia (ćwiczenia)
+LOCATION:s 01/15
+DESCRIPTION:Biochemia - ćw s 01/15\n\nHarmonogram Farmacja II rok\, wersja
+  z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0360c6a770b77dfb2968@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261027T080000
+DTEND;TZID=Europe/Warsaw:20261027T093000
+SUMMARY:Chemia analityczna (seminarium)
+LOCATION:s. 3
+DESCRIPTION:Chemia analityczna sem s. 3\n\nHarmonogram Farmacja II rok\, we
+ rsja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:b81badc4668c8f3796c0@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261027T094500
+DTEND;TZID=Europe/Warsaw:20261027T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:14b3cb7edffff9da2790@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261027T123000
+DTEND;TZID=Europe/Warsaw:20261027T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:945f3e5747414158c8ab@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261028T140000
+DTEND;TZID=Europe/Warsaw:20261028T153000
+SUMMARY:Farmacja fizyczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmacja fizyczna wykład zdalny synchroniczny\n\nHarmonogram F
+ armacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5237845cab800e5b61cf@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261028T154500
+DTEND;TZID=Europe/Warsaw:20261028T171500
+SUMMARY:Biologia molekularna
+LOCATION:zdalnie synchroniczne
+DESCRIPTION:Biologia molekularna - zdalnie synchroniczne\n\nHarmonogram Far
+ macja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d18042e8dd1994983a61@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261029T083000
+DTEND;TZID=Europe/Warsaw:20261029T121500
+SUMMARY:Chemia analityczna (ćwiczenia)
+LOCATION:s 014
+DESCRIPTION:Chemia analityczna -ćw. s 014\n\nHarmonogram Farmacja II rok\,
+  wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d49f9115455b0b16637e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261029T153000
+DTEND;TZID=Europe/Warsaw:20261029T170000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2a996ec574c593228ca5@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261030T090000
+DTEND;TZID=Europe/Warsaw:20261030T124500
+SUMMARY:Biologia molekularna (ćwiczenia)
+LOCATION:01/12
+DESCRIPTION:Biologia molekularna ćwiczenia 01/12\n\nHarmonogram Farmacja I
+ I rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:c58afe58aaaa3492037d@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261103T094500
+DTEND;TZID=Europe/Warsaw:20261103T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:cf354642d231af1d1ffe@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261103T123000
+DTEND;TZID=Europe/Warsaw:20261103T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:a7231a48962752af03d7@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261104T140000
+DTEND;TZID=Europe/Warsaw:20261104T153000
+SUMMARY:Farmacja fizyczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmacja fizyczna wykład zdalny synchroniczny\n\nHarmonogram F
+ armacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0daa4b9d67a508292d7e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261105T153000
+DTEND;TZID=Europe/Warsaw:20261105T170000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalmy synchroniczny
+DESCRIPTION:Biochemia - wykład zdalmy synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:70913047b9aa2847db79@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261106T090000
+DTEND;TZID=Europe/Warsaw:20261106T124500
+SUMMARY:Biologia molekularna (ćwiczenia)
+LOCATION:01/12
+DESCRIPTION:Biologia molekularna ćwiczenia 01/12\n\nHarmonogram Farmacja I
+ I rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d976805b90eced7e5588@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261109T080000
+DTEND;TZID=Europe/Warsaw:20261109T123000
+SUMMARY:Biochemia (ćwiczenia)
+LOCATION:s 01/15
+DESCRIPTION:Biochemia - ćw s 01/15\n\nHarmonogram Farmacja II rok\, wersja
+  z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0d55c41d129142f9219e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261110T080000
+DTEND;TZID=Europe/Warsaw:20261110T093000
+SUMMARY:Chemia analityczna (seminarium)
+LOCATION:s. 3
+DESCRIPTION:Chemia analityczna sem s. 3\n\nHarmonogram Farmacja II rok\, we
+ rsja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d76964f5908396aec20e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261110T094500
+DTEND;TZID=Europe/Warsaw:20261110T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:dbd8491736abd7f946d3@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261110T123000
+DTEND;TZID=Europe/Warsaw:20261110T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5042b93baeca23215432@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261112T083000
+DTEND;TZID=Europe/Warsaw:20261112T121500
+SUMMARY:Chemia analityczna (ćwiczenia)
+LOCATION:s 014
+DESCRIPTION:Chemia analityczna -ćw. s 014\n\nHarmonogram Farmacja II rok\,
+  wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:31f61155de7662fdc546@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261112T153000
+DTEND;TZID=Europe/Warsaw:20261112T170000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:51638b1e3a3ad4c5edf1@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261113T090000
+DTEND;TZID=Europe/Warsaw:20261113T124500
+SUMMARY:Biologia molekularna (ćwiczenia)
+LOCATION:01/12
+DESCRIPTION:Biologia molekularna ćwiczenia 01/12\n\nHarmonogram Farmacja I
+ I rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2084a3116af1b8323d2d@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261116T080000
+DTEND;TZID=Europe/Warsaw:20261116T123000
+SUMMARY:Biochemia (ćwiczenia)
+LOCATION:s. 01/15
+DESCRIPTION:Biochemia - ćw s. 01/15\n\nHarmonogram Farmacja II rok\, wersj
+ a z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:a9f2fc527542bf8ba33a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261117T080000
+DTEND;TZID=Europe/Warsaw:20261117T093000
+SUMMARY:Chemia analityczna (seminarium)
+LOCATION:s. 3
+DESCRIPTION:Chemia analityczna sem s. 3\n\nHarmonogram Farmacja II rok\, we
+ rsja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:acf549f4c9c0d219f3e9@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261117T094500
+DTEND;TZID=Europe/Warsaw:20261117T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:8dd0e7120adc3a3f4336@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261117T123000
+DTEND;TZID=Europe/Warsaw:20261117T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0eaffa4059f982cb4eb5@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261118T161500
+DTEND;TZID=Europe/Warsaw:20261118T174500
+SUMMARY:Farmacja fizyczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmacja fizyczna wykład zdalny synchroniczny\n\nHarmonogram F
+ armacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:50a9509c5e97a04b8b77@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261119T083000
+DTEND;TZID=Europe/Warsaw:20261119T121500
+SUMMARY:Chemia analityczna (ćwiczenia)
+LOCATION:s 014
+DESCRIPTION:Chemia analityczna -ćw. s 014\n\nHarmonogram Farmacja II rok\,
+  wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0f6999743601da5a6d49@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261119T153000
+DTEND;TZID=Europe/Warsaw:20261119T170000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:b654c2e25337c51045d2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261120T090000
+DTEND;TZID=Europe/Warsaw:20261120T124500
+SUMMARY:Biologia molekularna (ćwiczenia)
+LOCATION:01/12
+DESCRIPTION:Biologia molekularna ćwiczenia 01/12\n\nHarmonogram Farmacja I
+ I rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:337aa82e9be3d3d774d8@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261123T080000
+DTEND;TZID=Europe/Warsaw:20261123T123000
+SUMMARY:Biochemia (ćwiczenia)
+LOCATION:s. 01/15
+DESCRIPTION:Biochemia - ćw s. 01/15\n\nHarmonogram Farmacja II rok\, wersj
+ a z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:4a87baa5fa3697dc954a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261124T080000
+DTEND;TZID=Europe/Warsaw:20261124T093000
+SUMMARY:Chemia analityczna (seminarium)
+LOCATION:s. 3
+DESCRIPTION:Chemia analityczna sem. - s. 3\n\nHarmonogram Farmacja II rok\,
+  wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:827c55c82b2f2d065fd6@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261124T094500
+DTEND;TZID=Europe/Warsaw:20261124T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:9dc89f8c247851d49e1c@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261124T123000
+DTEND;TZID=Europe/Warsaw:20261124T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:56a328a57997791025c2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261125T080000
+DTEND;TZID=Europe/Warsaw:20261125T101500
+SUMMARY:Psychologia z socjologią
+LOCATION:aula A\; CDK - ul. Łazarza 16
+DESCRIPTION:Psychologia z socjologią - aula A\; CDK - ul. Łazarza 16\n\nH
+ armonogram Farmacja II rok\, wersja z 03.11.2026. Zmiany pobierane automat
+ ycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:53b95ca0a0a01406b440@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261125T161500
+DTEND;TZID=Europe/Warsaw:20261125T174500
+SUMMARY:Farmacja fizyczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmacja fizyczna wykład zdalny synchroniczny\n\nHarmonogram F
+ armacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:de71197b8777bf0df0d8@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261126T083000
+DTEND;TZID=Europe/Warsaw:20261126T121500
+SUMMARY:Chemia analityczna (ćwiczenia)
+LOCATION:s 014
+DESCRIPTION:Chemia analityczna -ćw. s 014\n\nHarmonogram Farmacja II rok\,
+  wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:57034151767632344d16@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261126T133000
+DTEND;TZID=Europe/Warsaw:20261126T150000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:7d079972cd2fc4c5205a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261130T080000
+DTEND;TZID=Europe/Warsaw:20261130T123000
+SUMMARY:Biochemia (ćwiczenia)
+LOCATION:s. 01/15
+DESCRIPTION:Biochemia - ćw s. 01/15\n\nHarmonogram Farmacja II rok\, wersj
+ a z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:e2e6ae4bbfdf06ea5915@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261130T150000
+DTEND;TZID=Europe/Warsaw:20261130T171500
+SUMMARY:Wybrane metody medycyny naturalnej (wykład)
+LOCATION:skuteczność i bezpieczeństwo wykład elearning
+DESCRIPTION:Wybrane metody medycyny naturalnej - skuteczność i bezpiecze
+ ństwo wykład elearning\n\nHarmonogram Farmacja II rok\, wersja z 03.11.2
+ 026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:aee54efc32d043f57257@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261201T094500
+DTEND;TZID=Europe/Warsaw:20261201T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:b1aca8c616fe9e1fcce4@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261201T123000
+DTEND;TZID=Europe/Warsaw:20261201T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:78fc79a2544a46a72a72@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261202T161500
+DTEND;TZID=Europe/Warsaw:20261202T174500
+SUMMARY:Farmacja fizyczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmacja fizyczna wykład zdalny synchroniczny\n\nHarmonogram F
+ armacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ea391d2bd787405f05ac@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261203T133000
+DTEND;TZID=Europe/Warsaw:20261203T150000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:049901a5407f0f3336ae@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261207T080000
+DTEND;TZID=Europe/Warsaw:20261207T123000
+SUMMARY:Biochemia (ćwiczenia)
+LOCATION:s 01/15
+DESCRIPTION:Biochemia - ćw s 01/15\n\nHarmonogram Farmacja II rok\, wersja
+  z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:14f9b2f57827e2a88a50@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261208T094500
+DTEND;TZID=Europe/Warsaw:20261208T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0e81fede9cd7b642864d@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261208T123000
+DTEND;TZID=Europe/Warsaw:20261208T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:e67e2ec4ad25158ad551@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261209T134500
+DTEND;TZID=Europe/Warsaw:20261209T160000
+SUMMARY:Wybrane metody medycyny naturalnej (wykład)
+LOCATION:skuteczność i bezpieczeństwo wykład elearning
+DESCRIPTION:Wybrane metody medycyny naturalnej - skuteczność i bezpiecze
+ ństwo wykład elearning\n\nHarmonogram Farmacja II rok\, wersja z 03.11.2
+ 026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:f14f9bbad0071831d487@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261209T161500
+DTEND;TZID=Europe/Warsaw:20261209T174500
+SUMMARY:Farmacja fizyczna (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Farmacja fizyczna wykład zdalny synchroniczny\n\nHarmonogram F
+ armacja II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:537f2b8e451da7f18942@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261210T133000
+DTEND;TZID=Europe/Warsaw:20261210T150000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:3564e3aa8a0eb2e5fd7f@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261211T093000
+DTEND;TZID=Europe/Warsaw:20261211T114500
+SUMMARY:Psychologia z socjologią
+LOCATION:aula C\; CDK - ul. Łazarza 16
+DESCRIPTION:Psychologia z socjologią - aula C\; CDK - ul. Łazarza 16\n\nH
+ armonogram Farmacja II rok\, wersja z 03.11.2026. Zmiany pobierane automat
+ ycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:f9c1bdf58e3498f85a2e@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261215T094500
+DTEND;TZID=Europe/Warsaw:20261215T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2ae5d440de2b54550af5@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261215T123000
+DTEND;TZID=Europe/Warsaw:20261215T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:1a4aa855e30a5ce26819@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261216T090000
+DTEND;TZID=Europe/Warsaw:20261216T111500
+SUMMARY:Wybrane metody medycyny naturalnej (wykład)
+LOCATION:skuteczność i bezpieczeństwo wykład elearning
+DESCRIPTION:Wybrane metody medycyny naturalnej - skuteczność i bezpiecze
+ ństwo wykład elearning\n\nHarmonogram Farmacja II rok\, wersja z 03.11.2
+ 026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:e3a1e92460583ea95ff8@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261217T133000
+DTEND;TZID=Europe/Warsaw:20261217T150000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:8a95244c2fe1302fdfcd@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261218T093000
+DTEND;TZID=Europe/Warsaw:20261218T114500
+SUMMARY:Psychologia z socjologią
+LOCATION:aula C\; CDK - ul. Łazarza 16
+DESCRIPTION:Psychologia z socjologią - aula C\; CDK - ul. Łazarza 16\n\nH
+ armonogram Farmacja II rok\, wersja z 03.11.2026. Zmiany pobierane automat
+ ycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:c227701600a9dd9e01e8@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261222T094500
+DTEND;TZID=Europe/Warsaw:20261222T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:6efe051855d81e1c55e0@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261222T123000
+DTEND;TZID=Europe/Warsaw:20261222T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:cab6e834496145931b73@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270107T133000
+DTEND;TZID=Europe/Warsaw:20270107T150000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny
+DESCRIPTION:Biochemia - wykład zdalny\n\nHarmonogram Farmacja II rok\, wer
+ sja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:482710950c3070b07700@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270111T080000
+DTEND;TZID=Europe/Warsaw:20270111T123000
+SUMMARY:Biochemia (ćwiczenia)
+LOCATION:s 01/15
+DESCRIPTION:Biochemia - ćw s 01/15\n\nHarmonogram Farmacja II rok\, wersja
+  z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:935b6b1cd1df334c8008@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270112T094500
+DTEND;TZID=Europe/Warsaw:20270112T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:9b07dd0bde443512e14a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270112T123000
+DTEND;TZID=Europe/Warsaw:20270112T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ac70853e518e6ce28643@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270113T084500
+DTEND;TZID=Europe/Warsaw:20270113T110000
+SUMMARY:Psychologia z socjologią
+LOCATION:aula A\; CDK - ul. Łazarza 16
+DESCRIPTION:Psychologia z socjologią - aula A\; CDK - ul. Łazarza 16\n\nH
+ armonogram Farmacja II rok\, wersja z 03.11.2026. Zmiany pobierane automat
+ ycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2bacabd7d7cd7eb13a8c@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270114T133000
+DTEND;TZID=Europe/Warsaw:20270114T150000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:b7b7acb44a8e8f6970a6@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270119T094500
+DTEND;TZID=Europe/Warsaw:20270119T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5031853654c7241fe0b3@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270119T123000
+DTEND;TZID=Europe/Warsaw:20270119T140000
+SUMMARY:Farmacja fizyczna (seminarium)
+LOCATION:107
+DESCRIPTION:Farmacja fizyczna - sem. 107\n\nHarmonogram Farmacja II rok\, w
+ ersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:72bb3b18e8069917eb3a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270121T133000
+DTEND;TZID=Europe/Warsaw:20270121T150000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:df907078e626f6a28f98@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270122T100000
+DTEND;TZID=Europe/Warsaw:20270122T121500
+SUMMARY:Psychologia z socjologią
+LOCATION:aula A\; CDK - ul. Łazarza 16
+DESCRIPTION:Psychologia z socjologią - aula A\; CDK - ul. Łazarza 16\n\nH
+ armonogram Farmacja II rok\, wersja z 03.11.2026. Zmiany pobierane automat
+ ycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:2527c89e2ec26b11782a@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270126T094500
+DTEND;TZID=Europe/Warsaw:20270126T120000
+SUMMARY:Język angielski
+LOCATION:s.3
+DESCRIPTION:j. angielski s.3\n\nHarmonogram Farmacja II rok\, wersja z 03.1
+ 1.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:21779b6ea98593ed92b2@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270128T133000
+DTEND;TZID=Europe/Warsaw:20270128T150000
+SUMMARY:Biochemia (wykład)
+LOCATION:zdalny synchroniczny
+DESCRIPTION:Biochemia - wykład zdalny synchroniczny\n\nHarmonogram Farmacj
+ a II rok\, wersja z 03.11.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+END:VCALENDAR

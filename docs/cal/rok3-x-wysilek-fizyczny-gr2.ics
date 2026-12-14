@@ -1,0 +1,78 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//plan-farmacja//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:III rok: Wysiłek fizyczny na receptę – gr 2
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:5770bc6667d015c2e862@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261207T080000
+DTEND;TZID=Europe/Warsaw:20261207T101500
+SUMMARY:Wysiłek fizyczny na receptę (seminarium)
+LOCATION:gr 2 s.107
+DESCRIPTION:Wysiłek fizyczny na receptę sem gr 2 s.107\n\nHarmonogram Far
+ macja III rok\, wersja z 14.12.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:ebfaebccb8be80c6c6fd@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261217T130000
+DTEND;TZID=Europe/Warsaw:20261217T151500
+SUMMARY:Wysiłek fizyczny na receptę (seminarium)
+LOCATION:gr 2 s.109
+DESCRIPTION:Wysiłek fizyczny na receptę sem gr 2 s.109\n\nHarmonogram Far
+ macja III rok\, wersja z 14.12.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:9253219b8a9fea64e0b8@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270111T080000
+DTEND;TZID=Europe/Warsaw:20270111T101500
+SUMMARY:Wysiłek fizyczny na receptę (seminarium)
+LOCATION:gr 2 s.107
+DESCRIPTION:Wysiłek fizyczny na receptę sem gr 2 s.107\n\nHarmonogram Far
+ macja III rok\, wersja z 14.12.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:5afa19f973f3b9f4fbf3@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270119T143000
+DTEND;TZID=Europe/Warsaw:20270119T164500
+SUMMARY:Wysiłek fizyczny na receptę (seminarium)
+LOCATION:gr 2 s.107
+DESCRIPTION:Wysiłek fizyczny na receptę sem gr 2 s.107\n\nHarmonogram Far
+ macja III rok\, wersja z 14.12.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:0d4bd8ba3c68ab18be63@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20270127T090000
+DTEND;TZID=Europe/Warsaw:20270127T140000
+SUMMARY:Wysiłek fizyczny na receptę (seminarium)
+LOCATION:gr 1 s.107 Wysiłek fizyczny na receptę sem gr 2 s.1/1D
+DESCRIPTION:Wysiłek fizyczny na receptę sem gr 1 s.107 Wysiłek fizyczny 
+ na receptę sem gr 2 s.1/1D\n\nHarmonogram Farmacja III rok\, wersja z 14.
+ 12.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+END:VCALENDAR

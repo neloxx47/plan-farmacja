@@ -1,0 +1,120 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//plan-farmacja//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:V rok: FP: Technologiczne aspekty wytwarzania leków – gr 2
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:b5625c20ea432f244499@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261020T161500
+DTEND;TZID=Europe/Warsaw:20261020T183000
+SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
+ rsią (seminarium)
+LOCATION:106\; FP: 16:15 - 18:30 Technologiczne aspekty wytwarzania leków 
+ Wykład s. 1/1D
+DESCRIPTION:FA: 16:15-17.45 Wybrane aspekty farmakoterapii w czasie ciąży
+  i karmienia piersią sem 106\; FP: 16:15 - 18:30 Technologiczne aspekty w
+ ytwarzania leków Wykład s. 1/1D\n\nHarmonogram Farmacja V rok\, wersja z
+  09.12.2026. Zmiany pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:4e2e4b98bd581dc0dc83@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261124T131500
+DTEND;TZID=Europe/Warsaw:20261124T153000
+SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
+LOCATION:Technologiczne aspekty wytwarzania leków sem s. 109 gr 2
+DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 109 gr 2\
+ n\nHarmonogram Farmacja V rok\, wersja z 09.12.2026. Zmiany pobierane auto
+ matycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:cc2fa5b758ee2959047c@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261125T133000
+DTEND;TZID=Europe/Warsaw:20261125T154500
+SUMMARY:FA: Aspekty terapii schorzeń nowotworowych (seminarium)
+LOCATION:sala 3 13.30-15.45\; FP - 13.15-15.30 Technologiczne aspekty wytwa
+ rzania leków sem s. 01/18
+DESCRIPTION:FA -aspekty terapii schorzeń nowotworowych sem sala 3 13.30-15
+ .45\; FP - 13.15-15.30 Technologiczne aspekty wytwarzania leków sem s. 01
+ /18 gr 2 B\,D\n\nHarmonogram Farmacja V rok\, wersja z 09.12.2026. Zmiany 
+ pobierane automatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:d0e94f7d3d604de07244@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261202T133000
+DTEND;TZID=Europe/Warsaw:20261202T154500
+SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
+LOCATION:Technologiczne aspekty wytwarzania leków sem s. 3 gr 2
+DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 3 gr 2\n\
+ nHarmonogram Farmacja V rok\, wersja z 09.12.2026. Zmiany pobierane automa
+ tycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:04808b5553e82b88ee45@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261202T133000
+DTEND;TZID=Europe/Warsaw:20261202T154500
+SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
+LOCATION:Technologiczne aspekty wytwarzania leków sem s. 3 gr 2
+DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 3 gr 2\;\
+ n\nHarmonogram Farmacja V rok\, wersja z 09.12.2026. Zmiany pobierane auto
+ matycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:e597ec7dcac7d66befa8@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261204T133000
+DTEND;TZID=Europe/Warsaw:20261204T154500
+SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
+LOCATION:Technologiczne aspekty wytwarzania leków sem s. 106 gr 2
+DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 106 gr 2\
+ n\nHarmonogram Farmacja V rok\, wersja z 09.12.2026. Zmiany pobierane auto
+ matycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:6fee68eb5242c5e39e87@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261211T133000
+DTEND;TZID=Europe/Warsaw:20261211T154500
+SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
+LOCATION:Technologiczne aspekty wytwarzania leków sem s. 1/1E gr 2
+DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 1/1E gr 2
+ \n\nHarmonogram Farmacja V rok\, wersja z 09.12.2026. Zmiany pobierane aut
+ omatycznie.
+END:VEVENT
+BEGIN:VEVENT
+UID:6718b2fd0fc5dcf88d73@plan-farmacja
+DTSTAMP:20261214T214522Z
+DTSTART;TZID=Europe/Warsaw:20261211T133000
+DTEND;TZID=Europe/Warsaw:20261211T154500
+SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
+LOCATION:Technologiczne aspekty wytwarzania leków sem s. 1/E gr 2
+DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 1/E gr 2\
+ n\nHarmonogram Farmacja V rok\, wersja z 09.12.2026. Zmiany pobierane auto
+ matycznie.
+END:VEVENT
+END:VCALENDAR

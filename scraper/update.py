@@ -16,6 +16,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 from parse_schedule import parse_pdf  # noqa: E402
 from sessions import find_session_links, parse_session_pdf  # noqa: E402
+from calendars import build_calendars  # noqa: E402
 
 BASE = "https://farmacja.cm.uj.edu.pl/pl/studenci/harmonogram-zajec-2/farmacja/"
 PAGES = [BASE + "semestr-zimowy/", BASE + "semestr-letni/"]
@@ -267,6 +268,12 @@ def main():
         build_sessions(now)
     except Exception as e:  # sesja nie może zablokować aktualizacji planu
         print(f"  ! harmonogram sesji: {e}")
+    try:
+        idx = build_calendars(OUT_DIR, dt.datetime.now(dt.timezone.utc), years)
+        n = sum(len(v.get("groups", [])) + len(v.get("extras", [])) + 1 for v in idx["years"].values())
+        print(f"  kalendarze: {n} plików .ics")
+    except Exception as e:
+        print(f"  ! kalendarze: {e}")
 
 
 def build_sessions(now):

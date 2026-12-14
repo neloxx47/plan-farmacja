@@ -125,6 +125,7 @@
   .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px;
          padding: 9px 13px; font-size: 14px; cursor: pointer; min-height: 40px; }
   .btn.danger { color: var(--kol); }
+  a.btn, .ex .actions .btn { display: inline-flex; align-items: center; justify-content: center; }
   .weeknav .lbl { font-weight: 600; font-size: 14px; text-align: center; }
   .foot { color: var(--muted); font-size: 12px; text-align: center; margin-top: 20px; line-height: 1.6; }
   .foot a { color: var(--muted); }
@@ -481,8 +482,9 @@ function render() {
                Object.values(notes).some(a => a.kol && a.label && daysTo(a.label.iso) >= 0 && daysTo(a.label.iso) <= 7);
   const tb = document.querySelector('#tabs [data-v="terms"]');
   tb.innerHTML = "Terminy" + (soon ? '<span class="dot" title="Termin w ciągu 7 dni"></span>' : "");
-  document.getElementById("fab").hidden = !prefs || view === "settings" || view === "session";
+  document.getElementById("fab").hidden = !prefs || ["settings", "session", "calendar"].includes(view);
   if (!prefs || view === "settings") return renderSettings();
+  if (view === "calendar") { main.innerHTML = renderCalendar(); return; }
 
   const byDay = buildDays();
   const now = new Date(), t = iso(now), nowMin = now.getHours() * 60 + now.getMinutes();
@@ -514,6 +516,9 @@ function render() {
                         : '<div class="empty">Brak nadchodzących zajęć w tym harmonogramie.</div>';
   } else if (view === "terms") {
     html += renderTerms();
+  } else if (view === "calendar") {
+    main.innerHTML = renderCalendar();
+    return;
   } else if (view === "session") {
     main.innerHTML = renderSession();
     return;
@@ -636,6 +641,65 @@ async function doInstall() {
   try { await installEvt.userChoice; } catch {}
   installEvt = null;
   render();
+}
+
+/* ===== Subskrypcja kalendarza (.ics) ===== */
+const CAL_BASE = location.hostname.endsWith("github.io")
+  ? new URL("cal/", location.href).href
+  : "https://neloxx47.github.io/plan-farmacja/docs/cal/";
+let CALIDX = null, calLoading = false;
+async function loadCalIndex() {
+  if (CALIDX || calLoading) return;
+  calLoading = true;
+  try { const r = await fetch("cal/index.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) CALIDX = await r.json(); } catch {}
+  calLoading = false;
+  if (view === "calendar") render();
+}
+function myCalendars() {
+  const Y = CALIDX && CALIDX.years[String(YEAR)];
+  if (!Y || !prefs) return [];
+  const out = [];
+  const g = (Y.groups || []).find(x => x.col === prefs.col && (x.sub || "") === (prefs.sub || ""))
+         || (Y.groups || []).find(x => x.col === prefs.col);
+  if (g) out.push({ title: `Zajęcia – grupa ${g.col}${g.sub || ""}`, sub: `${g.count} zajęć obowiązkowych`, file: g.file, main: true });
+  const c = prefs.courses || {};
+  (Y.extras || []).forEach(x => {
+    if (!(x.course in c)) return;
+    const sel = c[x.course];
+    if (sel === "__none") return;
+    if (x.group && sel !== true && sel !== x.group) return;
+    out.push({ title: x.label, sub: `${x.count} zajęć · ${x.fakultet ? "fakultet / zajęcia dodatkowe" : "zajęcia dla grupy"}`, file: x.file });
+  });
+  if (Y.session) out.push({ title: "Sesja – egzaminy i zaliczenia", file: Y.session.file,
+    sub: Y.session.count ? `${Y.session.count} terminów (${Y.session.academic_year})`
+      : `harmonogram sesji ${Y.session.academic_year} jeszcze nieopublikowany – kalendarz zapełni się sam` });
+  return out;
+}
+function calRow(k) {
+  const https = CAL_BASE + k.file;
+  const webcal = https.replace(/^https?:/, "webcal:");
+  const google = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal);
+  return `<div class="ex"><div class="nm">${esc(k.title)}</div><div class="m" style="color:var(--muted);font-size:13px">${esc(k.sub)}</div>
+    <div class="actions" style="margin-top:10px">
+      <a class="btn" href="${esc(google)}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Google</a>
+      <a class="btn" href="${esc(webcal)}" style="text-decoration:none;text-align:center">iPhone / Mac</a>
+      <button class="btn" data-copy="${esc(https)}">Kopiuj link</button>
+    </div></div>`;
+}
+function renderCalendar() {
+  if (!CALIDX) { loadCalIndex(); return `<div class="empty">Ładowanie…</div>`; }
+  const list = myCalendars();
+  let h = `<div class="weeknav"><button class="btn" data-act="closeCal">‹ Wróć</button><div class="lbl">Dodaj do kalendarza</div><span style="width:70px"></span></div>
+    <div class="banner" style="background:var(--accent-soft);color:var(--ink)"><b>Jak to działa</b>
+    Każda pozycja to osobny kalendarz, który <b>subskrybujesz raz</b>. Gdy wydział zmieni harmonogram, zmiany pojawią się w Twoim kalendarzu same
+    (Google odświeża subskrypcje co kilka godzin, iPhone wg ustawień). Pokazuję kalendarze dla Twoich ustawień: ${ROMAN[YEAR]} rok, grupa ${esc(prefs.col + (prefs.sub || ""))}.</div>`;
+  h += list.length ? list.map(calRow).join("") : `<div class="empty">Brak kalendarzy dla tych ustawień.</div>`;
+  h += `<div class="panel"><h2>iPhone</h2><p class="hint" style="margin:0">Stuknij <b>iPhone / Mac</b> → <b>Subskrybuj</b> → <b>Dodaj</b>. Częstotliwość odświeżania: Ustawienia → Kalendarz → Konta → Pobierz nowe dane.</p></div>
+    <div class="panel"><h2>Android / Kalendarz Google</h2><p class="hint" style="margin:0">Stuknij <b>Google</b> i potwierdź <b>Dodaj</b>. Jeśli zamiast strony otworzy się aplikacja bez pytania o dodanie:
+    stuknij <b>Kopiuj link</b>, wejdź na <b>calendar.google.com</b> (w przeglądarce, najlepiej na komputerze) → <b>Inne kalendarze</b> → <b>+</b> → <b>Z adresu URL</b> → wklej.
+    Kalendarz pojawi się w telefonie; jeśli go nie widać, w aplikacji Kalendarz Google: Ustawienia → ten kalendarz → włącz <b>Synchronizuj</b>.</p></div>
+    <p class="foot">Twoje własne notatki, kolokwia i egzaminy wpisane w aplikacji zostają tylko w aplikacji – nie trafiają do tych kalendarzy.</p>`;
+  return h;
 }
 
 function footer() {
@@ -796,6 +860,8 @@ function renderSettings() {
   const fk = DATA.courses.filter(c => c.kind === "fakultet");
   let h = `<div class="panel"><h2>Rok studiów: ${ROMAN[YEAR]}</h2><p class="hint" style="margin:0">
       <button class="linkbtn" data-act="pickYear">Zmień rok</button></p></div>
+    ${prefs ? `<div class="panel"><h2>Plan w kalendarzu telefonu</h2><p class="hint">Zajęcia w Kalendarzu Google albo w kalendarzu iPhone'a. Aktualizują się same.</p>
+      <button class="btn" data-act="openCal">📅 Dodaj do kalendarza</button></div>` : ""}
     <div class="panel"><h2>Twoja grupa</h2><p class="hint">Kolumna w harmonogramie ${ROMAN[YEAR]} roku.</p>${radio("col", letters, p.col)}</div>`;
   if (subs.length) h += `<div class="panel"><h2>Podgrupa</h2><p class="hint">Np. ${esc(letters[0])}1 / ${esc(letters[0])}2 na zajęciach dzielonych na pół.</p>${radio("sub", subs, p.sub)}</div>`;
   h += `<div class="panel"><h2>Przedmioty</h2><p class="hint">Odznacz to, na co nie chodzisz. Przy zajęciach z numerem grupy (np. WF, warsztaty) wybierz swoją.</p>
@@ -881,12 +947,22 @@ document.addEventListener("click", e => {
     const fn = { close: closeSheet, saveClass: () => saveClass(false), clearClass: () => saveClass(true),
       saveExam, delExam, savePrefs, copyBackup, loadBackup, pickYear: renderYearPick,
       install: doInstall, dismissInstall: () => { gsave("installDismissed", true); render(); },
+      openCal: () => { view = "calendar"; render(); window.scrollTo(0, 0); },
+      closeCal: () => { view = "settings"; render(); window.scrollTo(0, 0); },
       prevW: () => { weekOffset--; render(); }, nextW: () => { weekOffset++; render(); }, thisW: () => { weekOffset = 0; render(); },
       ack: () => { save("lastSeen", { version: DATA.source.version, sigs: load("lastSeenPending", []) }); render(); } }[act];
     if (fn) { e.preventDefault(); fn(); }
     return;
   }
   if (e.target.closest("#sheet")) return;
+  const cp = e.target.closest("[data-copy]");
+  if (cp) {
+    const url = cp.dataset.copy;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+      .then(() => toast("Skopiowano link kalendarza"))
+      .catch(() => toast(url));
+    return;
+  }
   const sb = e.target.closest("[data-ses]");
   if (sb) { sesName = sb.dataset.ses; render(); return; }
   const sa = e.target.closest("[data-sesall]");
