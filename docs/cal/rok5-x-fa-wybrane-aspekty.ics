@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:c8bfe35103edf8517fc5@plan-farmacja
-DTSTAMP:20261214T214748Z
+DTSTAMP:20261214T220201Z
 DTSTART;TZID=Europe/Warsaw:20261005T150000
 DTEND;TZID=Europe/Warsaw:20261005T174500
 SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
@@ -42,7 +42,7 @@ DESCRIPTION:FA wykład elearning -Wybrane aspekty farmakoterapii w czasie c
 END:VEVENT
 BEGIN:VEVENT
 UID:c206f9e3bb86ce8ae9e0@plan-farmacja
-DTSTAMP:20261214T214748Z
+DTSTAMP:20261214T220201Z
 DTSTART;TZID=Europe/Warsaw:20261009T150000
 DTEND;TZID=Europe/Warsaw:20261009T171500
 SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
@@ -56,7 +56,7 @@ DESCRIPTION:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia
 END:VEVENT
 BEGIN:VEVENT
 UID:b5625c20ea432f244499@plan-farmacja
-DTSTAMP:20261214T214748Z
+DTSTAMP:20261214T220201Z
 DTSTART;TZID=Europe/Warsaw:20261020T161500
 DTEND;TZID=Europe/Warsaw:20261020T183000
 SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
@@ -70,7 +70,7 @@ DESCRIPTION:FA: 16:15-17.45 Wybrane aspekty farmakoterapii w czasie ciąży
 END:VEVENT
 BEGIN:VEVENT
 UID:0a0407e05571cd15bbc6@plan-farmacja
-DTSTAMP:20261214T214748Z
+DTSTAMP:20261214T220201Z
 DTSTART;TZID=Europe/Warsaw:20261028T161500
 DTEND;TZID=Europe/Warsaw:20261028T183000
 SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie

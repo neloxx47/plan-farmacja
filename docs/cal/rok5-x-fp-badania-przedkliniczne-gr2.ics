@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:468fc9fd06698002c3cd@plan-farmacja
-DTSTAMP:20261214T214748Z
+DTSTAMP:20261214T220201Z
 DTSTART;TZID=Europe/Warsaw:20261013T164500
 DTEND;TZID=Europe/Warsaw:20261013T190000
 SUMMARY:FP: Badania przedkliniczne procesów ADME- metodyka badań (wykład
@@ -39,7 +39,7 @@ DESCRIPTION:FP -Badania przedkliniczne procesów ADME- metodyka badań wyk
 END:VEVENT
 BEGIN:VEVENT
 UID:05d228e64d60ee8b5666@plan-farmacja
-DTSTAMP:20261214T214748Z
+DTSTAMP:20261214T220201Z
 DTSTART;TZID=Europe/Warsaw:20261019T150000
 DTEND;TZID=Europe/Warsaw:20261019T174500
 SUMMARY:FP: Badania przedkliniczne procesów ADME- metodyka badań (wykład
@@ -53,7 +53,7 @@ DESCRIPTION:FP -Badania przedkliniczne procesów ADME- metodyka badań 16\,
 END:VEVENT
 BEGIN:VEVENT
 UID:32cc736c7fa202437ff8@plan-farmacja
-DTSTAMP:20261214T214748Z
+DTSTAMP:20261214T220201Z
 DTSTART;TZID=Europe/Warsaw:20261022T163000
 DTEND;TZID=Europe/Warsaw:20261022T193000
 SUMMARY:FP: Badania przedkliniczne procesów ADME- metodyka badań (wykład
@@ -67,7 +67,7 @@ DESCRIPTION:FP -Badania przedkliniczne procesów ADME- wykład elearning 16
 END:VEVENT
 BEGIN:VEVENT
 UID:ab35c469b7b8cca26a6a@plan-farmacja
-DTSTAMP:20261214T214748Z
+DTSTAMP:20261214T220201Z
 DTSTART;TZID=Europe/Warsaw:20261120T133000
 DTEND;TZID=Europe/Warsaw:20261120T171500
 SUMMARY:FP: Badania przedkliniczne procesów ADME- metodyka badań (seminar
