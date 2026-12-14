@@ -78,7 +78,7 @@
   <nav class="tabs" id="tabs">
     <button data-v="today" class="on">Dziś</button>
     <button data-v="week">Tydzień</button>
-    <button data-v="next">Najbliższe</button>
+    <button data-v="month">Miesiąc</button>
     <button data-v="terms">Terminy</button>
     <button data-v="session">Sesja</button>
   </nav>
@@ -149,6 +149,26 @@
   .term .warn { color: var(--kol); font-size: 12.5px; font-weight: 600; }
   h3.sec { font-size: 14px; color: var(--muted); font-weight: 600; margin: 18px 4px 8px; }
   details summary { cursor: pointer; color: var(--muted); font-size: 14px; margin: 16px 4px 8px; }
+  /* miesiąc */
+  .mnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 10px; }
+  .month { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 8px 8px; margin-bottom: 12px; }
+  .month h3 { margin: 2px 6px 8px; font-size: 16px; }
+  .mgrid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 3px; }
+  .mgrid .wd { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding-bottom: 2px; }
+  .mday { border: 0; background: none; color: var(--ink); font: inherit; border-radius: 10px; padding: 5px 0 4px;
+          min-height: 46px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .mday .n { font-size: 14px; font-variant-numeric: tabular-nums; width: 26px; height: 26px; line-height: 26px;
+             border-radius: 50%; text-align: center; }
+  .mday.has .n { font-weight: 700; }
+  .mday.none { color: var(--muted); }
+  .mday.wkd { opacity: .6; }
+  .mday.past { opacity: .45; }
+  .mday.today .n { background: var(--now); color: #fff; }
+  .mday.sel { background: var(--accent-soft); }
+  .mday .dots { display: flex; gap: 2px; height: 6px; }
+  .mday .dots i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+  .mday .dots i.xd { background: var(--kol); box-shadow: 0 0 0 1.5px var(--card); }
+  .mday.blank { visibility: hidden; }
   /* sesja */
   .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 2px 12px; }
   .chip { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 20px;
@@ -394,6 +414,44 @@ function customCard(x, tIso) {
       ${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}</span></button>`;
 }
 
+/* ===== Widok miesiąca: bieżący + następny ===== */
+let monthOffset = 0, selDay = null;
+const MNAMES = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
+function monthGrid(y, m, byDay, tIso) {
+  const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  let h = `<div class="month"><h3>${MNAMES[m]} ${y}</h3><div class="mgrid">` +
+    ["Pn","Wt","Śr","Cz","Pt","So","Nd"].map(d => `<div class="wd">${d}</div>`).join("");
+  for (let i = 0; i < lead; i++) h += `<div class="mday blank"></div>`;
+  for (let d = 1; d <= days; d++) {
+    const k = iso(new Date(y, m, d));
+    const list = byDay[k] || [];
+    const wd = (lead + d - 1) % 7;
+    const cols = [...new Set(list.filter(x => !x.custom).map(x => courseColor(x.ev)))].slice(0, 3);
+    const special = list.some(x => x.custom) || list.some(x => !x.custom && (notes[evKey(x.ev)] || {}).kol);
+    const cls = ["mday", list.length ? "has" : "none", wd >= 5 ? "wkd" : "", k === tIso ? "today" : "",
+                 k < tIso ? "past" : "", k === selDay ? "sel" : ""].join(" ");
+    h += `<button class="${cls}" data-day="${k}" aria-label="${d} ${MN[m]}, ${list.length} pozycji">
+      <span class="n">${d}</span><span class="dots">${cols.map(c => `<i style="background:${c}"></i>`).join("")}${special ? '<i class="xd"></i>' : ""}</span></button>`;
+  }
+  return h + `</div></div>`;
+}
+function renderMonths(byDay, tIso, nowMin) {
+  const now = new Date();
+  const a = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
+  const b = new Date(a.getFullYear(), a.getMonth() + 1, 1);
+  if (!selDay) selDay = tIso;
+  let h = `<div class="mnav"><button class="btn" data-act="prevM">‹</button>
+    <div class="lbl" style="font-weight:600;text-align:center">${MNAMES[a.getMonth()]} – ${MNAMES[b.getMonth()]} ${b.getFullYear()}
+    ${monthOffset ? `<br><button class="linkbtn" data-act="thisM">wróć do bieżącego</button>` : ""}</div>
+    <button class="btn" data-act="nextM">›</button></div>`;
+  h += monthGrid(a.getFullYear(), a.getMonth(), byDay, tIso) + monthGrid(b.getFullYear(), b.getMonth(), byDay, tIso);
+  h += `<div id="dayDetail">${dayBlock(selDay, byDay[selDay] || [], tIso, nowMin)}</div>`;
+  const last = Object.keys(byDay).sort().pop();
+  if (last && last < iso(b)) h += `<p class="foot">Harmonogram zajęć kończy się ${prettyDate(last)}. Plan na kolejny semestr pojawi się tu sam, gdy wydział go opublikuje.</p>`;
+  return h;
+}
+
 function dayBlock(d, list, tIso, nowMin) {
   const dt = parseIso(d);
   const n = daysTo(d);
@@ -510,10 +568,8 @@ function render() {
       if (i >= 5 && !byDay[k]) continue;
       html += dayBlock(k, byDay[k] || [], t, nowMin);
     }
-  } else if (view === "next") {
-    const days = Object.keys(byDay).filter(k => k >= t).sort().slice(0, 7);
-    html += days.length ? days.map(k => dayBlock(k, byDay[k], t, nowMin)).join("")
-                        : '<div class="empty">Brak nadchodzących zajęć w tym harmonogramie.</div>';
+  } else if (view === "month") {
+    html += renderMonths(byDay, t, nowMin);
   } else if (view === "terms") {
     html += renderTerms();
   } else if (view === "calendar") {
@@ -691,6 +747,83 @@ function calRow(k) {
       <button class="btn" data-copy="${esc(https)}">Kopiuj link</button>
     </div></div>`;
 }
+/* ===== Wszystko w jednym pliku .ics (jednorazowy import) ===== */
+function icsEsc(t) { return String(t || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+function icsFold(line) {
+  const enc = new TextEncoder(); if (enc.encode(line).length <= 75) return line;
+  const out = []; let cur = "", n = 0;
+  for (const ch of line) { const l = enc.encode(ch).length; if (n + l > (out.length ? 74 : 75)) { out.push(cur); cur = ""; n = 0; } cur += ch; n += l; }
+  out.push(cur); return out.join("\r\n ");
+}
+function icsStamp(isoD, hm) { const [h, m] = hm.split(":"); return isoD.replace(/-/g, "") + "T" + h.padStart(2, "0") + m.padStart(2, "0") + "00"; }
+function icsHash(str) { let h = 5381; for (const c of str) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return h.toString(36); }
+function allMyItems() {
+  const items = [];
+  DATA.events.filter(mine).forEach(ev => {
+    const { title, type, rest } = split(ev);
+    const a = notes[evKey(ev)] || {};
+    items.push({ uid: "c-" + icsHash(`${YEAR}|${ev.iso}|${ev.start}|${ev.text}`), iso: ev.iso, start: ev.start, end: ev.end,
+      summary: (a.kol ? "KOLOKWIUM – " : "") + title + (type ? ` (${type})` : ""), location: rest,
+      description: ev.text + (a.note ? "\n\nNotatka: " + a.note : "") });
+  });
+  exams.forEach(x => items.push({ uid: "x-" + x.id, iso: x.iso, start: x.start, end: x.end || x.start,
+    summary: `${x.type}: ${x.title}`, location: x.room, description: x.note || "" }));
+  const S = SES && (SES.sessions || []).filter(z => z.academic_year === currentAY());
+  (S || []).forEach(z => z.items.filter(i => i.year === YEAR).forEach(it => {
+    [["I termin", it.t1], ["II termin", it.t2]].forEach(([w, t]) => {
+      if (!t || !t.iso) return;
+      if (exams.some(x => x.iso === t.iso && x.title === it.subject)) return;   // już dodany ręcznie
+      items.push({ uid: "s-" + icsHash(`${YEAR}|${z.name}|${it.subject}|${w}`), iso: t.iso, start: t.start, end: t.end || t.start,
+        summary: `${/egzamin/i.test(it.form) ? "Egzamin" : "Zaliczenie"}: ${it.subject} (${w})`,
+        location: (t.room || "").replace(/\n/g, " · "), description: `${t.date} ${t.time}\nKoordynator: ${it.email || ""}` });
+    });
+  }));
+  return items;
+}
+function buildIcs(items, name) {
+  const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//plan-farmacja//PL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "X-WR-CALNAME:" + icsEsc(name), "X-WR-TIMEZONE:Europe/Warsaw",
+    "BEGIN:VTIMEZONE", "TZID:Europe/Warsaw",
+    "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
+    "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD",
+    "END:VTIMEZONE"];
+  items.forEach(e => {
+    L.push("BEGIN:VEVENT", `UID:${e.uid}@plan-farmacja`, `DTSTAMP:${now}`);
+    if (e.start) {
+      L.push(`DTSTART;TZID=Europe/Warsaw:${icsStamp(e.iso, e.start)}`, `DTEND;TZID=Europe/Warsaw:${icsStamp(e.iso, e.end || e.start)}`);
+    } else {
+      const d = parseIso(e.iso), d2 = new Date(d); d2.setDate(d2.getDate() + 1);
+      L.push(`DTSTART;VALUE=DATE:${iso(d).replace(/-/g, "")}`, `DTEND;VALUE=DATE:${iso(d2).replace(/-/g, "")}`);
+    }
+    L.push("SUMMARY:" + icsEsc(e.summary));
+    if (e.location) L.push("LOCATION:" + icsEsc(e.location));
+    if (e.description) L.push("DESCRIPTION:" + icsEsc(e.description));
+    L.push("END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  return L.map(icsFold).join("\r\n") + "\r\n";
+}
+async function downloadAll() {
+  if (!SES) await loadSessions();
+  const items = allMyItems();
+  const name = `Farmacja ${ROMAN[YEAR]} rok – mój plan (gr. ${prefs.col}${prefs.sub || ""})`;
+  const blob = new Blob([buildIcs(items, name)], { type: "text/calendar;charset=utf-8" });
+  const fname = `Moj-plan-Farmacja-rok${YEAR}-${prefs.col}${prefs.sub || ""}.ics`;
+  try {
+    const file = new File([blob], fname, { type: "text/calendar" });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && /android/i.test(navigator.userAgent)) {
+      await navigator.share({ files: [file], title: name });   // Android: „Otwórz w Kalendarzu”
+      return;
+    }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  toast(`Plik z ${items.length} wydarzeniami gotowy – otwórz go, by dodać do kalendarza`);
+}
+
 function renderCalendar() {
   if (!CALIDX) {
     if (calFailed) return `<div class="weeknav"><button class="btn" data-act="closeCal">‹ Wróć</button></div>
@@ -699,9 +832,18 @@ function renderCalendar() {
   }
   const list = myCalendars();
   let h = `<div class="weeknav"><button class="btn" data-act="closeCal">‹ Wróć</button><div class="lbl">Dodaj do kalendarza</div><span style="width:70px"></span></div>
-    <div class="banner" style="background:var(--accent-soft);color:var(--ink)"><b>Jak to działa</b>
-    Każda pozycja to osobny kalendarz, który <b>subskrybujesz raz</b>. Gdy wydział zmieni harmonogram, zmiany pojawią się w Twoim kalendarzu same
-    (Google odświeża subskrypcje co kilka godzin, iPhone wg ustawień). Pokazuję kalendarze dla Twoich ustawień: ${ROMAN[YEAR]} rok, grupa ${esc(prefs.col + (prefs.sub || ""))}.</div>`;
+`;
+  const nAll = allMyItems().length;
+  h += `<div class="panel" style="border-color:var(--accent)"><h2>Wszystko jednym przyciskiem</h2>
+    <p class="hint">Jeden plik z całym Twoim planem: zajęcia grupy, wybrane fakultety, sesja oraz Twoje egzaminy i kolokwia (${nAll} wydarzeń).
+    Telefon doda je wszystkie naraz.</p>
+    <button class="primary" data-act="downloadAll">📥 Dodaj wszystko do kalendarza</button>
+    <p class="hint" style="margin:10px 0 0">To jednorazowy import – <b>nie aktualizuje się sam</b>. Gdy wydział zmieni harmonogram, kliknij ponownie
+    (wydarzenia mają stałe identyfikatory, więc zwykle się aktualizują zamiast dublować). Na iPhonie: otwórz plik → <b>Dodaj wszystkie</b>.
+    Na Androidzie wybierz <b>Kalendarz Google</b>; jeśli telefon nie proponuje importu – na komputerze: calendar.google.com → Ustawienia → <b>Importuj</b>.</p></div>
+    <h3 class="sec">Albo subskrypcje, które aktualizują się same</h3>
+    <p class="hint" style="margin:-4px 4px 10px;color:var(--muted);font-size:13px">Każda pozycja to osobny kalendarz, który subskrybujesz raz.
+    Zmiany w harmonogramie pojawią się same (Google odświeża co kilka godzin, iPhone wg ustawień). ${ROMAN[YEAR]} rok, grupa ${esc(prefs.col + (prefs.sub || ""))}.</p>`;
   h += list.length ? list.map(calRow).join("") : `<div class="empty">Brak kalendarzy dla tych ustawień.</div>`;
   h += `<div class="panel"><h2>iPhone</h2><p class="hint" style="margin:0">Stuknij <b>iPhone / Mac</b> → <b>Subskrybuj</b> → <b>Dodaj</b>. Częstotliwość odświeżania: Ustawienia → Kalendarz → Konta → Pobierz nowe dane.</p></div>
     <div class="panel"><h2>Android / Kalendarz Google</h2><p class="hint" style="margin:0">Stuknij <b>Google</b> i potwierdź <b>Dodaj</b>. Jeśli zamiast strony otworzy się aplikacja bez pytania o dodanie:
@@ -941,7 +1083,7 @@ function updateWho() {
 /* ===== Zdarzenia ===== */
 document.getElementById("tabs").onclick = e => {
   const b = e.target.closest("button"); if (!b || !prefs || !DATA || !YEAR) return;
-  view = b.dataset.v; weekOffset = 0; render(); window.scrollTo(0, 0);
+  view = b.dataset.v; weekOffset = 0; monthOffset = 0; selDay = null; render(); window.scrollTo(0, 0);
 };
 document.getElementById("settingsBtn").onclick = () => { if (!DATA) return; view = "settings"; render(); window.scrollTo(0, 0); };
 document.getElementById("yearBtn").onclick = () => renderYearPick();
@@ -956,7 +1098,10 @@ document.addEventListener("click", e => {
     const fn = { close: closeSheet, saveClass: () => saveClass(false), clearClass: () => saveClass(true),
       saveExam, delExam, savePrefs, copyBackup, loadBackup, pickYear: renderYearPick,
       install: doInstall, dismissInstall: () => { gsave("installDismissed", true); render(); },
-      openCal: () => { view = "calendar"; render(); window.scrollTo(0, 0); },
+      openCal: () => { view = "calendar"; if (!SES) loadSessions(); render(); window.scrollTo(0, 0); },
+      downloadAll,
+      prevM: () => { monthOffset--; render(); }, nextM: () => { monthOffset++; render(); },
+      thisM: () => { monthOffset = 0; selDay = null; render(); },
       retryCal: () => { calFailed = false; render(); },
       retrySes: () => { sesFailed = false; render(); },
       closeCal: () => { view = "settings"; render(); window.scrollTo(0, 0); },
@@ -966,6 +1111,13 @@ document.addEventListener("click", e => {
     return;
   }
   if (e.target.closest("#sheet")) return;
+  const dy = e.target.closest("[data-day]");
+  if (dy) {
+    selDay = dy.dataset.day; render();
+    const el = document.getElementById("dayDetail");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   const cp = e.target.closest("[data-copy]");
   if (cp) {
     const url = cp.dataset.copy;

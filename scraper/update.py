@@ -12,6 +12,7 @@ import sys
 import tempfile
 import datetime as dt
 import urllib.request
+import pdfplumber
 
 sys.path.insert(0, os.path.dirname(__file__))
 from parse_schedule import parse_pdf  # noqa: E402
@@ -56,7 +57,22 @@ def find_link(year):
     if not found:
         raise SystemExit(f"Nie znaleziono linku do harmonogramu dla {year} roku")
     found.sort(key=lambda f: f["uploaded"])
-    return found[-1]
+    return found
+
+
+def current_ay(today=None):
+    d = today or dt.date.today()
+    return f"{d.year}/{d.year + 1}" if d.month >= 10 else f"{d.year - 1}/{d.year}"
+
+
+def pdf_meta(path):
+    """Semestr i rok akademicki z nagłówka PDF ("semestr zimowy 2026/2027")."""
+    with pdfplumber.open(path) as pdf:
+        txt = (pdf.pages[0].extract_text() or "")[:600]
+    m = re.search(r"semestr\w*\s+(zimow|letni)\w*\s+(\d{4})\s*/\s*(\d{4})", txt, re.I)
+    if not m:
+        return None, None
+    return ("zimowy" if m.group(1).lower().startswith("zim") else "letni"), f"{m.group(2)}/{m.group(3)}"
 
 
 GR_PREFIX = re.compile(r"^\s*gr\.?\s*[A-H]\s*\d\s*", re.I)
@@ -187,14 +203,33 @@ def assign_course_keys(events):
 
 
 def build(year):
-    link = find_link(year)
-    print(f"  rok {year}: {link['url']} (wersja {link['version']})")
-    pdf = get(link["url"])
-    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
-        f.write(pdf)
-        path = f.name
-    events = parse_pdf(path)
-    os.unlink(path)
+    """Łączy semestr zimowy i letni bieżącego roku akademickiego (jeśli oba są już na stronie)."""
+    links = find_link(year)
+    ay = current_ay()
+    parts = []
+    for link in links:
+        pdf = get(link["url"])
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
+            f.write(pdf)
+            path = f.name
+        try:
+            sem, pay = pdf_meta(path)
+            link = dict(link, semester=sem or link["semester"], academic_year=pay)
+            parts.append((link, pdf, path))
+        except Exception:
+            os.unlink(path)
+    current = [p for p in parts if p[0]["academic_year"] == ay]
+    use = current or parts[-1:]          # brak planu na bieżący rok -> najnowszy dostępny
+    events = []
+    for link, pdf, path in use:
+        print(f"  rok {year}: {link['url']} ({link['semester']} {link['academic_year']}, wersja {link['version']})")
+        events += parse_pdf(path)
+    for _, _, path in parts:
+        os.unlink(path)
+    events.sort(key=lambda e: (e["iso"], e["start"].zfill(5)))
+    link = max((u[0] for u in use), key=lambda l: l["uploaded"])
+    pdf = b"".join(u[1] for u in use)
+    sources = [u[0] for u in use]
 
     # śmieci z PDF (np. sam numer, który wylał się z sąsiedniej komórki)
     events = [e for e in events if re.search(r"[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]{2}", e["text"]) or not e["text"]]
@@ -241,6 +276,7 @@ def build(year):
     return dict(
         year=year,
         source=link,
+        sources=sources,
         pdf_sha1=hashlib.sha1(pdf).hexdigest(),
         events=out,
         courses=course_list,
