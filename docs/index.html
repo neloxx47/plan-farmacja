@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Mój plan – Farmacja UJ CM</title>
-<meta name="claude:search" content="Osobisty plan zajęć dla studentów 1., 2. i 3. roku farmacji UJ CM, budowany z oficjalnego harmonogramu PDF wydziału. Wybierasz grupę, podgrupę i fakultety; aplikacja pokazuje zajęcia na dziś, na tydzień i najbliższe. Można oznaczać kolokwia, dopisywać notatki do zajęć i wpisywać egzaminy z odliczaniem dni. Mobilny widok listy w granatowo-białych kolorach, jak aplikacja z planem lekcji.">
+<meta name="claude:search" content="Osobisty plan zajęć dla studentów 1.–5. roku farmacji UJ CM, z harmonogramem sesji, budowany z oficjalnego harmonogramu PDF wydziału. Wybierasz grupę, podgrupę i fakultety; aplikacja pokazuje zajęcia na dziś, na tydzień i najbliższe. Można oznaczać kolokwia, dopisywać notatki do zajęć i wpisywać egzaminy z odliczaniem dni. Mobilny widok listy w granatowo-białych kolorach, jak aplikacja z planem lekcji.">
 <style>
   :root { color-scheme: light dark;
     --bg: #f4f2ee; --card: #ffffff; --ink: #1d232b; --muted: #6b7380; --line: #e3dfd8;
@@ -35,21 +35,31 @@
 <style>
   header { position: sticky; top: 0; z-index: 5; background: var(--head); color: #fff;
            padding: 14px 16px 10px; padding-top: calc(14px + env(safe-area-inset-top)); }
-  header h1 { margin: 0; font-size: 18px; font-weight: 650; }
+  header h1 { margin: 0; font-size: 18px; font-weight: 650; white-space: nowrap; }
+  header .row > div:first-child { min-width: 0; }
+  .iconbtn { white-space: nowrap; }
   header .sub { font-size: 12.5px; opacity: .8; margin-top: 2px; }
   header .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .iconbtn { background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 10px;
              padding: 8px 11px; font-size: 13.5px; cursor: pointer; min-height: 36px; }
   .yearbtn { font: inherit; color: inherit; background: rgba(255,255,255,.14); border: 0; border-radius: 8px;
              padding: 1px 8px; cursor: pointer; }
-  .yearpick { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .yearpick { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
   .yearpick button { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px;
                      padding: 22px 0 16px; cursor: pointer; font: inherit; }
   .yearpick button b { display: block; font-size: 30px; line-height: 1; color: var(--accent); }
   .yearpick button span { font-size: 13px; color: var(--muted); }
   .yearpick button.on { border-color: var(--accent); background: var(--accent-soft); }
+  #refreshBtn { font-size: 17px; padding: 6px 11px; }
+  #refreshBtn.spin { animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #ptr { height: 0; overflow: hidden; text-align: center; color: var(--muted); font-size: 13px;
+         display: flex; align-items: flex-end; justify-content: center; }
+  .toast { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+           background: #1d232b; color: #fff; padding: 9px 14px; border-radius: 10px; font-size: 13.5px; z-index: 30;
+           box-shadow: 0 4px 14px rgba(0,0,0,.25); max-width: 90vw; text-align: center; }
   nav.tabs { display: flex; gap: 5px; margin-top: 10px; }
-  nav.tabs button { flex: 1; border: 0; border-radius: 9px; padding: 8px 0; font-size: 13.5px; cursor: pointer;
+  nav.tabs button { flex: 1; border: 0; border-radius: 9px; padding: 8px 0; font-size: 12.5px; cursor: pointer;
                     background: rgba(255,255,255,.12); color: #fff; position: relative; }
   nav.tabs button.on { background: #fff; color: #1f3a5f; font-weight: 600; }
   nav.tabs .dot { position: absolute; top: 4px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #ff7b5c; }
@@ -57,16 +67,20 @@
 <header>
   <div class="row">
     <div>
-      <h1>Mój plan · Farmacja <button class="yearbtn" id="yearBtn"><span id="yearLbl">…</span> rok ▾</button></h1>
+      <h1>Mój plan <button class="yearbtn" id="yearBtn">Farmacja <span id="yearLbl">…</span> rok ▾</button></h1>
       <div class="sub" id="who">Ładowanie…</div>
     </div>
-    <button class="iconbtn" id="settingsBtn" aria-label="Ustawienia">⚙︎ Grupy</button>
+    <div style="display:flex;gap:6px">
+      <button class="iconbtn" id="refreshBtn" aria-label="Odśwież harmonogram" title="Odśwież">↻</button>
+      <button class="iconbtn" id="settingsBtn" aria-label="Ustawienia">⚙︎ Grupy</button>
+    </div>
   </div>
   <nav class="tabs" id="tabs">
     <button data-v="today" class="on">Dziś</button>
     <button data-v="week">Tydzień</button>
     <button data-v="next">Najbliższe</button>
     <button data-v="terms">Terminy</button>
+    <button data-v="session">Sesja</button>
   </nav>
 </header>
 
@@ -134,6 +148,26 @@
   .term .warn { color: var(--kol); font-size: 12.5px; font-weight: 600; }
   h3.sec { font-size: 14px; color: var(--muted); font-weight: 600; margin: 18px 4px 8px; }
   details summary { cursor: pointer; color: var(--muted); font-size: 14px; margin: 16px 4px 8px; }
+  /* sesja */
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 2px 12px; }
+  .chip { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 20px;
+          padding: 7px 13px; font-size: 13.5px; cursor: pointer; min-height: 36px; }
+  .chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .ex { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .ex.past { opacity: .55; }
+  .ex .hd { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .ex .nm { font-weight: 650; font-size: 15.5px; }
+  .ex .yr { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .ex .terms { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; margin-top: 10px; }
+  .ex .tm { background: var(--bg); border-radius: 9px; padding: 8px 10px; font-size: 13.5px; }
+  .ex .tm .lb { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2px; }
+  .ex .tm .dt { font-weight: 650; white-space: pre-line; }
+  .ex .tm .rm { color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+  .ex .tm .cd2 { color: var(--kol); font-weight: 700; font-size: 12.5px; }
+  .ex .ft { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .ex .mail { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+  .tag.zal { background: var(--accent-soft); color: var(--accent); }
+  @media (max-width: 380px) { .ex .terms { grid-template-columns: minmax(0,1fr); } }
   /* ustawienia */
   .panel { background: var(--card); border-radius: 14px; padding: 16px; border: 1px solid var(--line); margin-bottom: 12px; }
   .panel h2 { font-size: 16px; margin: 0 0 4px; }
@@ -178,6 +212,7 @@
          border: 0; background: var(--kol); color: #fff; border-radius: 28px; padding: 13px 18px; font-size: 15px;
          font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 </style>
+<div id="ptr"><span id="ptrTxt">Puść, aby odświeżyć</span></div>
 <main id="main"></main>
 <button class="fab" id="fab" hidden>+ Egzamin / termin</button>
 <div class="sheet" id="sheet" hidden><div class="card" id="sheetCard" role="dialog" aria-modal="true"></div></div>
@@ -185,7 +220,7 @@
 <script>
 {
 /* ===== Konfiguracja ===== */
-const YEARS = [1, 2, 3];
+const YEARS = [1, 2, 3, 4, 5];
 const ROMAN = {1:"I",2:"II",3:"III",4:"IV",5:"V"};
 const GLOBAL = "plan-farmacja";
 function gload(k, d) { try { const v = localStorage.getItem(GLOBAL + ":" + k); return v ? JSON.parse(v) : d; } catch { return d; } }
@@ -234,13 +269,16 @@ async function fetchData() {
 
 function mine(ev) {
   if (!prefs) return false;
-  const sel = (prefs.courses || {})[ev.course];
-  if (sel === undefined) return false;                   // przedmiot wyłączony
+  const c = prefs.courses || {};
+  const keys = ev.courses || [ev.course];
+  const taken = keys.filter(k => k in c);
+  if (!taken.length) return false;                       // przedmiot wyłączony
+  const sel = c[taken[0]];
   if (ev.kind !== "fakultet") {
     if (!ev.columns.includes(prefs.col)) return false;
     if (ev.subgroups.length && !ev.subgroups.includes(prefs.col + prefs.sub)) return false;
   }
-  if (ev.groups.length) return sel === true || ev.groups.includes(sel);
+  if (ev.groups.length) return taken.some(k => c[k] === true || ev.groups.includes(c[k]));
   return true;
 }
 
@@ -443,7 +481,7 @@ function render() {
                Object.values(notes).some(a => a.kol && a.label && daysTo(a.label.iso) >= 0 && daysTo(a.label.iso) <= 7);
   const tb = document.querySelector('#tabs [data-v="terms"]');
   tb.innerHTML = "Terminy" + (soon ? '<span class="dot" title="Termin w ciągu 7 dni"></span>' : "");
-  document.getElementById("fab").hidden = !prefs || view === "settings";
+  document.getElementById("fab").hidden = !prefs || view === "settings" || view === "session";
   if (!prefs || view === "settings") return renderSettings();
 
   const byDay = buildDays();
@@ -476,9 +514,100 @@ function render() {
                         : '<div class="empty">Brak nadchodzących zajęć w tym harmonogramie.</div>';
   } else if (view === "terms") {
     html += renderTerms();
+  } else if (view === "session") {
+    main.innerHTML = renderSession();
+    return;
   }
   html += footer();
   main.innerHTML = html;
+}
+
+/* ===== Harmonogram sesji ===== */
+let SES = null, sesName = null, sesAll = false, sesLoading = false;
+async function loadSessions(force) {
+  if ((SES && !force) || sesLoading) return;
+  sesLoading = true;
+  try {
+    const r = await fetch("data/sesja.json?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) SES = await r.json();
+  } catch {}
+  sesLoading = false;
+  if (view === "session") render();
+}
+function currentAY(d = new Date()) {
+  const y = d.getFullYear(), m = d.getMonth() + 1;
+  return m >= 10 ? `${y}/${y + 1}` : `${y - 1}/${y}`;
+}
+function defaultSession() {
+  const m = new Date().getMonth() + 1;
+  return (m >= 10 || m <= 2) ? "zimowa" : "letnia";
+}
+function termBox(label, t, addable, it, which) {
+  if (!t) return `<div class="tm"><div class="lb">${label}</div><div class="rm">—</div></div>`;
+  const n = t.iso ? daysTo(t.iso) : null;
+  const cd = addable && n !== null && n >= 0 ? `<div class="cd2">${countdown(t.iso)}</div>` : "";
+  return `<div class="tm"><div class="lb">${label}</div>
+    <div class="dt">${esc(t.date || "")}</div>
+    ${t.time ? `<div>${esc(t.time)}</div>` : ""}
+    ${t.room ? `<div class="rm">${esc(t.room)}</div>` : ""}${cd}</div>`;
+}
+function examAdded(it, t) {
+  return t && t.iso && exams.some(x => x.iso === t.iso && x.title === it.subject);
+}
+function renderSession() {
+  if (!SES) { loadSessions(); return `<div class="empty">Ładowanie harmonogramu sesji…</div>`; }
+  const list = SES.sessions || [];
+  if (!list.length) return `<div class="empty">Nie udało się znaleźć harmonogramu sesji na stronie wydziału.</div>`;
+  if (!sesName || !list.find(x => x.name === sesName)) sesName = (list.find(x => x.name === defaultSession()) || list[0]).name;
+  const S = list.find(x => x.name === sesName);
+  const ay = currentAY();
+  const current = S.academic_year === ay;
+  const t = todayIso();
+  let h = `<div class="chips">${list.map(x => `<button class="chip ${x.name === sesName ? "on" : ""}" data-ses="${esc(x.name)}">Sesja ${esc(x.name)} ${esc(x.academic_year)}</button>`).join("")}</div>`;
+  if (!current) h += `<div class="banner"><b>To jeszcze nie jest harmonogram na ${esc(ay)}</b>
+    Wydział nie opublikował jeszcze harmonogramu sesji ${esc(S.name)} na ten rok akademicki. Poniżej wersja z ${esc(S.academic_year)} – tylko orientacyjnie.
+    Aplikacja pokaże nowy harmonogram sama, gdy tylko pojawi się na stronie wydziału.</div>`;
+  h += `<div class="chips"><button class="chip ${!sesAll ? "on" : ""}" data-sesall="0">Mój rok (${ROMAN[YEAR]})</button>
+    <button class="chip ${sesAll ? "on" : ""}" data-sesall="1">Wszystkie lata</button></div>`;
+  const items = S.items.filter(i => sesAll || i.year === YEAR)
+    .slice().sort((a, b) => (a.year - b.year) * (sesAll ? 1 : 0) || ((a.t1 && a.t1.iso) || "9").localeCompare((b.t1 && b.t1.iso) || "9"));
+  if (!items.length) h += `<div class="empty">Brak pozycji dla ${ROMAN[YEAR]} roku w tym harmonogramie.</div>`;
+  items.forEach((it, idx) => {
+    const exam = /egzamin/i.test(it.form);
+    const lastIso = [it.t1, it.t2].filter(Boolean).map(x => x.iso).filter(Boolean).sort().pop();
+    const past = current && lastIso && lastIso < t;
+    const nextT = current ? [it.t1, it.t2].find(x => x && x.iso && x.iso >= t) : null;
+    const key = S.items.indexOf(it);
+    let add = "";
+    if (nextT) add = examAdded(it, nextT) ? `<span class="tag">✓ w Twoich terminach</span>`
+      : `<button class="btn" data-addex="${key}">+ Do moich terminów</button>`;
+    h += `<div class="ex${past ? " past" : ""}">
+      <div class="hd"><div><div class="nm">${esc(it.subject)}</div>
+        <span class="tag ${exam ? "kol" : "zal"}">${esc(it.form || "?")}</span>${it.note ? `<span class="tag">${esc(it.note)}</span>` : ""}</div>
+        ${sesAll ? `<div class="yr">${ROMAN[it.year] || it.year} rok</div>` : ""}</div>
+      <div class="terms">${termBox("I TERMIN", it.t1, current, it)}${it.t2 ? termBox("II TERMIN (poprawkowy)", it.t2, current, it) : ""}</div>
+      <div class="ft"><div class="mail">${it.email ? "Koordynator: " + esc(it.email) : ""}</div>${add}</div></div>`;
+  });
+  const chk = SES.checked_at ? new Date(SES.checked_at).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" }) : "?";
+  h += `<div class="foot">${esc(S.title)}<br>Ostatnie sprawdzenie strony wydziału: ${esc(chk)}<br>
+    <a href="${esc(S.url)}" target="_blank" rel="noopener">Oryginalny PDF</a> ·
+    <a href="${esc(S.page)}" target="_blank" rel="noopener">Strona wydziału</a></div>`;
+  return h;
+}
+function addSessionExam(idx) {
+  const S = SES.sessions.find(x => x.name === sesName);
+  const it = S.items[idx]; if (!it) return;
+  const t = todayIso();
+  const tt = [it.t1, it.t2].find(x => x && x.iso && x.iso >= t);
+  if (!tt || examAdded(it, tt)) return;
+  const which = tt === it.t1 ? "I termin" : "II termin";
+  exams.push({ id: newId(), type: /egzamin/i.test(it.form) ? "Egzamin" : "Zaliczenie", title: it.subject, iso: tt.iso,
+    start: tt.start || "", end: tt.end || "", room: tt.room.replace(/\n/g, " · "),
+    note: `${which} (z harmonogramu sesji). ${tt.date.replace(/\n/g, " ")} ${tt.time.replace(/\n/g, " ")}`.trim(),
+    at: new Date().toISOString() });
+  persist();
+  toast("Dodano do Twoich terminów");
+  render();
 }
 
 function offlineBanner() {
@@ -636,7 +765,7 @@ async function chooseYear(y) {
   loadYearState();
   document.getElementById("yearLbl").textContent = ROMAN[YEAR];
   document.getElementById("main").innerHTML = `<div class="empty">Ładowanie harmonogramu ${ROMAN[YEAR]} roku…</div>`;
-  try { DATA = await fetchData(); }
+  try { DATA = await fetchData(); lastFetch = Date.now(); }
   catch (e) { document.getElementById("main").innerHTML = `<div class="err">Nie udało się pobrać harmonogramu (${esc(e.message)}). Sprawdź internet i odśwież stronę.</div>`; return; }
   migrate();
   view = prefs ? "today" : "settings";
@@ -758,6 +887,12 @@ document.addEventListener("click", e => {
     return;
   }
   if (e.target.closest("#sheet")) return;
+  const sb = e.target.closest("[data-ses]");
+  if (sb) { sesName = sb.dataset.ses; render(); return; }
+  const sa = e.target.closest("[data-sesall]");
+  if (sa) { sesAll = sa.dataset.sesall === "1"; render(); return; }
+  const ax = e.target.closest("[data-addex]");
+  if (ax) { addSessionExam(Number(ax.dataset.addex)); return; }
   const yb = e.target.closest("[data-year]");
   if (yb) { chooseYear(Number(yb.dataset.year)); return; }
   const k = e.target.closest("[data-k]");
@@ -768,9 +903,66 @@ document.addEventListener("click", e => {
 
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (DATA && prefs) render(); });
 window.addEventListener("appinstalled", () => { installEvt = null; gsave("installDismissed", true); });
+/* ===== Odświeżanie (przycisk, pociągnięcie w dół, powrót do aplikacji) ===== */
+let lastFetch = 0, refreshing = false;
+function toast(t) {
+  const el = document.createElement("div"); el.className = "toast"; el.textContent = t;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 2600);
+}
+async function refresh(manual) {
+  if (refreshing || !YEAR) return;
+  refreshing = true;
+  const btn = document.getElementById("refreshBtn"); btn.classList.add("spin");
+  try {
+    const before = DATA && DATA.checked_at, ver = DATA && DATA.source.version;
+    DATA = await fetchData();
+    lastFetch = Date.now();
+    if (view === "session" || SES) await loadSessions(true);
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      try { const r = await navigator.serviceWorker.getRegistration(); if (r) r.update(); } catch {}
+    }
+    if (DATA && prefs && view !== "settings" && document.getElementById("sheet").hidden && !document.querySelector(".yearpick")) render();
+    if (manual) toast(OFFLINE ? "Brak internetu – pokazuję zapisany plan"
+      : DATA.source.version !== ver ? `Nowa wersja harmonogramu (${DATA.source.version})`
+      : "Plan aktualny ✓ (wersja z " + DATA.source.version + ")");
+  } catch (e) { if (manual) toast("Nie udało się odświeżyć"); }
+  finally { refreshing = false; btn.classList.remove("spin"); }
+}
+document.getElementById("refreshBtn").onclick = () => refresh(true);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - lastFetch > 5 * 60000) refresh(false);
+});
+/* pociągnij w dół */
+{
+  let y0 = null, dy = 0;
+  const ptr = document.getElementById("ptr"), txt = document.getElementById("ptrTxt");
+  window.addEventListener("touchstart", e => {
+    y0 = (window.scrollY <= 0 && document.getElementById("sheet").hidden) ? e.touches[0].clientY : null; dy = 0;
+  }, { passive: true });
+  window.addEventListener("touchmove", e => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.touches[0].clientY - y0);
+    const h = Math.min(70, dy * 0.5);
+    ptr.style.height = h + "px";
+    txt.textContent = h >= 55 ? "Puść, aby odświeżyć" : "Pociągnij, aby odświeżyć";
+  }, { passive: true });
+  window.addEventListener("touchend", () => {
+    if (y0 !== null && Math.min(70, dy * 0.5) >= 55) refresh(true);
+    ptr.style.transition = "height .2s"; ptr.style.height = "0";
+    setTimeout(() => ptr.style.transition = "", 250);
+    y0 = null; dy = 0;
+  });
+}
+
 window.addEventListener("online", async () => { if (YEAR) { try { DATA = await fetchData(); if (prefs) render(); } catch {} } });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-  navigator.serviceWorker.register("sw.js").then(() => { swOk = true; if (DATA && prefs) render(); }).catch(() => {});  // w podglądzie claude.ai niedostępne – to normalne
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").then(r => { swOk = true; r.update(); if (DATA && prefs) render(); }).catch(() => {});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    // nowa wersja aplikacji – przeładuj raz (nie przy pierwszej instalacji)
+    if (hadController && !reloaded && document.getElementById("sheet").hidden) { reloaded = true; location.reload(); }
+  });  // w podglądzie claude.ai niedostępne – to normalne
 }
 
 (async () => {

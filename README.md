@@ -1,14 +1,15 @@
 # Mój plan – Farmacja UJ CM
 
 Aplikacja pokazuje **Twój** plan zajęć (dziś / tydzień / najbliższe) dla
-**1., 2. i 3. roku** na podstawie oficjalnych harmonogramów PDF z wydziału,
+**1.–5. roku** na podstawie oficjalnych harmonogramów PDF z wydziału,
 przefiltrowany według roku, grupy (A–F / A–D / A–C), podgrupy i przedmiotów.
-Można oznaczać kolokwia, dopisywać notatki i wpisywać egzaminy.
+Ma też zakładkę **Sesja** (harmonogram egzaminów i zaliczeń z odliczaniem dni),
+można oznaczać kolokwia, dopisywać notatki i wpisywać własne terminy.
 
 ## Jak to działa
 
 ```
-strona wydziału ──► GitHub Actions (2× dziennie) ──► docs/data/rok1.json, rok2.json, rok3.json ──► aplikacja (GitHub Pages)
+strona wydziału ──► GitHub Actions (2× dziennie) ──► docs/data/rok1…rok5.json + sesja.json ──► aplikacja (GitHub Pages)
 ```
 
 1. `scraper/update.py` wchodzi na stronę wydziału (semestr zimowy i letni),
@@ -17,9 +18,11 @@ strona wydziału ──► GitHub Actions (2× dziennie) ──► docs/data/rok
 2. `scraper/parse_schedule.py` czyta siatkę z PDF-a: dni, kolumny A/B/C,
    wiersze co 15 minut. Bloki zajęć wykrywa po brakujących liniach siatki,
    więc łapie i kolorowe bloki, i białe (fakultety).
-3. Wynik trafia do `docs/data/rokN.json` (sam też rozpoznaje liczbę grup,
+3. `scraper/sessions.py` czyta tabele harmonogramu sesji zimowej i letniej → `docs/data/sesja.json`.
+   Dopóki wydział nie opublikuje sesji na bieżący rok, aplikacja pokazuje zeszłoroczną z ostrzeżeniem.
+4. Wynik planów trafia do `docs/data/rokN.json` (sam też rozpoznaje liczbę grup,
    godzinę początku siatki, skróty nazw przedmiotów i literówki).
-4. `docs/index.html` przy **każdym otwarciu** pobiera świeży JSON, pokazuje
+5. `docs/index.html` przy **każdym otwarciu** pobiera świeży JSON, pokazuje
    tylko Twoje zajęcia i informuje, jeśli plan zmienił się od ostatniej wizyty.
 
 ## Uruchomienie (jednorazowo, ok. 10 minut, za darmo)
@@ -57,9 +60,10 @@ Chcesz sprawdzić od razu? *Actions → Aktualizuj harmonogram → Run workflow*
 
 ## Inne lata
 
-W `.github/workflows/update.yml` zmień `YEARS: "1,2,3"` (np. na `"1,2,3,4,5"`),
-a w `docs/index.html` listę `YEARS`. Parser był sprawdzany na PDF-ach lat 1–3
-(semestr zimowy 2026/27). Starsze roczniki mogą mieć inny układ i wymagać poprawek.
+Obsługiwane są lata 1–5 (`YEARS` w `.github/workflows/update.yml` i w `docs/index.html`).
+Parser był sprawdzany na PDF-ach semestru zimowego 2026/27. W 5. roku fakultety ścieżek
+(FA, FP, FK, FKl) są rozpoznawane osobno; komórka z kilkoma fakultetami pokazuje się,
+jeśli chodzisz na którykolwiek z nich.
 
 ## Notatki, kolokwia i egzaminy
 

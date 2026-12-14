@@ -28,7 +28,7 @@ jobs:
 
       - name: Pobierz i przetwórz harmonogram
         env:
-          YEARS: "1,2,3"
+          YEARS: "1,2,3,4,5"
         run: python scraper/update.py
 
       - name: Zapisz zmiany

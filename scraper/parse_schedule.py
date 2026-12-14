@@ -235,6 +235,8 @@ def _chars_to_text(chs):
 
 
 def _clean(text):
+    text = re.sub(r"\(cid:\d+\)", " ", text)
+    text = re.sub(r"^[\s.;,:-]+", "", text)
     text = re.sub(r"([a-ząćęłńóśźż]{2})([A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż])", r"\1 \2", text)  # "aulaSzpital"
     text = re.sub(r"([a-ząćęłńóśźż])- ([a-ząćęłńóśźż])", r"\1\2", text)
     text = re.sub(r"(\d)\.(\d\d)-?\s*(\d{1,2})\.(\d\d)", r"\1.\2-\3.\4", text)
@@ -290,7 +292,10 @@ def _fix_split_words(events):
 
 def detect_groups(text):
     sub = sorted({a + b for a, b in re.findall(r"\b[Gg]r\.?\s*([A-H])\s*([12])\b", text)})
-    num = sorted(set(re.findall(r"\b[Gg]r(?:upa)?\.?\s*(\d{1,2})(?!\d)", text)))
+    num = set()
+    for m in re.finditer(r"\bgr(?:upa|upy)?\.?\s*(\d{1,2}(?:\s*(?:i|,|/|oraz)\s*\d{1,2})*)(?!\d)", text, re.I):
+        num.update(re.findall(r"\d{1,2}", m.group(1)))
+    num = sorted(num, key=int)
     return sub, num
 
 

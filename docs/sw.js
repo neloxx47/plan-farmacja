@@ -1,7 +1,7 @@
 /* Service worker: aplikacja działa offline.
    - plik aplikacji i ikony: z pamięci, w tle odświeżane z sieci
    - harmonogramy (data/*.json): najpierw sieć, bez internetu ostatnia zapisana wersja */
-const CACHE = "plan-farmacja-v3";
+const CACHE = "plan-farmacja-v5";
 const SHELL = ["./", "index.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-64.png"];
 

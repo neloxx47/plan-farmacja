@@ -15,6 +15,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
 from parse_schedule import parse_pdf  # noqa: E402
+from sessions import find_session_links, parse_session_pdf  # noqa: E402
 
 BASE = "https://farmacja.cm.uj.edu.pl/pl/studenci/harmonogram-zajec-2/farmacja/"
 PAGES = [BASE + "semestr-zimowy/", BASE + "semestr-letni/"]
@@ -58,16 +59,18 @@ def find_link(year):
 
 
 GR_PREFIX = re.compile(r"^\s*gr\.?\s*[A-H]\s*\d\s*", re.I)
+EXPAND = {"TPL": "Technologia postaci leku", "TPL II": "Technologia postaci leku II",
+          "OF": "Opieka farmaceutyczna (OF)"}
 ABBR = {"ch": "chemia", "chem": "chemia", "og": "ogólna", "org": "organiczna", "j": "język",
         "analit": "analityczna"}
 STOP = {"i", "z", "w", "we", "na", "o", "a", "do"}
-NAME_END = re.compile(r"\s*-\s|\s*-$|\s+(?:sem|ćw|ćwiczenia|wykład|warsztat|gr|grupa|s|sala|aula)\b|\s+s\.|[;,]", re.I)
+NAME_END = re.compile(r"\s*-\s|\s*-$|\s+(?:sem|ćw|ćwiczenia|wykład|warszt\w*|PBL|gr|grupa|s|sala|aula)\b|\s+s\.|[;,]", re.I)
 
 
 def course_name(text):
     text = GR_PREFIX.sub("", text)
     text = re.sub(r"\.(?=[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])", ". ", text)  # "Ch.analityczna"
-    name = NAME_END.split(text, maxsplit=1)[0].strip(" -")
+    name = NAME_END.split(text, maxsplit=1)[0].strip(" -:")
     # adres na końcu nazwy ("Anatomia Kopernika 12", "WF Badurskiego 19")
     name = re.sub(r"\s+[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+\s+\d+[a-z]?$", "", name)
     return name
@@ -79,6 +82,40 @@ def canon_words(name):
         w2 = w.strip(".")
         out.append(ABBR.get(w2, w2))
     return [w for w in out if w]
+
+
+TRACK = re.compile(r"^\s*(FKl|(?:FK|FA|FP)(?![a-ząćęłńóśźż]))\s*[-:]?\s*(?=\S)")
+
+
+def track_segments(text):
+    """Fakultety 5. roku: "FA - X; FP - Y" -> [("FA", "X..."), ("FP", "Y...")]."""
+    segs = []
+    for part in re.split(r";\s*(?=(?:FKl|FK|FA|FP)\b)", text):
+        m = TRACK.match(part)
+        if m:
+            rest = part[m.end():]
+            rest = re.sub(r"^(?:wykład\s+e-?learning|wykład|sem)\s*-?\s*", "", rest, flags=re.I)
+            rest = re.sub(r"^[\d.:]+\s*-?\s*[\d.:]*\s*", "", rest)   # "16:15-17.45 Wybrane..."
+            segs.append((m.group(1), rest))
+    return segs
+
+
+def track_name(prefix, rest):
+    name = re.split(r"\s+-\s|\s+(?:sem|ćw|wykład|warszt\w*|gr|s\.|sala|Wykład)\b|[;(]|\s\d", rest, maxsplit=1)[0]
+    name = name.strip(" -:")
+    return f"{prefix}: {name[:1].upper() + name[1:]}" if name else prefix
+
+
+def raw_keys(text):
+    segs = track_segments(text)
+    if segs:
+        out = []
+        for pre, rest in segs:
+            ws = canon_words(track_name(pre, rest).split(":", 1)[-1])
+            ws = [w for w in ws if w not in STOP]
+            out.append(pre.lower() + " " + " ".join(ws[:2]) if ws else pre.lower())
+        return out
+    return [raw_key(text)]
 
 
 def raw_key(text):
@@ -103,10 +140,12 @@ def _lev1(a, b):
 def assign_course_keys(events):
     """Ujednolica klucze przedmiotów: skróty, literówki, warianty nazw."""
     for e in events:
-        e["course"] = raw_key(e["text"])
+        e["courses"] = raw_keys(e["text"])
+        e["course"] = e["courses"][0]
     cnt = {}
     for e in events:
-        cnt[e["course"]] = cnt.get(e["course"], 0) + 1
+        for k in e["courses"]:
+            cnt[k] = cnt.get(k, 0) + 1
     keys = sorted(cnt, key=lambda k: -cnt[k])
     mapping = {}
     for k in keys:
@@ -121,13 +160,29 @@ def assign_course_keys(events):
                 break
         if k in mapping:
             continue
+        # skrócone wyrazy: "leki poch" -> "leki pochodzenia", "fk bad klin" -> "fk badania kliniczne"
+        ws = k.split()
+        def abbrev_of(x):
+            xs = x.split()
+            return (len(xs) == len(ws) and x != k and all(b.startswith(a) for a, b in zip(ws, xs))
+                    and any(len(a) >= 3 and a != b for a, b in zip(ws, xs)))
+        cand = [x for x in keys if abbrev_of(x) and cnt[x] >= 1]
+        if len(cand) == 1:
+            mapping[k] = cand[0]
+            continue
+        # ten sam fakultet raz z prefiksem ścieżki, raz bez: "leki generyczne" -> "fp leki generyczne"
+        tracked = [x for x in keys if x.split()[0] in ("fa", "fp", "fk", "fkl") and x.split(None, 1)[-1] == k]
+        if len(tracked) == 1:
+            mapping[k] = tracked[0]
+            continue
         # klucz jednowyrazowy będący początkiem dokładnie jednego dłuższego klucza
         if " " not in k:
             longer = [x for x in keys if x.startswith(k + " ") and x not in mapping]
             if len(longer) == 1:
                 mapping[k] = longer[0]
     for e in events:
-        e["course"] = mapping.get(e["course"], e["course"])
+        e["courses"] = list(dict.fromkeys(mapping.get(k, k) for k in e["courses"]))
+        e["course"] = e["courses"][0]
 
 
 def build(year):
@@ -140,6 +195,8 @@ def build(year):
     events = parse_pdf(path)
     os.unlink(path)
 
+    # śmieci z PDF (np. sam numer, który wylał się z sąsiedniej komórki)
+    events = [e for e in events if re.search(r"[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]{2}", e["text"]) or not e["text"]]
     assign_course_keys(events)
     # zajęcia obowiązkowe = kolorowe bloki; fakultety = białe bloki (heurystyka –
     # w aplikacji i tak można włączyć/wyłączyć każdy przedmiot)
@@ -156,18 +213,24 @@ def build(year):
 
     courses = {}
     for e in out:
-        c = courses.setdefault(e["course"], dict(key=e["course"], kinds={}, names={}, groups=set(), n=0))
-        n = course_name(e["text"]) or "Zajęcia bez opisu w PDF"
-        c["names"][n] = c["names"].get(n, 0) + 1
-        c["kinds"][e["kind"]] = c["kinds"].get(e["kind"], 0) + 1
-        c["groups"].update(e["groups"])
-        c["n"] += 1
+        segs = track_segments(e["text"])
+        for i, key in enumerate(e["courses"]):
+            c = courses.setdefault(key, dict(key=key, kinds={}, names={}, groups=set(), n=0))
+            if segs and i < len(segs):
+                n = track_name(*segs[i])
+            else:
+                n = course_name(e["text"]) or "Zajęcia bez opisu w PDF"
+            c["names"][n] = c["names"].get(n, 0) + 1
+            c["kinds"][e["kind"]] = c["kinds"].get(e["kind"], 0) + 1
+            c["groups"].update(e["groups"])
+            c["n"] += 1
     course_list = []
     for c in courses.values():
         # najczęstsza pełna nazwa (pomijamy skróty z kropką, jeśli jest wersja pełna)
-        names = sorted(c["names"].items(), key=lambda kv: (("." in kv[0]), len(kv[0]) > 45, -kv[1], -len(kv[0])))
+        names = sorted(c["names"].items(), key=lambda kv: (("." in kv[0].split(":")[-1]), len(kv[0]) > 60, -kv[1], -len(kv[0])))
         name = names[0][0]
         name = re.sub(r"^j\.\s*", "Język ", name, flags=re.I)
+        name = EXPAND.get(name, name)
         kind = max(c["kinds"], key=c["kinds"].get)
         course_list.append(dict(key=c["key"], kind=kind, name=name[:1].upper() + name[1:],
                                 groups=sorted(c["groups"]), count=c["n"],
@@ -184,7 +247,7 @@ def build(year):
 
 
 def main():
-    years = [int(y) for y in (sys.argv[1:] or os.environ.get("YEARS", "1,2,3").split(","))]
+    years = [int(y) for y in (sys.argv[1:] or os.environ.get("YEARS", "1,2,3,4,5").split(","))]
     os.makedirs(OUT_DIR, exist_ok=True)
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     for y in years:
@@ -200,6 +263,38 @@ def main():
         with open(target, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
         print(f"  zapisano {target} ({len(data['events'])} zajęć, {'ZMIANA' if changed else 'bez zmian'})")
+    try:
+        build_sessions(now)
+    except Exception as e:  # sesja nie może zablokować aktualizacji planu
+        print(f"  ! harmonogram sesji: {e}")
+
+
+def build_sessions(now):
+    target = os.path.join(OUT_DIR, "sesja.json")
+    old = None
+    if os.path.exists(target):
+        with open(target, encoding="utf-8") as f:
+            old = json.load(f)
+    sessions = []
+    for link in find_session_links(get):
+        pdf = get(link["url"])
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as f:
+            f.write(pdf)
+            path = f.name
+        try:
+            data = parse_session_pdf(path)
+        finally:
+            os.unlink(path)
+        data.update(name=link["name"], url=link["url"], page=link["page"], label=link["label"],
+                    pdf_sha1=hashlib.sha1(pdf).hexdigest())
+        print(f"  sesja {link['name']}: {data['academic_year']} – {len(data['items'])} pozycji")
+        sessions.append(data)
+    sig = sorted(x["pdf_sha1"] for x in sessions)
+    changed = not old or sorted(x.get("pdf_sha1") for x in old.get("sessions", [])) != sig
+    out = dict(sessions=sessions, checked_at=now,
+               changed_at=now if changed else old.get("changed_at", now))
+    with open(target, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 
 
 if __name__ == "__main__":
