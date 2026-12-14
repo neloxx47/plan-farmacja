@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mój plan">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Mój plan – Farmacja UJ CM</title>
+<meta name="claude:search" content="Osobisty plan zajęć dla studentów 1., 2. i 3. roku farmacji UJ CM, budowany z oficjalnego harmonogramu PDF wydziału. Wybierasz grupę, podgrupę i fakultety; aplikacja pokazuje zajęcia na dziś, na tydzień i najbliższe. Można oznaczać kolokwia, dopisywać notatki do zajęć i wpisywać egzaminy z odliczaniem dni. Mobilny widok listy w granatowo-białych kolorach, jak aplikacja z planem lekcji.">
+<style>
+  :root { color-scheme: light dark;
+    --bg: #f4f2ee; --card: #ffffff; --ink: #1d232b; --muted: #6b7380; --line: #e3dfd8;
+    --accent: #1f3a5f; --accent-soft: #e6edf6; --now: #d94f2b; --kol: #c62f2f; --kol-soft: #fbe4e1;
+    --note: #fff7dc; --head: #1f3a5f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
+    --bg: #14171c; --card: #1d2128; --ink: #e9ecf1; --muted: #9aa3b0; --line: #2c323b;
+    --accent: #8fb3e0; --accent-soft: #233041; --kol: #ff8a7a; --kol-soft: #3d2320; --note: #2f2a1c; --head: #1a2738; } }
+  :root[data-theme=dark] { color-scheme: dark;
+    --bg: #14171c; --card: #1d2128; --ink: #e9ecf1; --muted: #9aa3b0; --line: #2c323b;
+    --accent: #8fb3e0; --accent-soft: #233041; --kol: #ff8a7a; --kol-soft: #3d2320; --note: #2f2a1c; --head: #1a2738; }
+  :root[data-theme=light] { color-scheme: light; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
+         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<style>
+  header { position: sticky; top: 0; z-index: 5; background: var(--head); color: #fff;
+           padding: 14px 16px 10px; padding-top: calc(14px + env(safe-area-inset-top)); }
+  header h1 { margin: 0; font-size: 18px; font-weight: 650; }
+  header .sub { font-size: 12.5px; opacity: .8; margin-top: 2px; }
+  header .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .iconbtn { background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 10px;
+             padding: 8px 11px; font-size: 13.5px; cursor: pointer; min-height: 36px; }
+  .yearbtn { font: inherit; color: inherit; background: rgba(255,255,255,.14); border: 0; border-radius: 8px;
+             padding: 1px 8px; cursor: pointer; }
+  .yearpick { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .yearpick button { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px;
+                     padding: 22px 0 16px; cursor: pointer; font: inherit; }
+  .yearpick button b { display: block; font-size: 30px; line-height: 1; color: var(--accent); }
+  .yearpick button span { font-size: 13px; color: var(--muted); }
+  .yearpick button.on { border-color: var(--accent); background: var(--accent-soft); }
+  nav.tabs { display: flex; gap: 5px; margin-top: 10px; }
+  nav.tabs button { flex: 1; border: 0; border-radius: 9px; padding: 8px 0; font-size: 13.5px; cursor: pointer;
+                    background: rgba(255,255,255,.12); color: #fff; position: relative; }
+  nav.tabs button.on { background: #fff; color: #1f3a5f; font-weight: 600; }
+  nav.tabs .dot { position: absolute; top: 4px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #ff7b5c; }
+</style>
+<header>
+  <div class="row">
+    <div>
+      <h1>Mój plan · Farmacja <button class="yearbtn" id="yearBtn"><span id="yearLbl">…</span> rok ▾</button></h1>
+      <div class="sub" id="who">Ładowanie…</div>
+    </div>
+    <button class="iconbtn" id="settingsBtn" aria-label="Ustawienia">⚙︎ Grupy</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-v="today" class="on">Dziś</button>
+    <button data-v="week">Tydzień</button>
+    <button data-v="next">Najbliższe</button>
+    <button data-v="terms">Terminy</button>
+  </nav>
+</header>
+
+<style>
+  main { max-width: 640px; margin: 0 auto; padding: 12px 12px 60px; }
+  .banner { background: #fff4d6; color: #5c4400; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13.5px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .banner { background: #3a3220; color: #f3dfa6; } }
+  :root[data-theme=dark] .banner { background: #3a3220; color: #f3dfa6; }
+  .banner > b:first-child { display: block; margin-bottom: 4px; }
+  .banner ul { margin: 4px 0 6px; padding-left: 18px; }
+  .linkbtn { background: none; border: 0; color: inherit; text-decoration: underline; padding: 0; cursor: pointer; font-size: 13px; }
+  .daybox { margin-bottom: 16px; }
+  .dayhead { display: flex; align-items: baseline; gap: 8px; margin: 6px 4px 8px; flex-wrap: wrap; }
+  .dayhead .d { font-weight: 650; font-size: 15.5px; }
+  .dayhead .dt { color: var(--muted); font-size: 13px; }
+  .pill { font-size: 11px; border-radius: 6px; padding: 1px 6px; font-weight: 700; }
+  .pill.today { background: var(--now); color: #fff; }
+  .ev { display: flex; background: var(--card); border-radius: 12px; margin-bottom: 8px; overflow: hidden;
+        border: 1px solid var(--line); cursor: pointer; width: 100%; text-align: left; color: inherit; font: inherit; padding: 0; }
+  .ev:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ev .bar { width: 6px; flex: none; }
+  .ev .time { flex: none; width: 66px; padding: 10px 0 10px 10px; font-variant-numeric: tabular-nums; }
+  .ev .time .s { font-weight: 650; font-size: 15px; }
+  .ev .time .e { color: var(--muted); font-size: 12.5px; }
+  .ev .body { padding: 10px 12px 10px 6px; flex: 1; }
+  .ev .title { font-weight: 600; }
+  .ev .meta { color: var(--muted); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+  .ev .note { margin-top: 6px; background: var(--note); border-radius: 8px; padding: 5px 8px; font-size: 13px;
+              white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ev .add { color: var(--muted); font-size: 12px; margin-top: 4px; opacity: .8; }
+  .tag { display: inline-block; font-size: 11px; border-radius: 6px; padding: 1px 6px; margin: 0 4px 2px 0;
+         background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .tag.kol { background: var(--kol); color: #fff; }
+  .ev.kolev { border-color: var(--kol); }
+  .ev.custom { background: var(--kol-soft); border-color: var(--kol); }
+  .ev.now { border-color: var(--now); box-shadow: 0 0 0 1px var(--now); }
+  .ev.past { opacity: .5; }
+  .ev .live { color: var(--now); font-size: 12px; font-weight: 700; }
+  .empty { color: var(--muted); text-align: center; padding: 22px 10px; background: var(--card);
+           border-radius: 12px; border: 1px dashed var(--line); }
+  .weeknav { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 12px; gap: 8px; }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px;
+         padding: 9px 13px; font-size: 14px; cursor: pointer; min-height: 40px; }
+  .btn.danger { color: var(--kol); }
+  .weeknav .lbl { font-weight: 600; font-size: 14px; text-align: center; }
+  .foot { color: var(--muted); font-size: 12px; text-align: center; margin-top: 20px; line-height: 1.6; }
+  .foot a { color: var(--muted); }
+  .primary { width: 100%; border: 0; background: var(--accent); color: #fff; padding: 13px; border-radius: 12px;
+             font-size: 16px; font-weight: 600; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .primary { color: #10161e; } }
+  :root[data-theme=dark] .primary { color: #10161e; }
+  .err { background: #fde8e4; color: #7a2412; padding: 12px; border-radius: 12px; }
+  .msg { color: var(--kol); font-size: 13.5px; min-height: 18px; margin: 8px 2px; }
+  /* terminy */
+  .term { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line);
+          border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; width: 100%; text-align: left;
+          color: inherit; font: inherit; }
+  .term .cd { flex: none; width: 64px; text-align: center; border-radius: 10px; padding: 6px 0; background: var(--kol-soft); color: var(--kol); }
+  .term .cd b { display: block; font-size: 22px; line-height: 1.1; }
+  .term .cd span { font-size: 11px; font-weight: 600; }
+  .term .cd.far { background: var(--accent-soft); color: var(--accent); }
+  .term .inf { flex: 1; }
+  .term .t { font-weight: 600; }
+  .term .m { color: var(--muted); font-size: 13px; }
+  .term .warn { color: var(--kol); font-size: 12.5px; font-weight: 600; }
+  h3.sec { font-size: 14px; color: var(--muted); font-weight: 600; margin: 18px 4px 8px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 14px; margin: 16px 4px 8px; }
+  /* ustawienia */
+  .panel { background: var(--card); border-radius: 14px; padding: 16px; border: 1px solid var(--line); margin-bottom: 12px; }
+  .panel h2 { font-size: 16px; margin: 0 0 4px; }
+  .panel p.hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .seg { display: flex; gap: 8px; flex-wrap: wrap; }
+  .seg label { flex: 1; min-width: 56px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: block; text-align: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 0;
+              font-weight: 600; cursor: pointer; }
+  .seg input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); }
+  .fak { border-top: 1px solid var(--line); padding: 10px 0; }
+  .fak:first-of-type { border-top: 0; }
+  .fak .top { display: flex; align-items: center; gap: 10px; }
+  .fak .top input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+  .fak select { margin: 8px 0 0 30px; }
+  input[type=text], input[type=date], input[type=time], select, textarea {
+    font: inherit; font-size: 16px; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); width: 100%; }
+  .fak select { width: auto; font-size: 14px; padding: 6px 8px; }
+  textarea { min-height: 110px; resize: vertical; }
+  /* arkusz edycji */
+  .sheet { position: fixed; inset: 0; z-index: 20; background: rgba(10,14,20,.45); display: flex;
+           align-items: flex-end; justify-content: center; }
+  .sheet[hidden] { display: none; }
+  .sheet .card { background: var(--card); width: 100%; max-width: 560px; border-radius: 18px 18px 0 0;
+                 padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); max-height: 92vh; overflow-y: auto; }
+  @media (min-width: 600px) { .sheet { align-items: center; } .sheet .card { border-radius: 18px; } }
+  .sheet h2 { margin: 0 0 2px; font-size: 18px; }
+  .sheet .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
+  .field { margin-bottom: 12px; }
+  .field > span { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+  .check { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 10px; border: 1.5px solid var(--line);
+           margin-bottom: 12px; cursor: pointer; font-weight: 600; }
+  .check input { width: 22px; height: 22px; accent-color: var(--kol); flex: none; }
+  .check.on { border-color: var(--kol); background: var(--kol-soft); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .actions .primary { flex: 1 1 100%; }
+  .actions .btn { flex: 1; }
+  .fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 6;
+         border: 0; background: var(--kol); color: #fff; border-radius: 28px; padding: 13px 18px; font-size: 15px;
+         font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+</style>
+<main id="main"></main>
+<button class="fab" id="fab" hidden>+ Egzamin / termin</button>
+<div class="sheet" id="sheet" hidden><div class="card" id="sheetCard" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+/* ===== Konfiguracja ===== */
+const YEARS = [1, 2, 3];
+const ROMAN = {1:"I",2:"II",3:"III",4:"IV",5:"V"};
+const GLOBAL = "plan-farmacja";
+function gload(k, d) { try { const v = localStorage.getItem(GLOBAL + ":" + k); return v ? JSON.parse(v) : d; } catch { return d; } }
+function gsave(k, v) { try { localStorage.setItem(GLOBAL + ":" + k, JSON.stringify(v)); } catch {} }
+let YEAR = gload("year", null);
+if (!YEAR) { try { if (localStorage.getItem("plan-farmacja-rok3:prefs")) YEAR = 3; } catch {} }
+let STORE = `plan-farmacja-rok${YEAR}`;
+const dataUrl = () => `data/rok${YEAR}.json`;
+const PALETTE = ["#7c9cbf","#d38b5d","#8bb174","#b48cc8","#d4a93c","#5fa8a0","#c76f8e","#8a8f99"];
+const TYPES = ["Egzamin","Kolokwium","Zaliczenie","Poprawa","Inne"];
+
+/* ===== Pamięć w przeglądarce ===== */
+function load(key, def) { try { const v = localStorage.getItem(STORE + ":" + key); return v ? JSON.parse(v) : def; } catch { return def; } }
+function save(key, val) { try { localStorage.setItem(STORE + ":" + key, JSON.stringify(val)); return true; } catch { return false; } }
+
+let DATA = null;
+let prefs = null;   // {v:2, col, sub, courses:{key: true | "__none" | "nr grupy"}}
+let notes = {};     // klucz zajęć -> {kol, note, label:{iso,start,end,title}, at}
+let exams = [];     // [{id,type,title,iso,start,end,room,note,at}]
+function loadYearState() {
+  STORE = `plan-farmacja-rok${YEAR}`;
+  prefs = load("prefs", null);
+  notes = load("notes", {});
+  exams = load("exams", []);
+}
+let view = "today";
+let OFFLINE = false;
+let installEvt = null;
+let swOk = false;
+const isStandalone = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { return false; } };
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let weekOffset = 0;
+
+/* ===== Dane ===== */
+async function fetchData() {
+  try {
+    const r = await fetch(dataUrl() + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    OFFLINE = r.headers.get("X-Offline") === "1";
+    return await r.json();
+  } catch (e) {
+    if (window.EMBEDDED_DATA) return window.EMBEDDED_DATA;
+    throw e;
+  }
+}
+
+function mine(ev) {
+  if (!prefs) return false;
+  const sel = (prefs.courses || {})[ev.course];
+  if (sel === undefined) return false;                   // przedmiot wyłączony
+  if (ev.kind !== "fakultet") {
+    if (!ev.columns.includes(prefs.col)) return false;
+    if (ev.subgroups.length && !ev.subgroups.includes(prefs.col + prefs.sub)) return false;
+  }
+  if (ev.groups.length) return sel === true || ev.groups.includes(sel);
+  return true;
+}
+
+/* Grupy tego rocznika wykryte z danych */
+function yearLetters() { return [...new Set(DATA.events.flatMap(e => e.kind === "fakultet" ? [] : e.columns))].sort(); }
+function yearSubs() { return [...new Set(DATA.events.flatMap(e => e.subgroups.map(x => x.slice(1))))].sort(); }
+
+/* Przeniesienie ustawień i notatek ze starszej wersji (klucze przedmiotów 1-wyrazowe) */
+function migrate() {
+  if (!prefs || prefs.v === 2) return;
+  const keys = DATA.courses.map(c => c.key);
+  const map = k => keys.find(x => x === k) || keys.find(x => x.startsWith(k + " ")) || k;
+  const old = prefs.courses || {};
+  const courses = {};
+  DATA.courses.forEach(c => {
+    const ok = Object.keys(old).find(k => map(k) === c.key);
+    if (ok !== undefined) courses[c.key] = old[ok];
+    else if (c.default) courses[c.key] = c.groups.length ? "__none" : true;
+  });
+  prefs = { v: 2, col: prefs.col, sub: prefs.sub, courses };
+  const nn = {};
+  Object.entries(notes).forEach(([k, v]) => { const [d, c, t] = k.split("|"); nn[`${d}|${map(c)}|${t}`] = v; });
+  notes = nn;
+  save("prefs", prefs); save("notes", notes);
+}
+
+/* ===== Pomocnicze ===== */
+const DN = ["Niedziela","Poniedziałek","Wtorek","Środa","Czwartek","Piątek","Sobota"];
+const MN = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+const MS = ["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const toMin = t => { if (!t) return -1; const [h,m] = t.split(":").map(Number); return h*60+m; };
+const parseIso = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const prettyDate = s => { const d = parseIso(s); return `${d.getDate()} ${MN[d.getMonth()]}`; };
+const longDate = s => `${DN[parseIso(s).getDay()]}, ${prettyDate(s)}`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayIso = () => iso(new Date());
+const daysTo = s => Math.round((parseIso(s) - parseIso(todayIso())) / 864e5);
+const evKey = e => `${e.iso}|${e.course}|${e.start}`;
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+function courseColor(ev) {
+  if (ev.color) return ev.color;
+  const keys = DATA.courses.map(c => c.key);
+  return PALETTE[(keys.indexOf(ev.course) + 3) % PALETTE.length];
+}
+
+function split(ev) {
+  const t = ev.text.replace(/^gr\.?\s*[ABC]\s*\d\s*/i, "");
+  const course = DATA.courses.find(c => c.key === ev.course);
+  const title = course ? course.name : t;
+  let rest = t;
+  if (course && t.toLowerCase().startsWith(course.name.toLowerCase())) rest = t.slice(course.name.length);
+  else {
+    // nazwa zapisana skrótem ("j. angielski", "Ch. Og.") – utnij do pierwszego separatora
+    const m = t.match(/\s*-\s|\s+(?=(?:sem|ćw|ćwiczenia|wykład|warsztat|sala|aula|s)\b)|\s+(?=s\.)|[;,]/i);
+    if (m) rest = t.slice(m.index);
+  }
+  rest = rest.replace(/^[\s\-;,]+/, "").trim();
+  let type = "";
+  const m = rest.match(/^(wykład\w*|ćwiczenia|ćw\.?|sem\.?\s*\+\s*ćw\.?|sem\.?|seminarium)/i);
+  if (m) {
+    const k = m[1].toLowerCase();
+    type = k.startsWith("wyk") ? "wykład" : k.includes("+") ? "seminarium + ćwiczenia" : k.startsWith("ćw") ? "ćwiczenia" : "seminarium";
+    rest = rest.slice(m[0].length).replace(/^[\s\-;,.]+/, "");
+  }
+  if (!type && /wykład/i.test(t)) type = "wykład";
+  return { title, type, rest };
+}
+
+function countdown(s) {
+  const n = daysTo(s);
+  if (n === 0) return "dziś";
+  if (n === 1) return "jutro";
+  if (n === -1) return "wczoraj";
+  return n > 0 ? `za ${n} dni` : `${-n} dni temu`;
+}
+
+/* ===== Karty zajęć ===== */
+function classCard(ev, tIso, nowMin) {
+  const { title, type, rest } = split(ev);
+  const ann = notes[evKey(ev)];
+  let cls = "ev";
+  let live = "";
+  if (ev.iso === tIso) {
+    const s = toMin(ev.start), e = toMin(ev.end);
+    if (nowMin >= s && nowMin < e) { cls += " now"; live = `<span class="live">● TRWA</span> `; }
+    else if (nowMin >= e) cls += " past";
+  } else if (ev.iso < tIso) cls += " past";
+  if (ann && ann.kol) cls += " kolev";
+  const tags = [];
+  if (ann && ann.kol) tags.push(`<span class="tag kol">KOLOKWIUM</span>`);
+  if (type) tags.push(`<span class="tag">${esc(type)}</span>`);
+  if (ev.kind === "fakultet") tags.push(`<span class="tag">fakultet</span>`);
+  if (ev.subgroups.length) tags.push(`<span class="tag">gr ${esc(ev.subgroups.join(", "))}</span>`);
+  else if (ev.groups.length) tags.push(`<span class="tag">gr ${esc(ev.groups.join(", "))}</span>`);
+  const note = ann && ann.note ? `<div class="note">${esc(ann.note.length > 220 ? ann.note.slice(0, 220) + "…" : ann.note)}</div>` : "";
+  return `<button class="${cls}" data-k="${esc(evKey(ev))}">
+    <span class="bar" style="background:${courseColor(ev)}"></span>
+    <span class="time"><div class="s">${ev.start}</div><div class="e">${ev.end}</div></span>
+    <span class="body"><div class="title">${live}${esc(title)}</div>
+      <div class="meta">${tags.join("")}${esc(rest)}</div>${note}</span></button>`;
+}
+
+function customCard(x, tIso) {
+  const past = x.iso < tIso;
+  return `<button class="ev custom${past ? " past" : ""}" data-x="${esc(x.id)}">
+    <span class="bar" style="background:var(--kol)"></span>
+    <span class="time"><div class="s">${x.start ? esc(x.start) : "—"}</div><div class="e">${x.end ? esc(x.end) : ""}</div></span>
+    <span class="body"><div class="title">${esc(x.title)}</div>
+      <div class="meta"><span class="tag kol">${esc(x.type.toUpperCase())}</span>${esc(x.room || "")}</div>
+      ${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}</span></button>`;
+}
+
+function dayBlock(d, list, tIso, nowMin) {
+  const dt = parseIso(d);
+  const n = daysTo(d);
+  return `<div class="daybox"><div class="dayhead"><span class="d">${DN[dt.getDay()]}</span>
+    <span class="dt">${prettyDate(d)}</span>${d === tIso ? '<span class="pill today">DZIŚ</span>' : n === 1 ? '<span class="dt">· jutro</span>' : ""}</div>
+    ${list.length ? list.map(it => it.custom ? customCard(it.x, tIso) : classCard(it.ev, tIso, nowMin)).join("") : '<div class="empty">Brak zajęć</div>'}</div>`;
+}
+
+/* wszystkie elementy dnia: zajęcia + własne terminy, posortowane */
+function buildDays() {
+  const byDay = {};
+  DATA.events.filter(mine).forEach(ev => (byDay[ev.iso] = byDay[ev.iso] || []).push({ ev, t: toMin(ev.start) }));
+  exams.forEach(x => (byDay[x.iso] = byDay[x.iso] || []).push({ custom: true, x, t: toMin(x.start) }));
+  Object.values(byDay).forEach(l => l.sort((a, b) => a.t - b.t));
+  return byDay;
+}
+
+/* ===== Zmiany w harmonogramie od ostatniej wizyty ===== */
+function sig(e) { return `${e.iso}|${e.start}|${e.end}|${e.text}`; }
+function changesBanner() {
+  const t = todayIso();
+  const now = DATA.events.filter(mine).filter(e => e.iso >= t).map(sig);
+  const prev = load("lastSeen", null);
+  save("lastSeenPending", now);
+  if (!prev || prev.version === DATA.source.version) { save("lastSeen", { version: DATA.source.version, sigs: now }); return ""; }
+  const before = new Set(prev.sigs.filter(s => s.split("|")[0] >= t));
+  const after = new Set(now);
+  const added = [...after].filter(s => !before.has(s));
+  const removed = [...before].filter(s => !after.has(s));
+  if (!added.length && !removed.length) { save("lastSeen", { version: DATA.source.version, sigs: now }); return ""; }
+  const f = s => { const [d, a, b, x] = s.split("|"); return `${prettyDate(d)}, ${a}–${b}: ${esc(x)}`; };
+  return `<div class="banner"><b>Harmonogram zmienił się (wersja z ${esc(DATA.source.version || "?")})</b>
+    ${added.length ? `Nowe / przesunięte:<ul>${added.slice(0, 8).map(s => `<li>${f(s)}</li>`).join("")}</ul>` : ""}
+    ${removed.length ? `Usunięte / przesunięte:<ul>${removed.slice(0, 8).map(s => `<li>${f(s)}</li>`).join("")}</ul>` : ""}
+    <button class="linkbtn" data-act="ack">OK, widzę</button></div>`;
+}
+
+/* ===== Terminy (egzaminy + kolokwia) ===== */
+function termItems() {
+  const current = new Map(DATA.events.filter(mine).map(e => [evKey(e), e]));
+  const items = exams.map(x => ({ kind: "exam", iso: x.iso, start: x.start, title: x.title, type: x.type,
+                                  room: x.room, note: x.note, id: x.id }));
+  Object.entries(notes).forEach(([k, a]) => {
+    const ev = current.get(k);
+    const gone = !ev;
+    if (!a.kol && !(gone && a.note)) return;  // zwykłe notatki tylko gdy zajęcia zniknęły
+    const lbl = ev ? { iso: ev.iso, start: ev.start, end: ev.end, title: split(ev).title } : a.label;
+    items.push({ kind: "class", key: k, iso: lbl.iso, start: lbl.start, title: lbl.title,
+                 type: a.kol ? "Kolokwium" : "Notatka", room: ev ? split(ev).rest : "", note: a.note, gone });
+  });
+  return items.sort((a, b) => a.iso.localeCompare(b.iso) || toMin(a.start) - toMin(b.start));
+}
+
+function termCard(it) {
+  const n = daysTo(it.iso);
+  const d = parseIso(it.iso);
+  const big = n >= 0 && n <= 99 ? n : d.getDate();
+  const small = n === 0 ? "dziś" : n === 1 ? "jutro" : n > 1 && n <= 99 ? "dni" : MS[d.getMonth()];
+  const attr = it.kind === "exam" ? `data-x="${esc(it.id)}"` : `data-k="${esc(it.key)}"`;
+  return `<button class="term" ${attr}>
+    <span class="cd${n > 7 ? " far" : ""}"><b>${n === 0 ? "!" : big}</b><span>${small}</span></span>
+    <span class="inf"><div class="t"><span class="tag kol">${esc(it.type)}</span>${esc(it.title)}</div>
+      <div class="m">${esc(longDate(it.iso))}${it.start ? ", " + esc(it.start) : ""}${it.room ? " · " + esc(it.room) : ""} · ${countdown(it.iso)}</div>
+      ${it.gone ? `<div class="warn">Tych zajęć nie ma już w harmonogramie – sprawdź nowy termin.</div>` : ""}
+      ${it.note ? `<div class="m" style="white-space:pre-wrap">${esc(it.note.length > 140 ? it.note.slice(0, 140) + "…" : it.note)}</div>` : ""}
+    </span></button>`;
+}
+
+function renderTerms() {
+  const t = todayIso();
+  const all = termItems();
+  const up = all.filter(i => i.iso >= t);
+  const past = all.filter(i => i.iso < t).reverse();
+  let h = `<h3 class="sec">Nadchodzące egzaminy i kolokwia</h3>`;
+  h += up.length ? up.map(termCard).join("")
+    : `<div class="empty">Nic tu jeszcze nie ma.<br>Dodaj egzamin przyciskiem na dole albo kliknij zajęcia w planie i zaznacz „Kolokwium”.</div>`;
+  if (past.length) h += `<details><summary>Minione (${past.length})</summary>${past.map(termCard).join("")}</details>`;
+  return h;
+}
+
+/* ===== Widoki ===== */
+function render() {
+  const main = document.getElementById("main");
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
+  const soon = exams.some(x => { const n = daysTo(x.iso); return n >= 0 && n <= 7; }) ||
+               Object.values(notes).some(a => a.kol && a.label && daysTo(a.label.iso) >= 0 && daysTo(a.label.iso) <= 7);
+  const tb = document.querySelector('#tabs [data-v="terms"]');
+  tb.innerHTML = "Terminy" + (soon ? '<span class="dot" title="Termin w ciągu 7 dni"></span>' : "");
+  document.getElementById("fab").hidden = !prefs || view === "settings";
+  if (!prefs || view === "settings") return renderSettings();
+
+  const byDay = buildDays();
+  const now = new Date(), t = iso(now), nowMin = now.getHours() * 60 + now.getMinutes();
+  let html = offlineBanner() + installCard() + changesBanner();
+
+  if (view === "today") {
+    html += dayBlock(t, byDay[t] || [], t, nowMin);
+    const tm = new Date(now); tm.setDate(tm.getDate() + 1);
+    html += dayBlock(iso(tm), byDay[iso(tm)] || [], t, nowMin);
+    const nextTerm = termItems().find(i => i.iso > iso(tm));
+    if (nextTerm) html += `<h3 class="sec">Najbliższy termin</h3>` + termCard(nextTerm);
+  } else if (view === "week") {
+    const mon = new Date(now); mon.setHours(0,0,0,0);
+    mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7) + weekOffset * 7);
+    const fri = new Date(mon); fri.setDate(fri.getDate() + 4);
+    html += `<div class="weeknav"><button class="btn" data-act="prevW">‹ Poprz.</button>
+      <div class="lbl">${mon.getDate()}.${mon.getMonth()+1} – ${fri.getDate()}.${fri.getMonth()+1}.${fri.getFullYear()}
+      ${weekOffset === 0 ? "<br><small>ten tydzień</small>" : `<br><button class="linkbtn" data-act="thisW">wróć do bieżącego</button>`}</div>
+      <button class="btn" data-act="nextW">Nast. ›</button></div>`;
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(mon); d.setDate(d.getDate() + i);
+      const k = iso(d);
+      if (i >= 5 && !byDay[k]) continue;
+      html += dayBlock(k, byDay[k] || [], t, nowMin);
+    }
+  } else if (view === "next") {
+    const days = Object.keys(byDay).filter(k => k >= t).sort().slice(0, 7);
+    html += days.length ? days.map(k => dayBlock(k, byDay[k], t, nowMin)).join("")
+                        : '<div class="empty">Brak nadchodzących zajęć w tym harmonogramie.</div>';
+  } else if (view === "terms") {
+    html += renderTerms();
+  }
+  html += footer();
+  main.innerHTML = html;
+}
+
+function offlineBanner() {
+  if (!OFFLINE) return "";
+  const chk = DATA.checked_at ? new Date(DATA.checked_at).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" }) : "?";
+  return `<div class="banner"><b>Brak internetu</b>Pokazuję ostatnio zapisany plan (sprawdzony ${esc(chk)}). Odświeży się sam, gdy wrócisz do sieci.</div>`;
+}
+
+function installCard() {
+  if (!swOk || isStandalone() || gload("installDismissed", false) || view !== "today") return "";
+  let how = "";
+  if (installEvt) how = `<div class="actions" style="margin-top:8px"><button class="btn" data-act="install">Zainstaluj aplikację</button>
+      <button class="linkbtn" data-act="dismissInstall">Nie teraz</button></div>`;
+  else if (isIOS()) how = `W Safari stuknij <b>Udostępnij</b> (kwadrat ze strzałką) → <b>Do ekranu początkowego</b>.
+      <div><button class="linkbtn" data-act="dismissInstall">Ukryj</button></div>`;
+  else if (/android/i.test(navigator.userAgent)) how = `W Chrome otwórz menu <b>⋮</b> → <b>Zainstaluj aplikację</b> / <b>Dodaj do ekranu głównego</b>.
+      <div><button class="linkbtn" data-act="dismissInstall">Ukryj</button></div>`;
+  else return "";
+  return `<div class="banner" style="background:var(--accent-soft);color:var(--ink)"><b>Dodaj „Mój plan” na ekran telefonu</b>
+    Otworzy się jak zwykła aplikacja i zadziała też bez internetu. ${how}</div>`;
+}
+
+async function doInstall() {
+  if (!installEvt) return;
+  installEvt.prompt();
+  try { await installEvt.userChoice; } catch {}
+  installEvt = null;
+  render();
+}
+
+function footer() {
+  const chk = DATA.checked_at ? new Date(DATA.checked_at).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" }) : "?";
+  return `<div class="foot">Kliknij zajęcia, żeby dodać notatkę albo oznaczyć kolokwium.<br>
+    Harmonogram: wersja z ${esc(DATA.source.version || "?")} (semestr ${esc(DATA.source.semester)})<br>
+    Ostatnie sprawdzenie strony wydziału: ${esc(chk)}<br>
+    <a href="${esc(DATA.source.url)}" target="_blank" rel="noopener">Oryginalny PDF</a> ·
+    <a href="${esc(DATA.source.page)}" target="_blank" rel="noopener">Strona wydziału</a></div>`;
+}
+
+/* ===== Arkusz: zajęcia (kolokwium + notatka) ===== */
+let sheetCtx = null;
+function openSheet(html) {
+  const s = document.getElementById("sheet");
+  document.getElementById("sheetCard").innerHTML = html;
+  s.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeSheet() {
+  document.getElementById("sheet").hidden = true;
+  document.body.style.overflow = "";
+  sheetCtx = null;
+}
+
+function openClass(key) {
+  const ev = DATA.events.find(e => evKey(e) === key && mine(e));
+  const a = notes[key] || {};
+  const lbl = ev ? { iso: ev.iso, start: ev.start, end: ev.end, title: split(ev).title } : a.label;
+  if (!lbl) return;
+  const info = ev ? split(ev) : { type: "", rest: "" };
+  sheetCtx = { kind: "class", key, lbl };
+  openSheet(`<h2>${esc(lbl.title)}</h2>
+    <div class="sub">${esc(longDate(lbl.iso))}, ${esc(lbl.start)}–${esc(lbl.end)}${info.type ? " · " + esc(info.type) : ""}${info.rest ? " · " + esc(info.rest) : ""}
+      ${ev ? "" : "<br><b style='color:var(--kol)'>Tych zajęć nie ma już w aktualnym harmonogramie.</b>"}</div>
+    <label class="check${a.kol ? " on" : ""}" id="kolWrap"><input type="checkbox" id="kolBox" ${a.kol ? "checked" : ""}> Na tych zajęciach jest kolokwium</label>
+    <label class="field"><span>Notatka</span>
+      <textarea id="noteBox" placeholder="Np. zakres materiału, co przynieść, zadanie domowe…">${esc(a.note || "")}</textarea></label>
+    <div class="actions">
+      <button class="primary" data-act="saveClass">Zapisz</button>
+      <button class="btn" data-act="close">Anuluj</button>
+      ${a.kol || a.note ? `<button class="btn danger" data-act="clearClass">Usuń notatkę</button>` : ""}
+    </div>`);
+  document.getElementById("kolBox").onchange = e => document.getElementById("kolWrap").classList.toggle("on", e.target.checked);
+}
+
+function saveClass(clear) {
+  const { key, lbl } = sheetCtx;
+  const kol = !clear && document.getElementById("kolBox").checked;
+  const note = clear ? "" : document.getElementById("noteBox").value.trim();
+  if (!kol && !note) delete notes[key];
+  else notes[key] = { kol, note, label: lbl, at: new Date().toISOString() };
+  persist();
+  closeSheet();
+  render();
+}
+
+/* ===== Arkusz: własny termin (egzamin) ===== */
+function openExam(id, presetIso) {
+  const x = exams.find(e => e.id === id) || { id: "", type: "Egzamin", title: "", iso: presetIso || todayIso(), start: "", end: "", room: "", note: "" };
+  sheetCtx = { kind: "exam", id: x.id };
+  const names = DATA.courses.map(c => c.name);
+  openSheet(`<h2>${x.id ? "Edytuj termin" : "Nowy termin"}</h2>
+    <div class="sub">Egzamin, kolokwium poza zajęciami, zaliczenie, poprawa…</div>
+    <label class="field"><span>Rodzaj</span><select id="xType">${TYPES.map(t => `<option ${t === x.type ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+    <label class="field"><span>Przedmiot / nazwa</span>
+      <input type="text" id="xTitle" list="courseList" value="${esc(x.title)}" placeholder="np. Chemia leków">
+      <datalist id="courseList">${names.map(n => `<option value="${esc(n)}">`).join("")}</datalist></label>
+    <label class="field"><span>Data</span><input type="date" id="xDate" value="${esc(x.iso)}"></label>
+    <div class="two">
+      <label class="field"><span>Od (opcjonalnie)</span><input type="time" id="xStart" value="${esc(x.start)}"></label>
+      <label class="field"><span>Do (opcjonalnie)</span><input type="time" id="xEnd" value="${esc(x.end)}"></label>
+    </div>
+    <label class="field"><span>Sala / miejsce</span><input type="text" id="xRoom" value="${esc(x.room)}" placeholder="np. Aula A, ul. Medyczna 9"></label>
+    <label class="field"><span>Notatka</span><textarea id="xNote" placeholder="Zakres, forma (test/ustny), co powtórzyć…">${esc(x.note)}</textarea></label>
+    <div class="msg" id="xMsg"></div>
+    <div class="actions">
+      <button class="primary" data-act="saveExam">Zapisz</button>
+      <button class="btn" data-act="close">Anuluj</button>
+      ${x.id ? `<button class="btn danger" data-act="delExam">Usuń</button>` : ""}
+    </div>`);
+}
+
+function saveExam() {
+  const v = id => document.getElementById(id).value.trim();
+  const title = v("xTitle"), d = v("xDate");
+  if (!title || !d) { document.getElementById("xMsg").textContent = "Podaj nazwę i datę."; return; }
+  const rec = { id: sheetCtx.id || newId(), type: v("xType"), title, iso: d, start: v("xStart"), end: v("xEnd"),
+                room: v("xRoom"), note: v("xNote"), at: new Date().toISOString() };
+  const i = exams.findIndex(e => e.id === rec.id);
+  if (i >= 0) exams[i] = rec; else exams.push(rec);
+  persist();
+  closeSheet();
+  render();
+}
+
+function delExam() {
+  const btn = document.querySelector('[data-act="delExam"]');
+  if (btn.dataset.sure !== "1") { btn.dataset.sure = "1"; btn.textContent = "Na pewno usunąć?"; return; }
+  exams = exams.filter(e => e.id !== sheetCtx.id);
+  persist();
+  closeSheet();
+  render();
+}
+
+function persist() {
+  const ok = save("notes", notes) && save("exams", exams);
+  if (!ok) alertBar("Nie udało się zapisać w tej przeglądarce (np. tryb prywatny).");
+}
+function alertBar(t) {
+  const m = document.getElementById("main");
+  m.insertAdjacentHTML("afterbegin", `<div class="err">${esc(t)}</div>`);
+}
+
+/* ===== Ustawienia + kopia zapasowa ===== */
+function renderYearPick() {
+  document.getElementById("fab").hidden = true;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("on"));
+  document.getElementById("main").innerHTML = `<div class="panel"><h2>Który rok studiów?</h2>
+    <p class="hint">Farmacja UJ CM, studia stacjonarne. Rok możesz potem zmienić w nagłówku.</p>
+    <div class="yearpick">${YEARS.map(y => `<button data-year="${y}" class="${y === YEAR ? "on" : ""}"><b>${ROMAN[y]}</b><span>rok</span></button>`).join("")}</div></div>
+    <p class="foot">Każdy rok ma osobne ustawienia grup, notatki i terminy.</p>`;
+}
+
+async function chooseYear(y) {
+  YEAR = y; gsave("year", y);
+  loadYearState();
+  document.getElementById("yearLbl").textContent = ROMAN[YEAR];
+  document.getElementById("main").innerHTML = `<div class="empty">Ładowanie harmonogramu ${ROMAN[YEAR]} roku…</div>`;
+  try { DATA = await fetchData(); }
+  catch (e) { document.getElementById("main").innerHTML = `<div class="err">Nie udało się pobrać harmonogramu (${esc(e.message)}). Sprawdź internet i odśwież stronę.</div>`; return; }
+  migrate();
+  view = prefs ? "today" : "settings";
+  weekOffset = 0;
+  updateWho();
+  render();
+  window.scrollTo(0, 0);
+}
+
+function renderSettings() {
+  const fresh = !prefs;
+  const p = prefs || { col: "", sub: "", courses: Object.fromEntries(DATA.courses.filter(c => c.default).map(c => [c.key, c.groups.length ? "__none" : true])) };
+  const letters = yearLetters(), subs = yearSubs();
+  const radio = (name, vals, cur) => `<div class="seg">${vals.map(v =>
+    `<label><input type="radio" name="${name}" value="${esc(v)}" ${cur === v ? "checked" : ""}><span>${esc(v)}</span></label>`).join("")}</div>`;
+  const row = c => {
+    const has = c.key in p.courses;
+    const cur = p.courses[c.key];
+    const fak = c.kind === "fakultet";
+    const sel = c.groups.length ? `<select data-k="${esc(c.key)}" ${has ? "" : "disabled"}>
+        ${fak ? "" : `<option value="__none" ${cur === "__none" || cur === undefined ? "selected" : ""}>bez zajęć „gr ${esc(c.groups.join("/"))}”</option>`}
+        <option value="__all" ${cur === true ? "selected" : ""}>wszystkie grupy</option>
+        ${c.groups.map(g => `<option value="${esc(g)}" ${cur === g ? "selected" : ""}>grupa ${esc(g)}</option>`).join("")}</select>` : "";
+    return `<div class="fak"><label class="top"><input type="checkbox" data-c="${esc(c.key)}" ${has ? "checked" : ""}>
+      <span>${esc(c.name)}</span></label>${sel}</div>`;
+  };
+  const ob = DATA.courses.filter(c => c.kind !== "fakultet");
+  const fk = DATA.courses.filter(c => c.kind === "fakultet");
+  let h = `<div class="panel"><h2>Rok studiów: ${ROMAN[YEAR]}</h2><p class="hint" style="margin:0">
+      <button class="linkbtn" data-act="pickYear">Zmień rok</button></p></div>
+    <div class="panel"><h2>Twoja grupa</h2><p class="hint">Kolumna w harmonogramie ${ROMAN[YEAR]} roku.</p>${radio("col", letters, p.col)}</div>`;
+  if (subs.length) h += `<div class="panel"><h2>Podgrupa</h2><p class="hint">Np. ${esc(letters[0])}1 / ${esc(letters[0])}2 na zajęciach dzielonych na pół.</p>${radio("sub", subs, p.sub)}</div>`;
+  h += `<div class="panel"><h2>Przedmioty</h2><p class="hint">Odznacz to, na co nie chodzisz. Przy zajęciach z numerem grupy (np. WF, warsztaty) wybierz swoją.</p>
+    ${ob.map(row).join("")}</div>`;
+  if (fk.length) h += `<div class="panel"><h2>Fakultety i zajęcia dodatkowe</h2><p class="hint">Zaznacz te, na które chodzisz.</p>${fk.map(row).join("")}</div>`;
+  h += `<div class="msg" id="setMsg"></div><button class="primary" data-act="savePrefs">${fresh ? "Pokaż mój plan" : "Zapisz"}</button>`;
+  if (prefs) h += `<div class="panel" style="margin-top:16px"><h2>Kopia zapasowa notatek i terminów</h2>
+    <p class="hint">Notatki, kolokwia i egzaminy (${ROMAN[YEAR]} rok) są zapisane tylko w tej przeglądarce. Skopiuj kopię i trzymaj ją np. w notatkach telefonu — przyda się po zmianie telefonu lub wyczyszczeniu przeglądarki.</p>
+    <div class="actions"><button class="btn" data-act="copyBackup">Kopiuj kopię</button></div>
+    <label class="field" style="margin-top:12px"><span>Wklej kopię, żeby ją wczytać</span><textarea id="bkIn" style="min-height:70px"></textarea></label>
+    <div class="msg" id="bkMsg"></div>
+    <div class="actions"><button class="btn" data-act="loadBackup">Wczytaj kopię</button></div></div>`;
+  h += footer();
+  document.getElementById("main").innerHTML = h;
+  document.querySelectorAll("input[data-c]").forEach(cb => cb.onchange = () => {
+    const sl = document.querySelector(`select[data-k="${CSS.escape(cb.dataset.c)}"]`); if (sl) sl.disabled = !cb.checked;
+  });
+}
+
+function savePrefs() {
+  const m = document.getElementById("main");
+  const col = (m.querySelector("input[name=col]:checked") || {}).value;
+  const needSub = yearSubs().length > 0;
+  const sub = (m.querySelector("input[name=sub]:checked") || {}).value || "";
+  if (!col || (needSub && !sub)) { document.getElementById("setMsg").textContent = needSub ? "Wybierz grupę i podgrupę." : "Wybierz grupę."; return; }
+  const courses = {};
+  m.querySelectorAll("input[data-c]:checked").forEach(cb => {
+    const sl = m.querySelector(`select[data-k="${CSS.escape(cb.dataset.c)}"]`);
+    courses[cb.dataset.c] = !sl || sl.value === "__all" ? true : sl.value;
+  });
+  prefs = { v: 2, col, sub, courses };
+  save("prefs", prefs);
+  view = "today";
+  updateWho();
+  render();
+  window.scrollTo(0, 0);
+}
+
+async function copyBackup() {
+  const txt = JSON.stringify({ app: STORE, v: 2, year: YEAR, prefs, notes, exams });
+  const msg = document.getElementById("bkMsg");
+  try { await navigator.clipboard.writeText(txt); msg.style.color = "var(--accent)"; msg.textContent = `Skopiowano (${Object.keys(notes).length} notatek, ${exams.length} terminów).`; }
+  catch { const ta = document.getElementById("bkIn"); ta.value = txt; ta.select(); msg.textContent = "Nie mogę skopiować automatycznie — tekst jest zaznaczony w polu, skopiuj go ręcznie."; }
+}
+
+function loadBackup() {
+  const msg = document.getElementById("bkMsg");
+  try {
+    const d = JSON.parse(document.getElementById("bkIn").value);
+    if (!d || typeof d !== "object" || (!d.notes && !d.exams)) throw 0;
+    notes = Object.assign({}, notes, d.notes || {});
+    const ids = new Set(exams.map(e => e.id));
+    (d.exams || []).forEach(e => { if (e && e.id && e.iso && !ids.has(e.id)) exams.push(e); });
+    if (d.prefs && !prefs) prefs = d.prefs;
+    persist(); save("prefs", prefs);
+    msg.style.color = "var(--accent)";
+    msg.textContent = "Wczytano. Twoje obecne notatki zostały zachowane.";
+  } catch { msg.style.color = ""; msg.textContent = "To nie wygląda na kopię z tej aplikacji."; }
+}
+
+function updateWho() {
+  const n = prefs ? Object.keys(prefs.courses).length : 0;
+  document.getElementById("who").textContent = prefs
+    ? `Grupa ${prefs.col}` + (prefs.sub ? ` · podgrupa ${prefs.col}${prefs.sub}` : "") + ` · ${n} przedm.`
+    : "Wybierz swoje grupy";
+}
+
+/* ===== Zdarzenia ===== */
+document.getElementById("tabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b || !prefs || !DATA || !YEAR) return;
+  view = b.dataset.v; weekOffset = 0; render(); window.scrollTo(0, 0);
+};
+document.getElementById("settingsBtn").onclick = () => { if (!DATA) return; view = "settings"; render(); window.scrollTo(0, 0); };
+document.getElementById("yearBtn").onclick = () => renderYearPick();
+document.getElementById("fab").onclick = () => openExam("", null);
+document.getElementById("sheet").onclick = e => { if (e.target.id === "sheet") closeSheet(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.getElementById("sheet").hidden) closeSheet(); });
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-act]");
+  if (a) {
+    const act = a.dataset.act;
+    const fn = { close: closeSheet, saveClass: () => saveClass(false), clearClass: () => saveClass(true),
+      saveExam, delExam, savePrefs, copyBackup, loadBackup, pickYear: renderYearPick,
+      install: doInstall, dismissInstall: () => { gsave("installDismissed", true); render(); },
+      prevW: () => { weekOffset--; render(); }, nextW: () => { weekOffset++; render(); }, thisW: () => { weekOffset = 0; render(); },
+      ack: () => { save("lastSeen", { version: DATA.source.version, sigs: load("lastSeenPending", []) }); render(); } }[act];
+    if (fn) { e.preventDefault(); fn(); }
+    return;
+  }
+  if (e.target.closest("#sheet")) return;
+  const yb = e.target.closest("[data-year]");
+  if (yb) { chooseYear(Number(yb.dataset.year)); return; }
+  const k = e.target.closest("[data-k]");
+  if (k && k.classList.contains("ev") || k && k.classList.contains("term")) { openClass(k.dataset.k); return; }
+  const x = e.target.closest("[data-x]");
+  if (x) openExam(x.dataset.x);
+});
+
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (DATA && prefs) render(); });
+window.addEventListener("appinstalled", () => { installEvt = null; gsave("installDismissed", true); });
+window.addEventListener("online", async () => { if (YEAR) { try { DATA = await fetchData(); if (prefs) render(); } catch {} } });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  navigator.serviceWorker.register("sw.js").then(() => { swOk = true; if (DATA && prefs) render(); }).catch(() => {});  // w podglądzie claude.ai niedostępne – to normalne
+}
+
+(async () => {
+  if (!YEAR) { document.getElementById("who").textContent = "Wybierz rok studiów"; renderYearPick(); }
+  else await chooseYear(YEAR);
+  setInterval(() => {
+    if (DATA && prefs && view !== "settings" && document.getElementById("sheet").hidden && !document.querySelector(".yearpick")) render();
+  }, 60000);
+  setInterval(async () => { if (YEAR) try { DATA = await fetchData(); } catch {} }, 30 * 60000);
+})();
+}
+</script>
+</body>
+</html>
