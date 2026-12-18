@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:a2924a8c15cf266a3c53@plan-farmacja
-DTSTAMP:20261218T112759Z
+DTSTAMP:20261218T211525Z
 DTSTART;TZID=Europe/Warsaw:20261028T173000
 DTEND;TZID=Europe/Warsaw:20261028T194500
 SUMMARY:Wspomaganie wysiłku w sporcie (wykład)
@@ -36,7 +36,7 @@ DESCRIPTION:Wspomaganie wysiłku w sporcie wykład e-learning\n\nHarmonogra
 END:VEVENT
 BEGIN:VEVENT
 UID:fe97efc8217af6275c13@plan-farmacja
-DTSTAMP:20261218T112759Z
+DTSTAMP:20261218T211525Z
 DTSTART;TZID=Europe/Warsaw:20261104T173000
 DTEND;TZID=Europe/Warsaw:20261104T194500
 SUMMARY:Wspomaganie wysiłku w sporcie (wykład)
@@ -46,7 +46,7 @@ DESCRIPTION:Wspomaganie wysiłku w sporcie wykład e-learning\n\nHarmonogra
 END:VEVENT
 BEGIN:VEVENT
 UID:dcfb3760dc2be8ea8af7@plan-farmacja
-DTSTAMP:20261218T112759Z
+DTSTAMP:20261218T211525Z
 DTSTART;TZID=Europe/Warsaw:20261125T173000
 DTEND;TZID=Europe/Warsaw:20261125T194500
 SUMMARY:Wspomaganie wysiłku w sporcie (wykład)
@@ -56,7 +56,7 @@ DESCRIPTION:Wspomaganie wysiłku w sporcie wykład e-learning\n\nHarmonogra
 END:VEVENT
 BEGIN:VEVENT
 UID:a4b8e77a4bfb8fdf312f@plan-farmacja
-DTSTAMP:20261218T112759Z
+DTSTAMP:20261218T211525Z
 DTSTART;TZID=Europe/Warsaw:20261202T173000
 DTEND;TZID=Europe/Warsaw:20261202T194500
 SUMMARY:Wspomaganie wysiłku w sporcie (wykład)
@@ -66,7 +66,7 @@ DESCRIPTION:Wspomaganie wysiłku w sporcie wykład e-learning\n\nHarmonogra
 END:VEVENT
 BEGIN:VEVENT
 UID:3dd2978c3e4758764898@plan-farmacja
-DTSTAMP:20261218T112759Z
+DTSTAMP:20261218T211525Z
 DTSTART;TZID=Europe/Warsaw:20261211T174500
 DTEND;TZID=Europe/Warsaw:20261211T200000
 SUMMARY:Wspomaganie wysiłku w sporcie (wykład)
