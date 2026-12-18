@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:63081acc06e465591008@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261104T164500
 DTEND;TZID=Europe/Warsaw:20261104T190000
 SUMMARY:FK: Badania kliniczne produktów leczniczych (wykład)
@@ -37,7 +37,7 @@ DESCRIPTION:FK Badania kliniczne produktów leczniczych wykład (zdalnie)\;
 END:VEVENT
 BEGIN:VEVENT
 UID:0207e8d2504bf90e8935@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261113T170000
 DTEND;TZID=Europe/Warsaw:20261113T191500
 SUMMARY:FK: Badania kliniczne produktów leczniczych (wykład)
@@ -48,7 +48,7 @@ DESCRIPTION:FK Badania kliniczne produktów leczniczych wykład (zdalnie)\n
 END:VEVENT
 BEGIN:VEVENT
 UID:b85f125a4278c6d71db3@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261119T164500
 DTEND;TZID=Europe/Warsaw:20261119T190000
 SUMMARY:FK: Badania kliniczne produktów leczniczych (wykład)
@@ -59,7 +59,7 @@ DESCRIPTION:FK Badania kliniczne produktów leczniczych wykład (zdalnie) 1
 END:VEVENT
 BEGIN:VEVENT
 UID:b7253bb05f46726ee989@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261202T133000
 DTEND;TZID=Europe/Warsaw:20261202T150000
 SUMMARY:FK: Badania kliniczne produktów leczniczych (warsztat)
@@ -69,7 +69,7 @@ DESCRIPTION:FK Bad. Klin. Prod. Lecz.- warszt SU gr 3\n\nHarmonogram Farmac
 END:VEVENT
 BEGIN:VEVENT
 UID:c81e9adcad58f63f4070@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261202T154500
 DTEND;TZID=Europe/Warsaw:20261202T171500
 SUMMARY:FK: Badania kliniczne produktów leczniczych (warsztat)
@@ -80,7 +80,7 @@ DESCRIPTION:FK Bad. Klin. Prod. Lecz. warszt SU gr 3\; D - 13.30-15.00\n\nH
 END:VEVENT
 BEGIN:VEVENT
 UID:63a71d77292808021c19@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261203T160000
 DTEND;TZID=Europe/Warsaw:20261203T173000
 SUMMARY:FK: Badania kliniczne produktów leczniczych (wykład)
@@ -91,7 +91,7 @@ DESCRIPTION:FK Badania kliniczne produktów leczniczych wykład (zdalnie) g
 END:VEVENT
 BEGIN:VEVENT
 UID:8b624e9b92f78c47c7d5@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261209T133000
 DTEND;TZID=Europe/Warsaw:20261209T150000
 SUMMARY:FK: Badania kliniczne produktów leczniczych (warsztat)

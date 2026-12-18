@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:9cdd994944b08baf6622@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261028T144500
 DTEND;TZID=Europe/Warsaw:20261028T170000
 SUMMARY:Analiza fizykochemiczna w projektowaniu leków (seminarium)
@@ -38,7 +38,7 @@ DESCRIPTION:Analiza fizykochemiczna w projektowaniu leków - sem s.1/2D\n\n
 END:VEVENT
 BEGIN:VEVENT
 UID:9c6d8465761b4993d19e@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261029T144500
 DTEND;TZID=Europe/Warsaw:20261029T170000
 SUMMARY:Analiza fizykochemiczna w projektowaniu leków (seminarium)
@@ -49,7 +49,7 @@ DESCRIPTION:Analiza fizykochemiczna w projektowaniu leków - sem s.8- 9\; 5
 END:VEVENT
 BEGIN:VEVENT
 UID:341dff0cc0880cd044d1@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261104T133000
 DTEND;TZID=Europe/Warsaw:20261104T180000
 SUMMARY:Analiza fizykochemiczna w projektowaniu leków (ćwiczenia)
@@ -60,7 +60,7 @@ DESCRIPTION:Analiza fizykochemiczna w projektowaniu leków - ćw gr1\n\nHar
 END:VEVENT
 BEGIN:VEVENT
 UID:bc0bc13beab6fe17eed3@plan-farmacja
-DTSTAMP:20261217T211953Z
+DTSTAMP:20261218T112759Z
 DTSTART;TZID=Europe/Warsaw:20261110T153000
 DTEND;TZID=Europe/Warsaw:20261110T174500
 SUMMARY:Analiza fizykochemiczna w projektowaniu leków (seminarium)
