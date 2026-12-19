@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:0a8a6935516477b266aa@plan-farmacja
-DTSTAMP:20261218T211525Z
+DTSTAMP:20261219T105302Z
 DTSTART;TZID=Europe/Warsaw:20261208T163000
 DTEND;TZID=Europe/Warsaw:20261208T184500
 SUMMARY:Obowiązkowe szczepienia (wykład)
@@ -37,7 +37,7 @@ DESCRIPTION:Obowiązkowe i zalecane szczepienia ochronne wobec zagrożeń m
 END:VEVENT
 BEGIN:VEVENT
 UID:fe780ddb107cf4a4b52f@plan-farmacja
-DTSTAMP:20261218T211525Z
+DTSTAMP:20261219T105302Z
 DTSTART;TZID=Europe/Warsaw:20261210T160000
 DTEND;TZID=Europe/Warsaw:20261210T181500
 SUMMARY:Obowiązkowe szczepienia (wykład)
@@ -48,7 +48,7 @@ DESCRIPTION:Obowiązkowe i zalecane szczepienia ochronne wobec zagrożeń m
 END:VEVENT
 BEGIN:VEVENT
 UID:002713bb413c643f3cae@plan-farmacja
-DTSTAMP:20261218T211525Z
+DTSTAMP:20261219T105302Z
 DTSTART;TZID=Europe/Warsaw:20261218T144500
 DTEND;TZID=Europe/Warsaw:20261218T170000
 SUMMARY:Obowiązkowe szczepienia (wykład)
@@ -59,7 +59,7 @@ DESCRIPTION:Obowiązkowe i zalecane szczepienia ochronne wobec zagrożeń m
 END:VEVENT
 BEGIN:VEVENT
 UID:04e31301ca9f920c66da@plan-farmacja
-DTSTAMP:20261218T211525Z
+DTSTAMP:20261219T105302Z
 DTSTART;TZID=Europe/Warsaw:20270108T114500
 DTEND;TZID=Europe/Warsaw:20270108T140000
 SUMMARY:Obowiązkowe szczepienia (wykład)
@@ -70,7 +70,7 @@ DESCRIPTION:Obowiązkowe i zalecane szczepienia ochronne wobec zagrożeń m
 END:VEVENT
 BEGIN:VEVENT
 UID:d03f5cea3a85e62fe143@plan-farmacja
-DTSTAMP:20261218T211525Z
+DTSTAMP:20261219T105302Z
 DTSTART;TZID=Europe/Warsaw:20270112T121500
 DTEND;TZID=Europe/Warsaw:20270112T143000
 SUMMARY:Obowiązkowe szczepienia (seminarium)
