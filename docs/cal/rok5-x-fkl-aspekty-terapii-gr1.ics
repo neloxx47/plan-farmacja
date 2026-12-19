@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:a30b3791e5b2c0ecd35c@plan-farmacja
-DTSTAMP:20261219T105302Z
+DTSTAMP:20261219T202117Z
 DTSTART;TZID=Europe/Warsaw:20261002T120000
 DTEND;TZID=Europe/Warsaw:20261002T133000
 SUMMARY:FKl: Aspekty terapii schorzeń nowotworowych (wykład)
@@ -38,7 +38,7 @@ DESCRIPTION:FKl wykład elearning -aspekty terapii schorzeń nowotworowych
 END:VEVENT
 BEGIN:VEVENT
 UID:c8bfe35103edf8517fc5@plan-farmacja
-DTSTAMP:20261219T105302Z
+DTSTAMP:20261219T202117Z
 DTSTART;TZID=Europe/Warsaw:20261005T150000
 DTEND;TZID=Europe/Warsaw:20261005T174500
 SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
@@ -53,7 +53,7 @@ DESCRIPTION:FA wykład elearning -Wybrane aspekty farmakoterapii w czasie c
 END:VEVENT
 BEGIN:VEVENT
 UID:c206f9e3bb86ce8ae9e0@plan-farmacja
-DTSTAMP:20261219T105302Z
+DTSTAMP:20261219T202117Z
 DTSTART;TZID=Europe/Warsaw:20261009T150000
 DTEND;TZID=Europe/Warsaw:20261009T171500
 SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
@@ -67,7 +67,7 @@ DESCRIPTION:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia
 END:VEVENT
 BEGIN:VEVENT
 UID:0b781eea8871f544dcbf@plan-farmacja
-DTSTAMP:20261219T105302Z
+DTSTAMP:20261219T202117Z
 DTSTART;TZID=Europe/Warsaw:20261012T150000
 DTEND;TZID=Europe/Warsaw:20261012T171500
 SUMMARY:FKl: Aspekty terapii schorzeń nowotworowych (wykład)
@@ -81,7 +81,7 @@ DESCRIPTION:ścieżka FA wykład elearning -Wybrane aspekty farmakoterapii
 END:VEVENT
 BEGIN:VEVENT
 UID:eff0dfdbfdbb8feda106@plan-farmacja
-DTSTAMP:20261219T105302Z
+DTSTAMP:20261219T202117Z
 DTSTART;TZID=Europe/Warsaw:20261021T163000
 DTEND;TZID=Europe/Warsaw:20261021T180000
 SUMMARY:FKl: Aspekty terapii schorzeń nowotworowych (wykład)
@@ -93,7 +93,7 @@ DESCRIPTION:FKl wykład elearning -aspekty terapii schorzeń nowotworowych\
 END:VEVENT
 BEGIN:VEVENT
 UID:e15d87ea22ac57ebbc01@plan-farmacja
-DTSTAMP:20261219T105302Z
+DTSTAMP:20261219T202117Z
 DTSTART;TZID=Europe/Warsaw:20261106T133000
 DTEND;TZID=Europe/Warsaw:20261106T163000
 SUMMARY:FKl: Aspekty terapii schorzeń nowotworowych (seminarium)
@@ -104,7 +104,7 @@ DESCRIPTION:FKlaspekty terapii schorzeń nowotworowych sem s. 3 gr 1\n\nHar
 END:VEVENT
 BEGIN:VEVENT
 UID:df1077062122a746432a@plan-farmacja
-DTSTAMP:20261219T105302Z
+DTSTAMP:20261219T202117Z
 DTSTART;TZID=Europe/Warsaw:20261113T133000
 DTEND;TZID=Europe/Warsaw:20261113T154500
 SUMMARY:FKl: Aspekty terapii schorzeń nowotworowych (seminarium)
