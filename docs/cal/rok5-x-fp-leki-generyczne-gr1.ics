@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:a30b3791e5b2c0ecd35c@plan-farmacja
-DTSTAMP:20261221T234008Z
+DTSTAMP:20261222T124903Z
 DTSTART;TZID=Europe/Warsaw:20261002T120000
 DTEND;TZID=Europe/Warsaw:20261002T133000
 SUMMARY:FKl: Aspekty terapii schorzeń nowotworowych (wykład)
@@ -38,7 +38,7 @@ DESCRIPTION:FKl wykład elearning -aspekty terapii schorzeń nowotworowych
 END:VEVENT
 BEGIN:VEVENT
 UID:c8bfe35103edf8517fc5@plan-farmacja
-DTSTAMP:20261221T234008Z
+DTSTAMP:20261222T124903Z
 DTSTART;TZID=Europe/Warsaw:20261005T150000
 DTEND;TZID=Europe/Warsaw:20261005T174500
 SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
@@ -53,7 +53,7 @@ DESCRIPTION:FA wykład elearning -Wybrane aspekty farmakoterapii w czasie c
 END:VEVENT
 BEGIN:VEVENT
 UID:0b781eea8871f544dcbf@plan-farmacja
-DTSTAMP:20261221T234008Z
+DTSTAMP:20261222T124903Z
 DTSTART;TZID=Europe/Warsaw:20261012T150000
 DTEND;TZID=Europe/Warsaw:20261012T171500
 SUMMARY:FKl: Aspekty terapii schorzeń nowotworowych (wykład)
@@ -67,7 +67,7 @@ DESCRIPTION:ścieżka FA wykład elearning -Wybrane aspekty farmakoterapii
 END:VEVENT
 BEGIN:VEVENT
 UID:4aecbec3a8a2e23f2d28@plan-farmacja
-DTSTAMP:20261221T234008Z
+DTSTAMP:20261222T124903Z
 DTSTART;TZID=Europe/Warsaw:20261016T140000
 DTEND;TZID=Europe/Warsaw:20261016T153000
 SUMMARY:FP: Leki generyczne (wykład)
@@ -80,7 +80,7 @@ DESCRIPTION:ścieżka FA wykład elearning -Wybrane aspekty farmakoterapii
 END:VEVENT
 BEGIN:VEVENT
 UID:eff0dfdbfdbb8feda106@plan-farmacja
-DTSTAMP:20261221T234008Z
+DTSTAMP:20261222T124903Z
 DTSTART;TZID=Europe/Warsaw:20261021T163000
 DTEND;TZID=Europe/Warsaw:20261021T180000
 SUMMARY:FKl: Aspekty terapii schorzeń nowotworowych (wykład)
@@ -92,7 +92,7 @@ DESCRIPTION:FKl wykład elearning -aspekty terapii schorzeń nowotworowych\
 END:VEVENT
 BEGIN:VEVENT
 UID:dec1cc9042aa1f7484bc@plan-farmacja
-DTSTAMP:20261221T234008Z
+DTSTAMP:20261222T124903Z
 DTSTART;TZID=Europe/Warsaw:20261023T150000
 DTEND;TZID=Europe/Warsaw:20261023T163000
 SUMMARY:FP: Leki generyczne (seminarium)
@@ -102,7 +102,7 @@ DESCRIPTION:Leki generyczne (FP) sem gr 1 sala 3 5 pietro\n\nHarmonogram Fa
 END:VEVENT
 BEGIN:VEVENT
 UID:8d9b4467fbde8dda2a4a@plan-farmacja
-DTSTAMP:20261221T234008Z
+DTSTAMP:20261222T124903Z
 DTSTART;TZID=Europe/Warsaw:20261028T133000
 DTEND;TZID=Europe/Warsaw:20261028T150000
 SUMMARY:FP: Leki generyczne (seminarium)
