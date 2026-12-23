@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:52a75ee11024b1fa1b22@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20261207T100000
 DTEND;TZID=Europe/Warsaw:20261207T113000
 SUMMARY:Algologia farmaceutyczna z elementami biotechnologii (wykład)
@@ -37,7 +37,7 @@ DESCRIPTION:Algologia farmaceutyczna z elementami biotechnologii wykład s
 END:VEVENT
 BEGIN:VEVENT
 UID:222173835f925bbeb5a3@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20261214T130000
 DTEND;TZID=Europe/Warsaw:20261214T143000
 SUMMARY:Algologia farmaceutyczna z elementami biotechnologii (wykład)
@@ -48,7 +48,7 @@ DESCRIPTION:Algologia farmaceutyczna z elementami biotechnologii wykład s
 END:VEVENT
 BEGIN:VEVENT
 UID:a8327e6711f558341cdf@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20270108T143000
 DTEND;TZID=Europe/Warsaw:20270108T160000
 SUMMARY:Algologia farmaceutyczna z elementami biotechnologii (wykład)
@@ -59,7 +59,7 @@ DESCRIPTION:Algologia farmaceutyczna z elementami biotechnologii wykład s
 END:VEVENT
 BEGIN:VEVENT
 UID:6218689b913a0a0296a3@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20270114T150000
 DTEND;TZID=Europe/Warsaw:20270114T163000
 SUMMARY:Algologia farmaceutyczna z elementami biotechnologii (wykład)
@@ -70,7 +70,7 @@ DESCRIPTION:Algologia farmaceutyczna z elementami biotechnologii wykład s
 END:VEVENT
 BEGIN:VEVENT
 UID:363f45910638ae7d753d@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20270115T150000
 DTEND;TZID=Europe/Warsaw:20270115T154500
 SUMMARY:Algologia farmaceutyczna z elementami biotechnologii (seminarium)
@@ -81,7 +81,7 @@ DESCRIPTION:Algologia farmaceutyczna z elementami biotechnologii sem s 8\n\
 END:VEVENT
 BEGIN:VEVENT
 UID:57736220d0dd0e5ce378@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20270118T134500
 DTEND;TZID=Europe/Warsaw:20270118T164500
 SUMMARY:Algologia farmaceutyczna z elementami biotechnologii (seminarium)
@@ -92,7 +92,7 @@ DESCRIPTION:Algologia farmaceutyczna z elementami biotechnologii sem s 01/5
 END:VEVENT
 BEGIN:VEVENT
 UID:afe626c37e4f17aa15e2@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20270125T123000
 DTEND;TZID=Europe/Warsaw:20270125T140000
 SUMMARY:Algologia farmaceutyczna z elementami biotechnologii (seminarium)

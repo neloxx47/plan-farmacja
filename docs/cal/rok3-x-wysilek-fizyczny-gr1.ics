@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:c6d68c6014728cce517b@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20261207T113000
 DTEND;TZID=Europe/Warsaw:20261207T134500
 SUMMARY:Wysiłek fizyczny na receptę (seminarium)
@@ -36,7 +36,7 @@ DESCRIPTION:Wysiłek fizyczny na receptę sem gr 1 s.106\n\nHarmonogram Far
 END:VEVENT
 BEGIN:VEVENT
 UID:1bfa689083c7a852e592@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20261214T100000
 DTEND;TZID=Europe/Warsaw:20261214T121500
 SUMMARY:Wysiłek fizyczny na receptę (seminarium)
@@ -46,7 +46,7 @@ DESCRIPTION:Wysiłek fizyczny na receptę sem gr 1 s.107\n\nHarmonogram Far
 END:VEVENT
 BEGIN:VEVENT
 UID:d11458f989fda78f3775@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20270111T123000
 DTEND;TZID=Europe/Warsaw:20270111T144500
 SUMMARY:Wysiłek fizyczny na receptę (seminarium)
@@ -56,7 +56,7 @@ DESCRIPTION:Wysiłek fizyczny na receptę sem gr 1 s.106\n\nHarmonogram Far
 END:VEVENT
 BEGIN:VEVENT
 UID:72df49cafe072eb8f984@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20270121T134500
 DTEND;TZID=Europe/Warsaw:20270121T160000
 SUMMARY:Wysiłek fizyczny na receptę (seminarium)
@@ -66,7 +66,7 @@ DESCRIPTION:Wysiłek fizyczny na receptę sem gr 1 s.107\n\nHarmonogram Far
 END:VEVENT
 BEGIN:VEVENT
 UID:0d4bd8ba3c68ab18be63@plan-farmacja
-DTSTAMP:20261222T220939Z
+DTSTAMP:20261223T122809Z
 DTSTART;TZID=Europe/Warsaw:20270127T090000
 DTEND;TZID=Europe/Warsaw:20270127T140000
 SUMMARY:Wysiłek fizyczny na receptę (seminarium)
