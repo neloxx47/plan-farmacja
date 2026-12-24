@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:23dde9ad77b7b66e3cf8@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20261221T090000
 DTEND;TZID=Europe/Warsaw:20261221T124500
 SUMMARY:FA: Praktyczne aspekty terapii schorzeń układu krążenia Szpital
@@ -40,7 +40,7 @@ DESCRIPTION:FA - Praktyczne aspekty terapii schorzeń układu krążenia Sz
 END:VEVENT
 BEGIN:VEVENT
 UID:703262af23147e027556@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20270111T113000
 DTEND;TZID=Europe/Warsaw:20270111T151500
 SUMMARY:FA: Praktyczne aspekty terapii schorzeń układu krążenia Szpital
@@ -53,7 +53,7 @@ DESCRIPTION:FA - Praktyczne aspekty terapii schorzeń układu krążenia Sz
 END:VEVENT
 BEGIN:VEVENT
 UID:fd2f98dad11acb7df273@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20270118T090000
 DTEND;TZID=Europe/Warsaw:20270118T124500
 SUMMARY:FA: Praktyczne aspekty terapii schorzeń układu krążenia Szpital

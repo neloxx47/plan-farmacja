@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:e9cff6d68e052c8fe181@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20270114T131500
 DTEND;TZID=Europe/Warsaw:20270114T144500
 SUMMARY:Neurobiology and therapy of psychiatric disorders (seminarium)
@@ -37,7 +37,7 @@ DESCRIPTION:Neurobiology and therapy of psychiatric disorders sem 109\n\nHa
 END:VEVENT
 BEGIN:VEVENT
 UID:cabacffcd0c21e435b0c@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20270115T131500
 DTEND;TZID=Europe/Warsaw:20270115T144500
 SUMMARY:Neurobiology and therapy of psychiatric disorders (seminarium)
@@ -48,7 +48,7 @@ DESCRIPTION:Neurobiology and therapy of psychiatric disorders sem 106\n\nHa
 END:VEVENT
 BEGIN:VEVENT
 UID:3ed4b887247af576da86@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20270121T151500
 DTEND;TZID=Europe/Warsaw:20270121T164500
 SUMMARY:Neurobiology and therapy of psychiatric disorders (seminarium)

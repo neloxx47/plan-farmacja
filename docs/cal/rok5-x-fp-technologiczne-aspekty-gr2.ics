@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:b5625c20ea432f244499@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20261020T161500
 DTEND;TZID=Europe/Warsaw:20261020T183000
 SUMMARY:FA: Wybrane aspekty farmakoterapii w czasie ciąży i karmienia pie
@@ -40,7 +40,7 @@ DESCRIPTION:FA: 16:15-17.45 Wybrane aspekty farmakoterapii w czasie ciąży
 END:VEVENT
 BEGIN:VEVENT
 UID:4e2e4b98bd581dc0dc83@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20261124T131500
 DTEND;TZID=Europe/Warsaw:20261124T153000
 SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
@@ -51,7 +51,7 @@ DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 109 gr 2\
 END:VEVENT
 BEGIN:VEVENT
 UID:cc2fa5b758ee2959047c@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20261125T133000
 DTEND;TZID=Europe/Warsaw:20261125T154500
 SUMMARY:FA: Aspekty terapii schorzeń nowotworowych (seminarium)
@@ -64,7 +64,7 @@ DESCRIPTION:FA -aspekty terapii schorzeń nowotworowych sem sala 3 13.30-15
 END:VEVENT
 BEGIN:VEVENT
 UID:d0e94f7d3d604de07244@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20261202T133000
 DTEND;TZID=Europe/Warsaw:20261202T154500
 SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
@@ -75,7 +75,7 @@ DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 3 gr 2\n\
 END:VEVENT
 BEGIN:VEVENT
 UID:04808b5553e82b88ee45@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20261202T133000
 DTEND;TZID=Europe/Warsaw:20261202T154500
 SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
@@ -86,7 +86,7 @@ DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 3 gr 2\;\
 END:VEVENT
 BEGIN:VEVENT
 UID:e597ec7dcac7d66befa8@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20261204T133000
 DTEND;TZID=Europe/Warsaw:20261204T154500
 SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
@@ -97,7 +97,7 @@ DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 106 gr 2\
 END:VEVENT
 BEGIN:VEVENT
 UID:6fee68eb5242c5e39e87@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20261211T133000
 DTEND;TZID=Europe/Warsaw:20261211T154500
 SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
@@ -108,7 +108,7 @@ DESCRIPTION:FP - Technologiczne aspekty wytwarzania leków sem s. 1/1E gr 2
 END:VEVENT
 BEGIN:VEVENT
 UID:6718b2fd0fc5dcf88d73@plan-farmacja
-DTSTAMP:20261223T220018Z
+DTSTAMP:20261224T123711Z
 DTSTART;TZID=Europe/Warsaw:20261211T133000
 DTEND;TZID=Europe/Warsaw:20261211T154500
 SUMMARY:FP: Technologiczne aspekty wytwarzania leków (seminarium)
