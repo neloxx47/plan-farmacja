@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:fc4a57c8959c1b6e3267@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20261201T173000
 DTEND;TZID=Europe/Warsaw:20261201T190000
 SUMMARY:Dietetyczne źródła składników mineralnych (wykład)
@@ -38,7 +38,7 @@ DESCRIPTION:Dietetyczne źródła składników mineralnych - znaczenie w pr
 END:VEVENT
 BEGIN:VEVENT
 UID:652efaf3d8ab5474ba40@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20261215T133000
 DTEND;TZID=Europe/Warsaw:20261215T154500
 SUMMARY:Dietetyczne źródła składników mineralnych (seminarium)
@@ -49,7 +49,7 @@ DESCRIPTION:Dietetyczne źródła składników mineralnych sem gr 2 s 108\n
 END:VEVENT
 BEGIN:VEVENT
 UID:eaffa6d9a05623204f18@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20261222T081500
 DTEND;TZID=Europe/Warsaw:20261222T094500
 SUMMARY:Dietetyczne źródła składników mineralnych (wykład)
@@ -61,7 +61,7 @@ DESCRIPTION:Dietetyczne źródła składników mineralnych - znaczenie w pr
 END:VEVENT
 BEGIN:VEVENT
 UID:cd3fa67db0cafeb87c63@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20270107T133000
 DTEND;TZID=Europe/Warsaw:20270107T154500
 SUMMARY:Dietetyczne źródła składników mineralnych (seminarium)
@@ -72,7 +72,7 @@ DESCRIPTION:Dietetyczne źródła składników mineralnych sem gr 2 s 107\n
 END:VEVENT
 BEGIN:VEVENT
 UID:2934a2108a92814c8050@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20270111T083000
 DTEND;TZID=Europe/Warsaw:20270111T100000
 SUMMARY:Dietetyczne źródła składników mineralnych (wykład)
@@ -84,7 +84,7 @@ DESCRIPTION:Dietetyczne źródła składników mineralnych - znaczenie w pr
 END:VEVENT
 BEGIN:VEVENT
 UID:4944f78d87c030297fda@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20270115T081500
 DTEND;TZID=Europe/Warsaw:20270115T103000
 SUMMARY:Dietetyczne źródła składników mineralnych (seminarium)

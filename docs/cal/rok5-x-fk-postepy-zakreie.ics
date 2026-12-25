@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:05d228e64d60ee8b5666@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20261019T150000
 DTEND;TZID=Europe/Warsaw:20261019T174500
 SUMMARY:FP: Badania przedkliniczne procesów ADME- metodyka badań (wykład
@@ -41,7 +41,7 @@ DESCRIPTION:FP -Badania przedkliniczne procesów ADME- metodyka badań 16\,
 END:VEVENT
 BEGIN:VEVENT
 UID:7dd976e82a922ff71beb@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20261026T150000
 DTEND;TZID=Europe/Warsaw:20261026T163000
 SUMMARY:FA: Aspekty terapii schorzeń nowotworowych (wykład)
@@ -54,7 +54,7 @@ DESCRIPTION:FA wykład elearning -aspekty terapii schorzeń nowotworowych 1
 END:VEVENT
 BEGIN:VEVENT
 UID:a66aa8da88cc9a30d31f@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20261109T150000
 DTEND;TZID=Europe/Warsaw:20261109T181500
 SUMMARY:FA: Aspekty terapii schorzeń nowotworowych (wykład)
@@ -67,7 +67,7 @@ DESCRIPTION:FA wykład elearning -aspekty terapii schorzeń nowotworowych 1
 END:VEVENT
 BEGIN:VEVENT
 UID:0b7bd063572745e7ed45@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20261116T150000
 DTEND;TZID=Europe/Warsaw:20261116T181500
 SUMMARY:FK: Postepy w zakreie chemioterapii schorzeń infekcyjnych (wykład
@@ -81,7 +81,7 @@ DESCRIPTION:FK Postepy w zakreie chemioterapii schorzeń infekcyjnych 15.00
 END:VEVENT
 BEGIN:VEVENT
 UID:cfcb378ec292b0ecea54@plan-farmacja
-DTSTAMP:20261225T122310Z
+DTSTAMP:20261225T220011Z
 DTSTART;TZID=Europe/Warsaw:20261123T150000
 DTEND;TZID=Europe/Warsaw:20261123T171500
 SUMMARY:FK: Postepy w zakreie chemioterapii schorzeń infekcyjnych (wykład
